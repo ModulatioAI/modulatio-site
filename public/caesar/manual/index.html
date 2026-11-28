@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.16</p>
+  <p class="eyebrow">User manual · Caesar 0.9.17</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -209,7 +209,7 @@
     <div class="col stack">
       <h2>1.3 Create the installation media</h2>
       <p>Caesar is distributed as a single file ending in <code>.iso</code>, named for its
-      version: <code>caesar-0.9.9.iso</code>, with a <code>.sha256</code> checksum file beside it
+      version: <code>caesar-0.9.17.iso</code>, with a <code>.sha256</code> checksum file beside it
       to confirm the download is complete. Download it from <b>modulatio.ai/caesar</b>, with
       <b>Download the beta</b>; the page also gives its size and SHA-256 checksum. The same file
       supports three methods:</p>
@@ -222,7 +222,7 @@
       <code>sdX</code> with the device name of the flash drive and verify it carefully, because
       this operation erases the flash drive:</p>
     </div>
-    <pre>sudo dd if=caesar-0.9.9.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+    <pre>sudo dd if=caesar-0.9.17.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
     <div class="warn col"><b>Verify the device name.</b> <code>dd</code> writes to the specified
     device without confirmation, even if it is your system disk. Run <code>lsblk</code> first
     and confirm that the device name refers to the USB flash drive.</div>
@@ -244,8 +244,8 @@
       <p>The start menu's second entry, <b>Caesar, run from memory</b>, copies the system on the
       medium into the computer's memory before the session starts. The USB flash drive or DVD can
       then be taken out, and the installer still works without it. This needs as much memory as
-      the medium's system image plus 4 GB: 8,369 MiB, about 8.8 GB, for
-      <code>caesar-0.9.9.iso</code>. A computer with less starts from the medium, as the first
+      the medium's system image plus 4 GB: 8,358 MiB, about 8.8 GB, for
+      <code>caesar-0.9.17.iso</code>. A computer with less starts from the medium, as the first
       entry does, and says so among the boot messages; press <b>Esc</b> on the boot screen to see
       them.</p>
     </div>
@@ -1066,6 +1066,10 @@
       </ol>
       <p><b>Finish</b> saves the choice and gives the harness the seat in the conversation window,
       downloading it first if needed; what the download says is shown until it is done.</p>
+      <p>The harness given the seat is the computer's administrator: it runs with full rights and
+      can read any file on the computer, the keys and passwords kept in Secrets Manager among
+      them. A model that runs at a provider receives what it reads there. Choose a model on this
+      computer for the seat if nothing on the computer may leave it.</p>
       <p>When the wizard opens by itself at a computer's first sign-in, it shows the Laws first,
       before Provider. <b>Keep and continue</b> keeps them as shown, or as you changed them.</p>
       <h3>The Laws</h3>
@@ -1342,7 +1346,7 @@
   <section>
     <div class="col stack">
       <h2>2.15 Troubleshooting</h2>
-      <p>Three recovery options are available. Use them in the following order.</p>
+      <p>Four recovery options are available. Use them in the following order.</p>
     </div>
     <ol class="steps">
       <li><div class="head"><h3>Run a health check</h3></div>
@@ -1364,6 +1368,24 @@
         is stored on a separate dataset and is not affected in either case. Preserved systems use
         disk space until you remove them: <code>caesar-kernel kept</code> lists them, <code>caesar-kernel kept remove
         &lt;name&gt;</code> or <code>kept remove all</code> removes them.</p></div></li>
+      <li><div class="head"><h3>If the computer stops starting after an update</h3></div>
+        <div class="body"><p>If the boot menu says <em>failed to find kernels</em> and opens its
+        emergency shell, an update was stopped before its new kernel was in place. The system, its
+        files and the agent memory are intact. <b>Do not reinstall</b>: installing again erases
+        them. Return to the restore point the update made before it installed the kernel. In the
+        emergency shell, <code>zfs list -r -t snapshot -o name -s creation rpool/ROOT</code> lists the
+        restore points, the newest last; then type:</p>
+        <pre><code>zpool export rpool
+zpool import -N -f rpool
+zfs rollback -r rpool/ROOT/&lt;name&gt;@&lt;the newest restore point&gt;
+reboot -f</code></pre>
+        <p>The boot menu opens the disk read-only, which is why it is opened again first. The
+        computer starts on the kernel it had before the update, and the update can be run again.
+        From 0.9.17 on, an update installs the kernel last and lays the previous one back at once.
+        This makes the time with no kernel to start much shorter, not zero: a computer stopped in
+        the few seconds while the kernel itself is being installed can still arrive here, and the
+        steps above bring it back. Stopped at any other moment of an update, it starts on the
+        previous kernel, and the next start finishes what the update left undone.</p></div></li>
       <li><div class="head"><h3>The parachute</h3></div>
         <div class="body"><p>The parachute is a set of emergency tools stored in a separate area
         of the disk, so that a damaged system cannot affect them. Every tool in that folder is
@@ -1389,7 +1411,7 @@
       <p><b>Version numbers.</b> Caesar 0.9.0 is version 0.9 as it was first released. Each update
       to 0.9 takes the next number: 0.9.1, 0.9.2 and so on, as 0.8's updates ran from 0.8.1 to 0.8.33.
       A new installation medium is not a new version: a medium is named for the update it was made
-      from, as <code>caesar-0.9.9.iso</code> is, and a computer installed from it is at that
+      from, as <code>caesar-0.9.17.iso</code> is, and a computer installed from it is at that
       update. The version is written in
       <code>/etc/os-release</code>, in the installer's title, and on the <b>Installed version</b>
       line of Caesar Update, followed there by the package the update came in: the day it was made
@@ -2333,7 +2355,7 @@
 
   <section>
     <div class="col stack">
-      <h2>2.32 Reporting a bug</h2>
+      <h2>2.32 Reporting a bug, or asking for a feature</h2>
       <p>Caesar is a beta. When something does not work as it should, report it, in either of
       these ways:</p>
       <ul class="plain">
@@ -2345,9 +2367,17 @@
         <code>[Bug Report]</code>, such as <code>Caesar 0.9.0: the panel clock stops [Bug
         Report]</code>.</li>
       </ul>
-      <p>You can also ask the agent to report a bug for you. It gathers the version, the computer
-      and what shows the fault, shows you what will be sent, and sends it with your email address
-      once you agree.</p>
+      <p>When Caesar works as it was built and you would like it to do something it does not do
+      yet, send a <b>feature request</b> the same way: on the form, choose <b>A feature
+      request</b> at the top; by email, end the subject with <code>[Feature Request]</code>. A
+      feature request is read and recorded. Not every one is built; if yours is, you are written
+      to when the version carrying it is published and asked whether it does what you wanted. A
+      report that asks for something new is recorded as a feature request under its own number,
+      and you are told by email.</p>
+      <p>You can also ask the agent to report a bug or request a feature for you. It checks on the
+      computer which of the two it is and tells you, gathers the version, the computer and what
+      shows the fault, shows you what will be sent, and sends it with your email address once you
+      agree.</p>
       <p>Every report is answered by email with its own number, such as <code>CB-0001</code>. Keep
       the number in the subject when you write about the same report, and include it in the title
       on the form to add to a report: what you send is filed with the report it names. Modulatio
@@ -2567,7 +2597,7 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
   <section>
     <div class="col stack">
       <h2>3.6 Installation media size</h2>
-      <p>The installation media for 0.9.9, <code>caesar-0.9.9.iso</code>, is 5,200,822,272 bytes,
+      <p>The installation media for 0.9.9, <code>caesar-0.9.17.iso</code>, is 5,200,822,272 bytes,
       about 5.2 GB. The completed build tree measured 50.6 GB on 2026-11-13.</p>
       <p>The difference is not due to compression. More than two thirds of the build tree consists of build
       host files rather than files of the finished system, and these are excluded.</p>
@@ -2599,7 +2629,7 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
     <pre>tools/build-image.sh /mnt/lfs caesar.iso</pre>
     <div class="col stack" style="margin-top:1.2rem">
       <p>Without a file name, the media is named for the version the tree carries, such as
-      <code>caesar-0.9.9.iso</code>.</p>
+      <code>caesar-0.9.17.iso</code>.</p>
       <p>The command stops before it begins if the tree contains a key, a password, or any shell
       history. This ensures that distributed installation media contains no personal data,
       regardless of who built it.</p>
@@ -2652,25 +2682,17 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
         <li><b>An old Antigravity conversation is not taken up</b> after an update changes the
           tools its agent is offered (2.11). The pool says so and begins a new conversation; the
           old one can still be read in Conversations.</li>
-        <li><b>A Windows game in "Windowed" mode, maximized, is larger than its space.</b> The
-          foot of the game's picture is cut off, where many games keep their action bar, and its
-          top slides under the shortcut strip. Windows games run through Wine, a separate
-          program, and Wine draws the game for the whole screen with no room left for Caesar's
-          bar and strip; Caesar gives the window the right space and Wine draws past it. Set
-          the game's display mode to <b>Windowed (Fullscreen)</b>, or press <b>Super+F11</b> on
-          the game. A game placed in a half or a quarter of the patio fits, and so does one run
-          in Colosseum's own game screen.</li>
+        
         <li><b>A launcher such as Battle.net's is drawn small in the middle of a black screen
           after Super+F11.</b> Its window has one fixed size, and Caesar holds the whole screen
           you gave it. Press Super+F11 again to put it back. Nothing needs doing: games started
           from it take the whole screen as they should.</li>
-        <li><b>Super+F11 overrules the game's own display setting until you press it
-          again.</b> After Super+F11 takes a game out of the whole screen, the game's own
-          full-screen setting does nothing; after Super+F11 gives a Windows game the whole
-          screen, its own windowed setting does nothing. This is deliberate: a game run through
-          Wine asks for the opposite of what you chose the moment it is given it, and without
-          this your key would lose to the program. From update 0.9.6 the second half was tried
-          with Wine's own small programs, not yet with a real game.</li>
+        <li><b>Super+F11 overrules a game's own display setting for a moment.</b> A game run
+          through Wine asks for the opposite of what you chose the moment it is given it, so for
+          two seconds after you press Super+F11 the game's own request is not followed. From
+          update 0.9.17 the game's own full-screen or windowed setting works again after that;
+          before, it did nothing until Super+F11 was pressed again. Tried with Wine's own
+          programs, not yet with a real game.</li>
       </ul>
     </div>
   </section>
