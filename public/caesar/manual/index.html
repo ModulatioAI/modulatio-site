@@ -167,7 +167,7 @@
       <p>The following items are required:</p>
       <ul class="plain">
         <li>A computer with UEFI firmware. Most computers manufactured since 2012 meet this requirement.</li>
-        <li>A USB flash drive of 8 GB or larger, or a blank DVD.</li>
+        <li>A USB flash drive of 8 GB or larger.</li>
         <li>A screen at least 1280 pixels wide. 1600 or wider is recommended (2.22).</li>
         <li><b>A disk that can be erased.</b> Caesar can be installed alongside existing data, but
           a disk dedicated to Caesar is the simplest and safest option.</li>
@@ -212,12 +212,13 @@
       version: <code>caesar-0.9.17.iso</code>, with a <code>.sha256</code> checksum file beside it
       to confirm the download is complete. Download it from <b>modulatio.ai/caesar</b>, with
       <b>Download the beta</b>; the page also gives its size and SHA-256 checksum. The same file
-      supports three methods:</p>
+      supports two methods:</p>
       <ul class="plain">
         <li>Written to a USB flash drive.</li>
-        <li>Burned to a DVD.</li>
         <li>Copied to a multi-boot USB tool, such as Ventoy, alongside other systems.</li>
       </ul>
+      <p>The file is 5.2 GB, which is more than a standard DVD holds (4.7 GB), so it cannot be
+      burned to one.</p>
       <p>On Linux or macOS, use <code>dd</code> to write the file to a USB flash drive. Replace
       <code>sdX</code> with the device name of the flash drive and verify it carefully, because
       this operation erases the flash drive:</p>
@@ -242,7 +243,7 @@
       differences: it runs from the installation media, so it is slower, and changes made in it
       are not kept.</p>
       <p>The start menu's second entry, <b>Caesar, run from memory</b>, copies the system on the
-      medium into the computer's memory before the session starts. The USB flash drive or DVD can
+      medium into the computer's memory before the session starts. The USB flash drive can
       then be taken out, and the installer still works without it. This needs as much memory as
       the medium's system image plus 4 GB: 8,358 MiB, about 8.8 GB, for
       <code>caesar-0.9.17.iso</code>. A computer with less starts from the medium, as the first
