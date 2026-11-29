@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.17</p>
+  <p class="eyebrow">User manual · Caesar 0.9.18</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -209,21 +209,22 @@
     <div class="col stack">
       <h2>1.3 Create the installation media</h2>
       <p>Caesar is distributed as a single file ending in <code>.iso</code>, named for its
-      version: <code>caesar-0.9.17.iso</code>, with a <code>.sha256</code> checksum file beside it
+      version: <code>caesar-0.9.18.iso</code>, with a <code>.sha256</code> checksum file beside it
       to confirm the download is complete. Download it from <b>modulatio.ai/caesar</b>, with
       <b>Download the beta</b>; the page also gives its size and SHA-256 checksum. The same file
       supports two methods:</p>
       <ul class="plain">
         <li>Written to a USB flash drive.</li>
         <li>Copied to a multi-boot USB tool, such as Ventoy, alongside other systems.</li>
+        <li>Burned to a single-layer DVD.</li>
       </ul>
-      <p>The file is 5.2 GB, which is more than a standard DVD holds (4.7 GB), so it cannot be
-      burned to one.</p>
+      <p>The file is about 4.65 GB, which fits a standard single-layer DVD (4.7 GB). The media
+      for 0.9.9 to 0.9.17 were 5.2 GB and did not.</p>
       <p>On Linux or macOS, use <code>dd</code> to write the file to a USB flash drive. Replace
       <code>sdX</code> with the device name of the flash drive and verify it carefully, because
       this operation erases the flash drive:</p>
     </div>
-    <pre>sudo dd if=caesar-0.9.17.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+    <pre>sudo dd if=caesar-0.9.18.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
     <div class="warn col"><b>Verify the device name.</b> <code>dd</code> writes to the specified
     device without confirmation, even if it is your system disk. Run <code>lsblk</code> first
     and confirm that the device name refers to the USB flash drive.</div>
@@ -245,8 +246,8 @@
       <p>The start menu's second entry, <b>Caesar, run from memory</b>, copies the system on the
       medium into the computer's memory before the session starts. The USB flash drive can
       then be taken out, and the installer still works without it. This needs as much memory as
-      the medium's system image plus 4 GB: 8,358 MiB, about 8.8 GB, for
-      <code>caesar-0.9.17.iso</code>. A computer with less starts from the medium, as the first
+      the medium's system image plus 4 GB: about 7,900 MiB, about 8.3 GB, for
+      <code>caesar-0.9.18.iso</code>. A computer with less starts from the medium, as the first
       entry does, and says so among the boot messages; press <b>Esc</b> on the boot screen to see
       them.</p>
     </div>
@@ -761,6 +762,18 @@
           sign-out and status, which the AI providers window runs for the seat, are the exception;
           a sign-in or sign-out you type with sudo is your own. Caesar's skills stay readable to
           every account, to copy into another harness.</li>
+        <li><b>A harness outside the pool can use a secret without seeing it.</b> Give it the
+          secrets helper as an MCP server, for example <code>claude mcp add caesar-secrets --
+          caesar-guest-secrets mcp</code>. It has two tools: <code>secrets</code> lists the secrets
+          it may use, by name, and <code>request_with_secret</code> sends one web request with the
+          secret put in it. The service caesar-guest-secrets opens the secret, sends the request
+          over HTTPS, and hands back the answer with the secret masked; the harness never sees it,
+          and the record names each use. No secret is offered until you allow it, and only for the
+          sites you name: <code>sudo caesar-guest-secrets grant github api.github.com</code>.
+          <code>sudo caesar-guest-secrets withdraw github</code> takes it back, and
+          <code>sudo caesar-guest-secrets grants</code> lists what is allowed. Only people who
+          administer this computer can use the helper. A file secret, such as an SSH key, is not
+          sent this way.</li>
         <li><b>Root over the network.</b> Nobody signs in as root over the network. Sign in to
           your own account and use sudo. Root can still sign in at the computer's second text
           console and on the serial line, for repairs.</li>
@@ -1412,7 +1425,7 @@ reboot -f</code></pre>
       <p><b>Version numbers.</b> Caesar 0.9.0 is version 0.9 as it was first released. Each update
       to 0.9 takes the next number: 0.9.1, 0.9.2 and so on, as 0.8's updates ran from 0.8.1 to 0.8.33.
       A new installation medium is not a new version: a medium is named for the update it was made
-      from, as <code>caesar-0.9.17.iso</code> is, and a computer installed from it is at that
+      from, as <code>caesar-0.9.18.iso</code> is, and a computer installed from it is at that
       update. The version is written in
       <code>/etc/os-release</code>, in the installer's title, and on the <b>Installed version</b>
       line of Caesar Update, followed there by the package the update came in: the day it was made
@@ -1424,6 +1437,12 @@ reboot -f</code></pre>
       services are stopped and the agent does not answer; this can last several minutes, and the
       countdown appears only once the installation is complete. Do not restart or switch off the
       computer while it is being installed.</p>
+      <p><b>Where an update is.</b> From the update after 0.9.18, the status card says where an
+      update is while it runs: checking what is newer, downloading (how many packages and megabytes
+      so far), installing, installing the new kernel, finishing. Then the countdown takes over. In
+      a terminal, or on a computer with no screen, <code>caesar-kernel updating</code> says the
+      same. The update to 0.9.18 itself is still silent, since the start of an update runs the
+      script already installed.</p>
       <p>Two equivalent methods are available: type <code>caesar-kernel update</code> in a
       terminal, or open <b>Software</b> → <b>Caesar Update</b>, select <b>Check for updates</b>,
       then <b>Apply updates</b>. The update lists the incoming changes, creates a restore point,
@@ -1757,7 +1776,8 @@ reboot -f</code></pre>
       layout returns after a restart, and when a monitor is unplugged and plugged in again, even
       into another socket. A change of background or of the main screen needs no countdown.</p>
       <p><b>Choosing a resolution.</b> The pool keeps the left 40% of the main screen, and every
-      window opens in the patio, the other 60%. Each program has a narrowest width it can be drawn
+      window opens in the patio, the other 60%. A bar that keeps a strip on the left or right edge
+      is taken out first, so the pool and the patio share what is left and meet exactly. Each program has a narrowest width it can be drawn
       at. When the patio is narrower than that, the window is drawn smaller so that it fits whole
       in the patio, down to half its size, and clicks and its menus still land where you see
       them. Text in it is smaller too. This holds for programs that use the older X11 display
@@ -1898,6 +1918,16 @@ reboot -f</code></pre>
         <img src="fig/37-desktop-card.png" alt="The status card at the top right after signing in, saying Caesar is well, with processor, memory, network, the system pools and the memory count, beside the bar of shortcuts down the right edge">
         <figcaption>The status card after signing in</figcaption>
       </figure>
+      <p><b>Notifications.</b> A notification is shown for a few seconds and then goes. Each one is
+      also kept, with its full text: the bell on the panel opens the newest eight, newest first,
+      each with the program that sent it and when. <b>Open the whole log</b> shows every one kept,
+      the last 2,000, in the text editor. A program whose notifications you would rather not keep,
+      one that carries private messages for example, is left out with <b>Do not keep ...</b> under
+      any of its notifications; from then on none of its notifications is kept. Programs left out are
+      listed at the foot of the window, each with <b>keep again</b>. The log is yours alone, in
+      <code>~/.local/state/caesar/notifications.jsonl</code>. If you changed the panel's own list of
+      plugins before this update, the bell is not added to it: add a Custom Command plugin that runs
+      <code>caesar-notifications</code>.</p>
     </div>
   </section>
 
@@ -1924,6 +1954,33 @@ reboot -f</code></pre>
       signs in with, which is also that account's sudo password: Caesar never holds a person's
       password. The one exception to the door is the Model Manager, which may read the Hugging
       Face token when you started it with sudo and typed your password.</p>
+      <p><b>Saved passwords.</b> Separate from the secrets manager, your own programs keep the
+      passwords you let them save (a network share's, a mail account's, a site's) in your keyring,
+      locked with your sign-in password. When you sign in, the sign-in screen hands the password you
+      typed straight to your keyring to unlock it, the way gnome-keyring's own sign-in module does on
+      other systems: in memory, through a pipe, never written to a file, and gone once the keyring has
+      it. Your programs then find their saved passwords with nothing asked. Any program running as you
+      can read what your keyring holds, as on any desktop; the secrets manager's keys are not in it.</p>
+      <p><b>Network shares that stay connected.</b> Open a share in the file manager (an address such
+      as <code>smb://server/share</code>), let it remember the password, and add it to the places
+      on the left. From then on it is connected again each time you sign in, with nothing asked.</p>
+      <p>A share connected in a terminal with <code>sudo mount -t cifs</code> is gone at the next
+      restart. When you connect one, a notification offers to keep it: click it, and a terminal asks
+      the share's password, tries it, and adds the share to <code>/etc/fstab</code> with the
+      password in a file only root can read (<code>/etc/caesar/shares</code>). It is then connected
+      at every start, once the network is up, and again if it drops. To keep it yourself from a
+      terminal, <code>sudo caesar-share keep /mnt/place</code>; to stop keeping it,
+      <code>sudo caesar-share forget /mnt/place</code>. A share you write into
+      <code>/etc/fstab</code> by hand is connected the same way.</p>
+      <p><b>Lending a secret to a harness of your own.</b> From 0.9.18 a harness you run yourself
+      (Claude Code, Codex, OpenCode and the like, started as you) can use a secret from the secrets
+      manager in a web request without ever seeing it. Keep the secret here as usual, allow it for
+      the sites it may go to with <code>sudo caesar-guest-secrets grant NAME SITE</code>, and give
+      the harness the helper as an MCP server. The helper sends the request over HTTPS with the
+      secret put in it and hands back the answer with the secret masked. The secrets manager itself
+      is unchanged: the helper is one of Caesar's services, and the door still opens a secret for
+      Caesar's own alone. How to set it up, step by step, is in 2.5 under <b>A harness outside the
+      pool can use a secret without seeing it</b>.</p>
       <p>What the agent thinks with is held the same way. A provider's API key, the ChatGPT and
       xAI sign-ins the system keeps, and the key Caesar's own model server makes for itself are
       opened by the door alone. The door answers the agent holding its key, Caesar's own
@@ -2412,8 +2469,19 @@ reboot -f</code></pre>
       offered to Feng TUI in the pool. It does not come online, hears nothing spoken at the
       desktop, and keeps its conversation in <code>~/.local/state/feng-tui</code>. An account
       that does not administer the computer keeps providers and keys of its own instead.</p>
-      <p>It has tools of its own: it can read, list and search files, write and edit them, and
-      run commands, all as you. What it may do without asking is narrow:</p>
+      <p>It has eight tools, all acting as you: <code>read_file</code>, <code>list_dir</code> and
+      <code>search_files</code> to read, <code>write_file</code> and <code>edit_file</code> to
+      change files, <code>run_shell</code> to run commands, and, from 0.9.18, <code>skills</code>
+      and <code>skill</code> for its skills.</p>
+      <p><b>Its skills.</b> From 0.9.18 it keeps skills of its own: written practices it reads
+      before a kind of work, corrects when one proves wrong, and adds to as it learns, in
+      <code>~/feng-tui/skills</code>, one file each. The first time it starts, the folder is filled
+      with a copy of the skills Caesar ships with; from then on it is its own, and nothing is copied
+      over it again. It is told each skill's name and when to reach for it; <code>skills</code>
+      lists them, and <code>skill</code> reads one whole before it follows it. Caesar's own skills
+      are not read or written by it, and the Feng TUI in the pool, which is Caesar, keeps
+      Caesar's.</p>
+      <p>What it may do without asking is narrow:</p>
       <ul class="plain">
         <li>Inside its workspace, the folder <code>~/feng-tui</code>, it reads and writes
           freely.</li>
@@ -2598,16 +2666,24 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
   <section>
     <div class="col stack">
       <h2>3.6 Installation media size</h2>
-      <p>The installation media for 0.9.9, <code>caesar-0.9.17.iso</code>, is 5,200,822,272 bytes,
-      about 5.2 GB. The completed build tree measured 50.6 GB on 2026-11-13.</p>
+      <p>The installation media for 0.9.18, <code>caesar-0.9.18.iso</code>, is about 4.65 GB, under
+      a single-layer DVD's 4,700,372,992 bytes. The completed build tree measured 50.6 GB on
+      2026-11-13.</p>
       <p>The difference is not due to compression. More than two thirds of the build tree consists of build
       host files rather than files of the finished system, and these are excluded.</p>
       <p>The media also leaves out LLVM's and clang's static libraries and Python's own test suite,
       about 120 MB of the media: nothing on the system uses them. A program built against LLVM or
       clang with CMake is linked to their shared libraries instead.</p>
+      <p>From 0.9.18 it also leaves out what no computer laid from it uses: the kernel's C sources
+      (a driver built later needs only its headers), documents of program versions no longer
+      installed, static libraries whose shared library stands beside them, and the firmware for
+      network switch chips and server network cards. That firmware is a pack of its own,
+      <code>caesar-firmware-netservers</code>, which every update installs where it is missing, so a
+      computer with such a card has its firmware after its first update. The NVIDIA driver pack on
+      it keeps only the 32-bit libraries games draw through.</p>
     </div>
     <div class="shipbar">
-      <div style="background:var(--accent); flex:14.6">the system · 5.2 GB ships</div>
+      <div style="background:var(--accent); flex:14.6">the system · 4.65 GB ships</div>
       <div style="background:#3a4152; flex:23.8">23.8 kernel objects</div>
       <div style="background:#2f3545; flex:8.9">8.9 sources</div>
       <div style="background:#262b38; flex:1.8">1.8</div>
@@ -2630,7 +2706,7 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
     <pre>tools/build-image.sh /mnt/lfs caesar.iso</pre>
     <div class="col stack" style="margin-top:1.2rem">
       <p>Without a file name, the media is named for the version the tree carries, such as
-      <code>caesar-0.9.17.iso</code>.</p>
+      <code>caesar-0.9.18.iso</code>.</p>
       <p>The command stops before it begins if the tree contains a key, a password, or any shell
       history. This ensures that distributed installation media contains no personal data,
       regardless of who built it.</p>
@@ -2684,6 +2760,14 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           tools its agent is offered (2.11). The pool says so and begins a new conversation; the
           old one can still be read in Conversations.</li>
         
+        <li><b>Play games in a window and Battle.net.</b> On one computer with an NVIDIA card, a
+          game started from Colosseum with <b>Play games in a window</b> (gamescope) is cut off by
+          the desktop, and Battle.net closes with it. Until this is fixed, start that game without
+          Play games in a window.</li>
+        <li><b>Steam's text is tiny after Big Picture.</b> After Steam's Big Picture is opened and
+          closed, Steam's text can be small and its windows the wrong size, on a 4K screen at
+          scale 1. Steam's own bug list has the same fault on other desktops. Quit Steam and start
+          it again.</li>
         <li><b>A launcher such as Battle.net's is drawn small in the middle of a black screen
           after Super+F11.</b> Its window has one fixed size, and Caesar holds the whole screen
           you gave it. Press Super+F11 again to put it back. Nothing needs doing: games started
