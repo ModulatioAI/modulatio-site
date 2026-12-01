@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.18</p>
+  <p class="eyebrow">User manual · Caesar 0.9.19</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -551,7 +551,8 @@
       chooses how it sits with your windows: it
       <b>keeps its own space</b>, so windows, maximized ones too, stop at it; it <b>lies over
       windows</b>; or it <b>tucks away</b>, leaving a thin handle at the edge that brings it out
-      when the pointer reaches it. Each press moves to the next. The second, the pin, unpins the
+      when the pointer reaches it; on the panel's edge the handle shows beside the panel, never over
+      it. Each press moves to the next. The second, the pin, unpins the
       bar: drag it by the grip to any edge of the screen, or onto another screen, and it settles against
       that edge, down the sides or across the top and bottom; then press the pin again. The
       third, a dot in the colour that says how the machine is, opens the status card beside the
@@ -1333,9 +1334,11 @@
       included, so store programs draw on the card there too. Games and other 3D programs
       therefore run with full hardware acceleration.</p>
       <p><b>Steam.</b> Steam is in Colosseum (2.28), where it is Valve's own program and draws
-      with the graphics drivers this computer is built with. Steam from Software draws with the
-      store's drivers instead; Software says so before installing it, and so does a notice when
-      it is started. Its folder in your home is never changed.</p>
+      with the graphics drivers this computer is built with, and is the recommended version. Steam
+      from Software is not recommended: it runs on the software store's drivers, which can reduce
+      game performance and slow the entire desktop, particularly with NVIDIA graphics. Software
+      says so beneath its details and before installing it, and so does a notice when it is
+      started. Its folder in your home is never changed.</p>
       <p><b>Programs for X11.</b> Programs written for the older X11 display system, including
       Steam and most games, open in normal windows on the desktop. The desktop starts
       the Xwayland compatibility server with itself and keeps it running, so such programs, and a
@@ -1778,24 +1781,27 @@ reboot -f</code></pre>
       <p><b>Choosing a resolution.</b> The pool keeps the left 40% of the main screen, and every
       window opens in the patio, the other 60%. A bar that keeps a strip on the left or right edge
       is taken out first, so the pool and the patio share what is left and meet exactly. Each program has a narrowest width it can be drawn
-      at. When the patio is narrower than that, the window is drawn smaller so that it fits whole
-      in the patio, down to half its size, and clicks and its menus still land where you see
-      them. Text in it is smaller too. This holds for programs that use the older X11 display
-      system as well; on a screen less tall than such a program asks for, it can leave a strip
-      of the patio empty below it. Below half its size text grows too small to read, so a program
-      that would need less is drawn at half and runs past the right edge of the screen. So the
-      width of the main screen decides which programs are drawn at their own size. Count the width after scaling:
+      at. When the patio is narrower than that but the screen is not, the window is given its own
+      width and drawn at its own size, reaching over the pool as far as it must (from update
+      0.9.19; Steam does this after its Big Picture mode). Only a program that will not be as narrow
+      as the whole screen is drawn smaller, so that it fits whole in the patio, down to half its
+      size, and clicks and its menus still land where you see them. Text in it is smaller too.
+      This holds for programs that use the older X11 display system as well; on a screen less
+      tall than such a program asks for, it can leave a strip of the patio empty below it. Below
+      half its size text grows too small to read, so a program that would need less is drawn at
+      half and runs past the right edge of the screen. So the width of the main screen decides
+      which programs are drawn at their own size. Count the width after scaling:
       the resolution's width divided by the scale. A 2560-wide screen at 200% counts as 1280, and
       a 3840-wide screen at 200% counts as 1920.</p>
     </div>
     <div class="tablewrap">
       <table>
-        <thead><tr><th>Width after scaling</th><th>For example</th><th>Drawn at its own size beside the pool</th></tr></thead>
+        <thead><tr><th>Width after scaling</th><th>For example</th><th>Drawn at its own size</th></tr></thead>
         <tbody>
           <tr><td>1600 or more (recommended)</td><td>1600&times;900, 1680&times;1050, 1920&times;1080, 1920&times;1200, 2560&times;1440, 3840&times;2160 at 200%</td><td>Every program we measured, Discord included</td></tr>
-          <tr><td>1366 to 1440</td><td>1366&times;768, 1440&times;900</td><td>Everything but Discord, which needs 1567 and is drawn a little smaller</td></tr>
-          <tr><td>1280</td><td>1280&times;720, 1280&times;800, 2560&times;1600 at 200%</td><td>Caesar's own windows and most programs. Discord, and KeePassXC, which needs 1334, are drawn smaller</td></tr>
-          <tr><td>Under 1280</td><td>1024&times;768</td><td>Small programs only. Caesar's own windows are drawn smaller</td></tr>
+          <tr><td>1366 to 1440</td><td>1366&times;768, 1440&times;900</td><td>Everything but Discord, which needs 1567, more than the screen, and is drawn a little smaller</td></tr>
+          <tr><td>1280</td><td>1280&times;720, 1280&times;800, 2560&times;1600 at 200%</td><td>Caesar's own windows and most programs, some reaching over the pool. Discord, and KeePassXC, which needs 1334, are drawn smaller</td></tr>
+          <tr><td>Under 1280</td><td>1024&times;768</td><td>Small programs beside the pool; Caesar's own windows over it</td></tr>
         </tbody>
       </table>
     </div>
@@ -1879,8 +1885,10 @@ reboot -f</code></pre>
       whole screen is given it as it opens, with no key. A window taken out of the whole
       screen that has no place of its own is put in the space beside the pool.</p>
       <p>A Windows game you give the whole screen with Super+F11 keeps it until you press
-      Super+F11 again, even when the game asks to leave it. Taken out again, a Windows game
-      that has no title bar of its own is given the desktop's, so it can be moved and closed.</p>
+      Super+F11 again, even when the game asks to leave it. Taken out again, it is as it was before.
+      A Windows game in its own full-screen mode has no title bar; taken out of that with
+      Super+F11, it is given the desktop's, so it can be moved and closed. A window in the whole
+      screen never has the desktop's title bar.</p>
       <p>The pool, the status card and the main bar are always on the same screen. The main bar
       works the same on any edge of it: top, bottom, left or right. Move the main bar to another
       screen and the pool and the status card follow it. To choose the screen by name instead,
@@ -2271,7 +2279,10 @@ reboot -f</code></pre>
       setting reads <b>Not available</b>. Turned on with the size <b>screen</b>, that window takes
       the whole screen, so only Battle.net and its games are seen; with a size such as
       <b>1600x900</b> it is a window of that size beside the pool. It takes effect the next time
-      Battle.net starts. A game's own settings also offer windowed or borderless. The
+      Battle.net starts. Until you are signed in to Battle.net and have ticked <b>Keep me logged
+      in</b>, it opens on the desktop to sign in, with a notice saying so; from update 0.9.19 a
+      Battle.net you logged out of counts as not signed in, too. A game's own settings also offer
+      windowed or borderless. The
       <b>Proton</b> panel names the version of Proton games run on.</p>
       <h3>One copy of each game, one account each</h3>
       <p>Games are kept once, in <code>/games/library</code>, not in anyone's home folder, so home
@@ -2764,10 +2775,10 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           game started from Colosseum with <b>Play games in a window</b> (gamescope) is cut off by
           the desktop, and Battle.net closes with it. Until this is fixed, start that game without
           Play games in a window.</li>
-        <li><b>Steam's text is tiny after Big Picture.</b> After Steam's Big Picture is opened and
-          closed, Steam's text can be small and its windows the wrong size, on a 4K screen at
-          scale 1. Steam's own bug list has the same fault on other desktops. Quit Steam and start
-          it again.</li>
+        <li><b>A game's window vanished after Restore.</b> On one computer, World of Warcraft's
+          window vanished, the game still running, after <b>Restore</b> was pressed on the Windows
+          title bar Wine draws inside it. It followed a fault fixed in update 0.9.19 and has not
+          been seen since. If it happens, end the game and start it again, and send a report.</li>
         <li><b>A launcher such as Battle.net's is drawn small in the middle of a black screen
           after Super+F11.</b> Its window has one fixed size, and Caesar holds the whole screen
           you gave it. Press Super+F11 again to put it back. Nothing needs doing: games started
@@ -2795,8 +2806,8 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           down, or right-click the desktop and choose <b>Sorting</b>.</li>
         <li>In a narrow Conversations window, the format list and <b>Export…</b> are cut off at
           the right. Maximise the window to reach them.</li>
-        <li><b>A program much wider than the patio still runs past the screen's edge.</b> A
-          program that will not be narrower than the patio is drawn smaller, down to half its
+        <li><b>A program much wider than the screen still runs past its edge.</b> A program
+          that will not be as narrow as the screen is drawn smaller, down to half its
           size, an X11 one too; one that would need to be drawn at less than half its size still
           runs past the right edge of the screen. An X11 program drawn smaller can leave a strip of
           the patio empty below it, as the X11 display system cannot be told a window taller than
@@ -2809,8 +2820,9 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
         <li>Some windows show no icon in their title bar and in the window list, among them the
           file manager and Caesar's own windows: the window manager cannot yet draw the icon
           theme's SVG pictures.</li>
-        <li>A Windows program that draws its own title bar, taken out of the whole screen with
-          Super+F11, can show the desktop's title bar above its own.</li>
+        <li>A Windows game in its <b>Windowed</b> mode draws its own Windows-style title bar,
+          and keeps drawing it when you give it the whole screen with Super+F11: Wine offers no
+          way to turn it off. The game's own <b>Windowed (Fullscreen)</b> mode has none.</li>
       </ul>
     </div>
   </section>
