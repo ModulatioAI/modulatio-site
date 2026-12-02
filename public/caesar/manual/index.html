@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.22</p>
+  <p class="eyebrow">User manual · Caesar 0.9.23</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -2645,7 +2645,13 @@ reboot -f</code></pre>
           the files are not put back, the agent will be disabled the next time the pool starts.
           The warning names the files. Updating a harness with its <b>Update</b> button does not
           raise it. Update 0.9.21 and 0.9.20 raised it wrongly after such an update; nothing was
-          changed and nothing was disabled, and 0.9.22 no longer does.</li>
+          changed and nothing was disabled, and 0.9.22 no longer does.
+          When the file named is a harness's own program, the warning says to press
+          <b>Update</b> for it in <b>AI providers</b>; up to 0.9.22 it told you to restore the
+          pool, which does not put a harness back. Up to 0.9.22 Antigravity also replaced its own
+          program in the background when Google published a new one, which raised this warning
+          rightly and disabled the agent at the next start. From 0.9.23 it no longer does; if it
+          happened to you, press <b>Update</b> for Antigravity once.</li>
         <li><b>A notice where the pool was: <em>The Caesar agent is disabled</em>.</b> The pool
           was not started. The notice names the files that differ. The rest of the computer
           works as before: the desktop, your programs and your files.</li>
