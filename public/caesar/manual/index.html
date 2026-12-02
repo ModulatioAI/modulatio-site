@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.21</p>
+  <p class="eyebrow">User manual · Caesar 0.9.22</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -2643,7 +2643,9 @@ reboot -f</code></pre>
         <li><b>A warning in the middle of the screen: <em>The pool was changed</em>.</b> A file of
           the pool was changed while the agent was running. The agent keeps working for now. If
           the files are not put back, the agent will be disabled the next time the pool starts.
-          The warning names the files.</li>
+          The warning names the files. Updating a harness with its <b>Update</b> button does not
+          raise it. Update 0.9.21 and 0.9.20 raised it wrongly after such an update; nothing was
+          changed and nothing was disabled, and 0.9.22 no longer does.</li>
         <li><b>A notice where the pool was: <em>The Caesar agent is disabled</em>.</b> The pool
           was not started. The notice names the files that differ. The rest of the computer
           works as before: the desktop, your programs and your files.</li>
