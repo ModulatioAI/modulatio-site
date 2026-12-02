@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.24</p>
+  <p class="eyebrow">User manual · Caesar 0.9.25</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -1427,7 +1427,10 @@ reboot -f</code></pre>
         This makes the time with no kernel to start much shorter, not zero: a computer stopped in
         the few seconds while the kernel itself is being installed can still arrive here, and the
         steps above bring it back. Stopped at any other moment of an update, it starts on the
-        previous kernel, and the next start finishes what the update left undone.</p></div></li>
+        previous kernel, and the next start finishes what the update left undone. From 0.9.25 a
+        kernel laid back is written to the disk before the update goes on, so that holds from the
+        moment it is laid; before, a computer stopped in the first few seconds after could still
+        arrive here.</p></div></li>
       <li><div class="head"><h3>The parachute</h3></div>
         <div class="body"><p>The parachute is a set of emergency tools stored in a separate area
         of the disk, so that a damaged system cannot affect them. Every tool in that folder is
@@ -2604,6 +2607,24 @@ reboot -f</code></pre>
       at a time while it is idle. Until that is done some memories may be harder for it to find; the
       status card says how far it has got and about how long is left, and the agent tells you when it
       starts and when it is done.</p>
+      <h3>Dreaming: the agent tends its own memory</h3>
+      <p>From 0.9.25 the agent tends its memory itself, with its own tools; no second model does it.
+      It has two parts. In the first it reads the conversations a person has spoken in since it last
+      dreamed, in any harness, and writes down what they left unwritten: a decision and its reason, a
+      correction, a rule, work still owed. It looks for each thing in its memory first, so nothing is
+      written twice. Every conversation the computer still holds is open to it, however long ago
+      it began: it looks in each for what was said since the last dream, and passes over what is
+      older. In the second it reads the memories it has not used for the longest, about
+      twenty a night, and takes out of what is searched those that are records of finished work or
+      that another memory says again. Nothing is destroyed: each is kept whole with the reason, and
+      the agent can put one back. Tell the agent to dream and it does both parts then.</p>
+      <p>It also dreams by itself, once a night between 03:00 and 06:00, when someone has spoken to it
+      since the last time and the seat has been still for twenty minutes. A computer that is off at
+      night is woken on a later day instead, once a day and a half has passed and the seat has been
+      still for an hour. A computer nobody spoke to is not woken. A dream uses the model of the
+      harness in the seat, so it spends your own use of that model. To stop the nightly one, an
+      administrator creates the file <code>/etc/caesar/dream-off</code>; removing the file starts it
+      again. Woken this way, the agent is told to change only its memory.</p>
       <h3>What it will not keep</h3>
       <p>The agent does not keep a credential in its memory: a memory holding something with the
       shape of a key, a token or a password given a value is refused, and the credential belongs in
@@ -2714,7 +2735,7 @@ sudo caesar-kernel pool restore server</code></pre>
       executable, and be writable by nobody else, or it is passed over. It is run without the
       agent's authority: it can say words, and cannot use the agent's tools. A line sent this way
       carries whatever you had typed and not yet sent, so a wake program should wait until
-      the keyboard has been quiet for a while; Caesar's own waits twenty minutes. What the
+      the keyboard has been quiet for a while; Caesar's own, the nightly dream (2.34), waits twenty minutes. What the
       folder holds is made known to the agent at each start.</p>
     </div>
   </section>
