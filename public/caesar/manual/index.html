@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.19</p>
+  <p class="eyebrow">User manual · Caesar 0.9.20</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -506,10 +506,10 @@
   <section>
     <div class="col stack">
       <h2>2.2 The desktop</h2>
-      <p>After you sign in, the desktop displays a plain background with a laurel emblem. This
+      <p>After you sign in, the desktop displays a painted picture of Caesar on his throne. This
       background is called the <b>patio</b>.</p>
       <p>The desktop contains two elements: the <b>conversation</b> window on the left, where you
-      communicate with the agent, and a bar of your <b>shortcuts</b> down the right edge, which
+      communicate with the agent, and a bar of your <b>shortcuts</b> down the opposite edge, which
       also opens the <b>status card</b>, a few lines that show how the machine is. Each screen
       also has a bar, along its top unless you move it, with the menu, your windows and the clock
       (2.22).</p>
@@ -696,6 +696,16 @@
         network. The agent reports these conditions in descriptive language rather than as raw
         statistics, for example by stating that a disk is failing.</p></div>
     </div>
+    <div class="col stack">
+      <h3>What each of Caesar's programs is for</h3>
+      <p>From 0.9.20, <code>caesar help</code> in a terminal lists the agent's tools and every
+      program of Caesar's own with a line saying what it is for; <code>caesar help NAME</code>
+      says more of one, for example <code>caesar help caesar-talk</code>. It runs nothing. The
+      agent is told of it too, so it reads what a program is for there and does not run the
+      program to find out. Each of Caesar's own programs answers <code>--help</code> the same
+      way: it says what it is and does nothing else, a program that is a window, such as Disk
+      Manager, included.</p>
+    </div>
   </section>
 
   <section>
@@ -729,8 +739,9 @@
       This is not a security gap: the policy list exists to prevent <em>accidental</em> actions,
       not to restrict the agent. Each raise, and every action taken under it, is recorded in the
       log.</p>
-      <p>An agent harness may start helpers of its own: Claude Code's sub-agents and
-      Antigravity's workers (2.11). They reach the door through the harness, so each action of
+      <p>An agent harness may start helpers of its own: Claude Code's sub-agents, Antigravity's,
+      Codex's and OpenCode's workers, and from update 0.9.20 Feng TUI's sub-agents (2.11). A helper
+      may start helpers of its own. They reach the door through the harness, so each action of
       theirs is checked and recorded as the harness's. The record names the harness as the
       actor and, beside it, the helper that asked, as in
       <code>antigravity (caesar-worker 7c41eb19-...)</code>. The helper's name is what the
@@ -747,6 +758,18 @@
           disk. The door keeps only its public half and answers a call only when the pool's key
           signed it. The key is replaced every 6 hours. On a computer with no desktop, the seat
           on the first text console gets a key of its own in the same way.</li>
+        <li><b>The pool is sealed.</b> From 0.9.20 the pool is given its key only while its own
+          files stand as a version Modulatio signed names them, and while it runs from the signed
+          image the kernel checks, which no program can change while it is open. A pool whose
+          files were changed by anything but an update is not started, and says so; 2.35 says
+          how to put it back.</li>
+        <li><b>A harness's own files, opened by you.</b> The agent cannot change the pool's files
+          or the door's. A harness's own files (its settings, hooks and plugins) are yours. When the
+          agent needs to change one, it asks you: the computer draws a window of its own that names
+          the harness and asks your password. The password is checked by the computer and never
+          handed to the agent. Given, it opens that harness's own files to the agent for fifteen
+          minutes, and the record names who opened them and when. Three wrong passwords close the
+          asking for ten minutes. Only an administrator's password is taken.</li>
         <li><b>Refused calls are recorded.</b> A call the pool's key did not sign is refused with
           <code>The door answers the harness in the pool, or on the first console where there is no desktop, only.</code>, and the record names the
           program that made it.</li>
@@ -1363,7 +1386,9 @@
   <section>
     <div class="col stack">
       <h2>2.15 Troubleshooting</h2>
-      <p>Four recovery options are available. Use them in the following order.</p>
+      <p>Four recovery options are available. Use them in the following order. If it is the agent
+      alone that is missing, and a notice where the pool was says <em>The Caesar agent is
+      disabled</em>, go to 2.35 instead: the pool is put back with one button.</p>
     </div>
     <ol class="steps">
       <li><div class="head"><h3>Run a health check</h3></div>
@@ -1727,7 +1752,10 @@ reboot -f</code></pre>
       Caesar</b> on the status card: the microphone stays open, and each thing you say is sent
       as soon as you pause. The card shows <b>Listening</b> while it is open. Press the key or the
       button again to close it; it also closes by itself after three minutes with nothing said,
-      counted from when the agent stops speaking. Nothing is heard while the agent is speaking.</p>
+      counted from when the agent stops speaking. Nothing is heard while the agent is speaking.
+      From 0.9.20 the pool itself does the hearing, so nothing is typed and your keyboard stays
+      in the window you are working in. The open microphone needs the pool: while the pool is not
+      running, the key opens nothing.</p>
       <p>A question you spoke is answered aloud as well as in words, a sentence at a time, in the
       voice you chose; a question you typed is answered in words only, unless you choose to be
       answered aloud always. <b>Ctrl+C</b> or <b>Esc</b> stops the voice.</p>
@@ -1763,6 +1791,17 @@ reboot -f</code></pre>
       size is kept for every start. It is the computer's setting, since the conversation is, so it
       is the same for every account; <code>caesar-kernel pool text-size</code> shows it, and
       <code>sudo caesar-kernel pool text-size</code> with a size from 6 to 24 points sets it.</p>
+      <p>The <b>Pool</b> tab is for a person the left of the screen does not suit. It moves the
+      conversation to the <b>right</b> of the main screen, and sets how much of the screen's
+      width it holds: <b>40</b>, <b>35</b>, <b>30</b> or <b>25</b> in a hundred. The conversation
+      arrives on the left at 40. It stays pinned to its side of the main screen: it cannot be
+      dragged, floated, or put on another screen. A choice takes effect at once and the
+      conversation goes on: windows open on the other side, the shortcut bar changes edges if you
+      never placed it yourself, notifications move to the far top corner, and the background is
+      laid for that side. Backgrounds are made for a conversation at 40: a narrower one shows some
+      of their plain part beside it. It is the computer's setting, the same for every
+      account; <code>caesar-kernel pool side</code> and <code>caesar-kernel pool width</code>
+      show it, and with <code>left</code> or <code>right</code>, or a width, they set it.</p>
     </div>
   </section>
 
@@ -1779,7 +1818,8 @@ reboot -f</code></pre>
       layout returns after a restart, and when a monitor is unplugged and plugged in again, even
       into another socket. A change of background or of the main screen needs no countdown.</p>
       <p><b>Choosing a resolution.</b> The pool keeps the left 40% of the main screen, and every
-      window opens in the patio, the other 60%. A bar that keeps a strip on the left or right edge
+      window opens in the patio, the other 60% (the side and the share can be changed in
+      Accessibility, on its Pool tab). A bar that keeps a strip on the left or right edge
       is taken out first, so the pool and the patio share what is left and meet exactly. Each program has a narrowest width it can be drawn
       at. When the patio is narrower than that but the screen is not, the window is given its own
       width and drawn at its own size, reaching over the pool as far as it must (from update
@@ -2109,7 +2149,9 @@ reboot -f</code></pre>
       going now reads <b>Running</b>. One that was ended from outside before it finished, by a
       restart of the computer for instance, reads <b>Cut off</b>, and Caesar is told. A job
       written by hand into the scheduler's own files, outside this window, keeps no record of its
-      runs and reads <b>No record</b>; <b>Not run yet</b> means the job has never run.</p>
+      runs and reads <b>No record</b>; <b>Not run yet</b> means the job has never run. From 0.9.20
+      such a job is also not one of Caesar's own jobs to the door (2.5): run as root, it cannot
+      read a secret or Caesar's memory. Make the job in this window and it can.</p>
       <figure>
         <img src="fig/38-tasks.png" alt="The Task Scheduler window: the machine's jobs, sys-daily with the jobs that run with it, sys-weekly, and the hourly ones, each with the account it runs as under its name, its next run and how its last run went; beside the list, the place a chosen job is shown; Create and Refresh at the top">
         <figcaption>Task Scheduler on a new computer: the system's own jobs</figcaption>
@@ -2279,10 +2321,15 @@ reboot -f</code></pre>
       setting reads <b>Not available</b>. Turned on with the size <b>screen</b>, that window takes
       the whole screen, so only Battle.net and its games are seen; with a size such as
       <b>1600x900</b> it is a window of that size beside the pool. It takes effect the next time
-      Battle.net starts. Until you are signed in to Battle.net and have ticked <b>Keep me logged
-      in</b>, it opens on the desktop to sign in, with a notice saying so; from update 0.9.19 a
-      Battle.net you logged out of counts as not signed in, too. A game's own settings also offer
-      windowed or borderless. The
+      Battle.net starts. From update 0.9.20 Battle.net fills that window, with no black around
+      it. Its own buttons act on the whole window: <b>minimize</b> puts it away to the panel,
+      from where it comes back with a click, and <b>maximize</b> switches it between the whole
+      screen and an ordinary window beside the pool. As an ordinary window it has Caesar's own
+      title bar, which moves it, and its edges, which resize it, as any window. When Battle.net
+      is not signed in, it opens on the desktop to sign in, with a notice saying so; from update
+      0.9.20, once you are signed in it moves into its own window by itself, whether or not you
+      ticked <b>Keep me logged in</b>. A Battle.net you logged out of counts as not signed in, too.
+      A game's own settings also offer windowed or borderless. The
       <b>Proton</b> panel names the version of Proton games run on.</p>
       <h3>One copy of each game, one account each</h3>
       <p>Games are kept once, in <code>/games/library</code>, not in anyone's home folder, so home
@@ -2566,6 +2613,102 @@ reboot -f</code></pre>
       off.</p>
     </div>
   </section>
+
+  <section>
+    <div class="col stack">
+      <h2>2.35 If the Caesar agent is disabled: restoring the pool</h2>
+      <p>From 0.9.20 the pool is sealed. The pool is where the agent runs, and it is made of
+      Caesar's own program files: the pool itself, the way it starts, the agent's tools, and the
+      seats the agent harnesses sit in. Each update brings a list of those files signed by
+      Modulatio, and the computer keeps the last hundred. Every time the pool starts, the
+      computer checks the files against those lists. If they stand as one of the lists names
+      them, the pool starts. If they do not, the pool is not started and the agent is disabled
+      until the files are put back. Only a Caesar update changes these files.</p>
+      <p>The kernel guards them too. Each update also brings these files as one read-only image,
+      signed by Modulatio, and the kernel Caesar ships holds Modulatio's certificate. As the
+      computer starts, the kernel opens the image only if its signature is good, and then checks
+      every part of it each time it is read: while it is open, nothing on the computer can change
+      a byte of the pool, root and the agent included, and an image that was changed is not opened
+      at all. The pool is given its key only while it runs from that image. The image holds the
+      pool, the agent's door, our launchers for each harness, and what those need to run; nothing
+      else of the computer.</p>
+      <p>The seal is narrow. Your harness's own settings, hooks, plugins and MCP servers are
+      yours to change as before: a change to them never disables the agent, and it is recorded and
+      made known to the agent at its next start. The harness's own program (Claude Code, Codex
+      and the others) is checked as well: changed by anything but its <b>Update</b> button in
+      <b>AI providers</b>, it disables the agent, and that same button lays the maker's program
+      again.</p>
+      <h3>What you will see</h3>
+      <ul class="plain">
+        <li><b>A warning in the middle of the screen: <em>The pool was changed</em>.</b> A file of
+          the pool was changed while the agent was running. The agent keeps working for now. If
+          the files are not put back, the agent will be disabled the next time the pool starts.
+          The warning names the files.</li>
+        <li><b>A notice where the pool was: <em>The Caesar agent is disabled</em>.</b> The pool
+          was not started. The notice names the files that differ. The rest of the computer
+          works as before: the desktop, your programs and your files.</li>
+      </ul>
+      <p>If the notice says the kernel running cannot check the pool's image, nothing is wrong
+      with the pool: the computer is still on the kernel from before an update. Restart the
+      computer and the pool starts. If you chose an older kernel at the boot menu, start the newest
+      one instead.</p>
+      <h3>Put the pool back</h3>
+      <ol>
+        <li>Open <b>Software</b> from the menu.</li>
+        <li>Select the <b>Caesar Update</b> tab.</li>
+        <li>Press <b>Restore the pool from this computer</b>, and type your password when it is
+          asked for.</li>
+        <li>Wait for the line that says how it went. The pool starts again by itself and the
+          agent is back.</li>
+        <li>If the line says a file's copy is not kept on this computer, connect the computer to
+          the internet and press <b>Restore the pool from the signing server</b>. It fetches the
+          newest signed version from the update server, checks it against Modulatio's key, and
+          lays it.</li>
+      </ol>
+      <p>The same two from a terminal, for when the desktop cannot be used (the second console,
+      Ctrl+Alt+F2, is always there):</p>
+      <pre><code>sudo caesar-kernel pool restore local
+sudo caesar-kernel pool restore server</code></pre>
+      <p>Restoring lays back each file that differs, as the newest signed version has it, and
+      takes away a file added to the pool's folders that the pool would load. It does not touch the agent's
+      memory, your settings, your conversations or your files, and it is recorded in the log.
+      If neither form can put the pool back, return to a restore point (2.15), and report it
+      (2.32).</p>
+      <h3>Why it happens</h3>
+      <p>Something other than an update changed a file of the pool: a program, an edit made by
+      hand, or the agent itself, asked to change its own pool. A change reaches the pool only in a
+      signed update, so if you want the pool to work differently, ask for it as a feature
+      (2.32).</p>
+      <h3>A file of your own in the pool's folders</h3>
+      <p>The pool works as long as each of its own files is there and unchanged. A file of your
+      own beside them does not disable it: a copy you kept before an edit
+      (<code>run.before</code>), a note, an editor's swap file. Nothing in the pool reads such a
+      file, so it is left where it is, never warned of, and named once in the log.</p>
+      <p>A file the pool <em>would</em> load is different, because it changes what the pool
+      does. That is a file of Python code (a name ending <code>.py</code>, <code>.pyc</code> or
+      <code>.so</code>), a file in <code>seats/bin</code> or in a harness's plugin folder, a
+      file in the seats' folder with a name the seats' own files use (<code>run</code>,
+      <code>own</code>, <code>settings.json</code>), or a link to a folder. One of those
+      disables the pool as a changed file does, and restoring takes it away.</p>
+      <h3>The first sealed update</h3>
+      <p>When a computer first takes 0.9.20 or a later update, a file found in the pool's
+      folders that is no part of the pool and that the pool would load is moved once to
+      <code>/var/lib/caesar/door/pool-set-aside</code>, at the path it had, and the move is
+      recorded. Nothing is deleted, and the pool is not disabled for it.</p>
+      <h3>Words put to the agent with nobody at the keyboard</h3>
+      <p>Only the pool puts words in front of the agent. What you say at the open microphone is
+      heard by the pool itself (2.21). A program that must speak to the agent by itself, such
+      as one that tells it a report has arrived, is placed by an administrator in
+      <code>/etc/caesar/pool-wake.d</code>. The pool runs each program there once a minute, and
+      whatever one prints is sent to the agent as if you had typed it and pressed Enter; a
+      program with nothing to say prints nothing. The program must belong to root, be
+      executable, and be writable by nobody else, or it is passed over. It is run without the
+      agent's authority: it can say words, and cannot use the agent's tools. A line sent this way
+      carries whatever you had typed and not yet sent, so a wake program should wait until
+      the keyboard has been quiet for a while; Caesar's own waits twenty minutes. What the
+      folder holds is made known to the agent at each start.</p>
+    </div>
+  </section>
 </div>
 
 <div class="part" id="building">
@@ -2758,27 +2901,30 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           with a key of its own instead of Super+T, which removes the cause as found; it has not
           yet been seen side by side with the old way. If it happens, press and release the
           Super key once on the other computer.</li>
-        <li><b>The harnesses in the pool do not all do the same yet.</b> Claude Code and
-          Antigravity are the furthest along: their helpers pass the door and are named in the
-          record (2.5). From update 0.8.33 Grok Build's helpers do too, and its own scheduler,
-          searches and picture tools are refused in the pool; this was tried outside the pool
-          only. Codex and OpenCode have no helpers that reach the door, and Grok Build
-          cannot be handed the agent's memory cues with a message: they are kept and handed
-          over with its first act after. OpenCode is handed them with each message from
-          update 0.9.4. The differences
-          are being measured one harness at a time and closed.</li>
+        <li><b>The harnesses in the pool do not all do the same yet.</b> Every harness's helpers
+          pass the door and are named in the record (2.5): Claude Code's and Antigravity's, Grok
+          Build's from update 0.8.33 (tried outside the pool only), and from update 0.9.20 Codex's,
+          OpenCode's and Feng TUI's. Feng TUI's sub-agents run one after another, never several at
+          once. Grok Build cannot be handed the agent's memory cues with a message: they are kept
+          and handed over with its first act after. The differences are being measured one
+          harness at a time and closed.</li>
         <li><b>An old Antigravity conversation is not taken up</b> after an update changes the
           tools its agent is offered (2.11). The pool says so and begins a new conversation; the
           old one can still be read in Conversations.</li>
         
+        <li><b>Play games in a window: only the turquoise arrows move or resize it.</b> In
+          Battle.net's window, the pointer can turn into a black double-headed or diagonal arrow
+          over Battle.net's own edges and the dark parts near them. Those arrows come from Wine and
+          gamescope, the programs that keep Battle.net in its window, and they do nothing: Battle.net
+          stays where it is. The window is moved and resized only where the pointer shows Caesar's
+          turquoise arrows, on its title bar and its outer edges. This is how Wine and gamescope
+          behave together, not a fault of Caesar or Colosseum. The first drag after leaving the
+          whole screen can flicker for a moment, and the window does not take the patio's size by
+          itself: drag its edges to the size you want.</li>
         <li><b>Play games in a window and Battle.net.</b> On one computer with an NVIDIA card, a
           game started from Colosseum with <b>Play games in a window</b> (gamescope) is cut off by
           the desktop, and Battle.net closes with it. Until this is fixed, start that game without
           Play games in a window.</li>
-        <li><b>A game's window vanished after Restore.</b> On one computer, World of Warcraft's
-          window vanished, the game still running, after <b>Restore</b> was pressed on the Windows
-          title bar Wine draws inside it. It followed a fault fixed in update 0.9.19 and has not
-          been seen since. If it happens, end the game and start it again, and send a report.</li>
         <li><b>A launcher such as Battle.net's is drawn small in the middle of a black screen
           after Super+F11.</b> Its window has one fixed size, and Caesar holds the whole screen
           you gave it. Press Super+F11 again to put it back. Nothing needs doing: games started
@@ -2798,6 +2944,10 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
       <h2>4.2 Cosmetic issues</h2>
       <p>These issues affect presentation, not function.</p>
       <ul class="plain">
+        <li><b>Black bars in World of Warcraft's window.</b> The game keeps its login and
+          character screens between the shapes 5:4 and 16:9 and paints the rest of its window
+          black: above and below the picture in a window narrower than 5:4, at its sides in one
+          wider than 16:9. This is the game's own. The whole screen (Super+F11) shows no bars.</li>
         <li>The shipped shortcuts have none for the skills folder; open <b>Skills</b> from the
           menu, or add it to the shortcut bar with <b>+</b>.</li>
         <li><b>A desktop icon can stay under the top bar.</b> An icon the desktop has a place
