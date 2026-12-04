@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.29</p>
+  <p class="eyebrow">User manual · Caesar 0.9.30</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -740,6 +740,10 @@
       This is not a security gap: the policy list exists to prevent <em>accidental</em> actions,
       not to restrict the agent. Each raise, and every action taken under it, is recorded in the
       log.</p>
+      <p>From update 0.9.30, when one command would do several things the door stops, the door
+      names all of them in one answer, under a number, instead of one at a time. The agent can
+      open everything that answer named at once by giving the number, or open one of them alone.
+      Either way, the log records each action it opened.</p>
       <p>An agent harness may start helpers of its own: Claude Code's sub-agents, Antigravity's,
       Codex's and OpenCode's workers, and from update 0.9.20 Feng TUI's sub-agents (2.11). A helper
       may start helpers of its own. They reach the door through the harness, so each action of
