@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.26</p>
+  <p class="eyebrow">User manual · Caesar 0.9.27</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -534,7 +534,7 @@
           <tr><td>House</td><td>Opens your home folder</td></tr>
           <tr><td>Computer</td><td>Shows the computer's drives and anything plugged into it</td></tr>
           <tr><td>Trash</td><td>Opens the bin, where deleted files wait until it is emptied</td></tr>
-          <tr><td>Terminal</td><td>Opens a command-line terminal</td></tr>
+          <tr><td>Terminal</td><td>Opens a command-line terminal, Lunduke Terminal, in its amber look. <b>Ctrl + Shift + P</b> steps the window through the looks it has: amber, green, cyan, red, purple and Charm (Caesar's own colours), and the terminal's own, some with a glowing screen. Its Settings window (<b>Ctrl + Shift + S</b>) keeps a look for every new window. The brush leaves the terminal as it is</td></tr>
           <tr><td>Screenshot</td><td>Opens the screenshot tool. Each picture is copied to the clipboard; Save keeps it, in Pictures/Screenshots unless you choose another folder. A picture on the clipboard pasted into a folder in the file manager is saved there as a new file. Print picks an area directly. Installed from the Store on first use</td></tr>
           <tr><td>Panes</td><td>Rearranges all open windows</td></tr>
           <tr><td>Brush</td><td>Applies the next colour scheme</td></tr>
@@ -831,6 +831,10 @@
       <h2>2.6 Signing in</h2>
       <p>This section describes each sign-in method, including why the first text console,
       which requires no password, is not a security risk.</p>
+      <p>The sign-in screen runs under an account of its own that has no rights on the computer.
+      Only checking the password, opening a stick's data, and restarting or shutting down are done
+      with the computer's rights, by a small helper that answers the sign-in screen alone and ends
+      once someone has signed in.</p>
       <p>Once you have signed in, your desktop is a sign-in session of the computer itself.
       When a program needs an administrator for something, a password window opens and asks for
       an administrator's password. Someone without an administrator account can ask an
@@ -886,7 +890,7 @@
       <p>Double-click a file to open it. Pictures (PNG, JPEG, GIF, WebP, SVG, BMP and TIFF) open in
       the <b>image viewer</b>, LXImage-Qt, which is also in the menu. Its arrow buttons go to the
       previous or next picture in the same folder. Text files open in FeatherPad, and music and
-      video in mpv. To use another program for a kind of file, right-click the file, choose
+      video in Lunduke Video. To use another program for a kind of file, right-click the file, choose
       <b>Open With</b> and then <b>Other Applications</b>, pick the program, and tick <b>Set
       selected application as default action of this file type</b>.</p>
       <p>To format a USB drive or a memory card, open it in the file window, right-click an empty
@@ -962,7 +966,7 @@
       <code>red</code> or <code>purple</code>. The scheme applies immediately, from the
       next line onward, and is retained for later sessions. <code>house</code> is Charm's
       colours, a dark violet background with purple and pink accents. The others are one
-      colour each on black. On the computer's own text screen the conversation uses its eight
+      colour each on black, the same colours as the terminal's looks of those names. On the computer's own text screen the conversation uses its eight
       colours, and with <code>NO_COLOR</code> set it uses none.</p>
       <figure>
         <img src="fig/29-feng-tui-theme.png" alt="The desktop after the brush moved to green: Feng-TUI follows it, the name, the question bar and the input frame turning green, with the brain shown while the model thinks">
@@ -2496,8 +2500,10 @@ reboot -f</code></pre>
       and you are told by email.</p>
       <p>You can also ask the agent to report a bug or request a feature for you. It checks on the
       computer which of the two it is and tells you, gathers the version, the computer and what
-      shows the fault, shows you what will be sent, and sends it with your email address once you
-      agree.</p>
+      shows the fault, and then asks you once: it shows what will be sent, says the report is shown
+      in Modulatio's Discord unless you keep it private, and asks for your email address if it does
+      not have it. It sends the report once you agree, and does not ask again about anything you
+      already told it.</p>
       <p>Every report is answered by email with its own number, such as <code>CB-0001</code>. Keep
       the number in the subject when you write about the same report, and include it in the title
       on the form to add to a report: what you send is filed with the report it names. Modulatio
@@ -2618,7 +2624,10 @@ reboot -f</code></pre>
       older. In the second it reads the memories it has not used for the longest, about
       twenty a night, and takes out of what is searched those that are records of finished work or
       that another memory says again. Nothing is destroyed: each is kept whole with the reason, and
-      the agent can put one back. Tell the agent to dream and it does both parts then.</p>
+      the agent can put one back. From update 0.9.27 a memory that names a program, a script or a
+      service still on the computer is never taken out, since it may be the only account of why
+      that thing is there: the agent keeps it until the thing itself is retired, with your word
+      when it is yours. Tell the agent to dream and it does both parts then.</p>
       <p>It also dreams by itself, once a night between 03:00 and 06:00, when someone has spoken to it
       since the last time and the seat has been still for twenty minutes. A computer that is off at
       night is woken on a later day instead, once a day and a half has passed and the seat has been
@@ -2925,6 +2934,12 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           not reach the password box, close the notice, then select the password box before
           typing. Characters you type may not appear until the screen is redrawn, although
           they are received.</li>
+        <li><b>Quiet lines in the red and purple terminal looks.</b> Feng TUI shows its quieter
+          lines in a dimmer tone of its colour. In Lunduke Terminal's red and purple looks they show
+          as bright as the rest: the terminal raises dark colours so they stay readable, and pure red
+          and purple are already at that floor. The marks at the start of each line still tell them
+          apart. No colour look shows a failure in red; its x mark still shows. The amber, green,
+          cyan and Charm looks show the dimmer tone.</li>
         <li><b>NoMachine and the Super key.</b> The pool takes the keyboard when it starts, after
           an update or a restart of the pool. If a NoMachine window showing another computer is in
           front at that moment, the other computer can be left with the Super key held, and the
@@ -2951,11 +2966,11 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           turquoise arrows, on its title bar and its outer edges. This is how Wine and gamescope
           behave together, not a fault of Caesar or Colosseum. The first drag after leaving the
           whole screen can flicker for a moment, and the window does not take the patio's size by
-          itself: drag its edges to the size you want.</li>
-        <li><b>Play games in a window and Battle.net.</b> On one computer with an NVIDIA card, a
-          game started from Colosseum with <b>Play games in a window</b> (gamescope) is cut off by
-          the desktop, and Battle.net closes with it. Until this is fixed, start that game without
-          Play games in a window.</li>
+          itself: drag its edges to the size you want. gamescope draws the launcher at one size and
+          fits that picture inside the window, so a window of another shape shows black bands
+          beside or above and below it; choosing <b>screen</b> as the size in Colosseum's settings
+          avoids them. Dragging the window's left or right edge can take it over the pool or off
+          the screen.</li>
         <li><b>A launcher such as Battle.net's is drawn small in the middle of a black screen
           after Super+F11.</b> Its window has one fixed size, and Caesar holds the whole screen
           you gave it. Press Super+F11 again to put it back. Nothing needs doing: games started
