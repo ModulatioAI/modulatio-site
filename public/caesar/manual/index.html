@@ -128,7 +128,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.30</p>
+  <p class="eyebrow">User manual · Caesar 0.9.31</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -1228,6 +1228,17 @@
       with no choice of its own then starts on its own sign-in. Feng TUI's
       own ChatGPT and xAI sign-ins, and every API key, are kept in the system's key store, which
       the door alone opens (2.24).</p>
+      <p><b>How many steps Feng TUI takes in one answer.</b> Each act it makes, such as running a
+      command or reading a file, is a step, and one answer may take at most 24. From update 0.9.31,
+      three steps before that end it is told so, and asked to use them to save what is done and to
+      say what was done, what is left and how to go on; ask it to go on from there. A different
+      number for this computer alone is a customization of this computer, not a change to Caesar:
+      ask the agent to make it, or run <code>echo '{"steps": 40}' | sudo caesar-config keep</code>.
+      Changing it from a settings window asks for your password. Never change the number in
+      Caesar's own code: that code is sealed, and a changed file there disables the Caesar agent
+      in the pool (2.35). Also from update 0.9.31, an answer that fails part-way, such as one
+      whose act got no answer in time, is kept in the conversation as one that did not finish, so
+      the agent's next answer does not take its work for done.</p>
       <p><b>Antigravity</b> is Google's harness. It thinks only through its own Google sign-in, so
       it uses your Google AI plan, and nothing of Caesar's is handed to it. Choose
       <b>Google sign-in · Antigravity</b> in the wizard: it shows a Google page to open, and the
@@ -1375,11 +1386,14 @@
       Steam and most games, open in normal windows on the desktop. The desktop starts
       the Xwayland compatibility server with itself and keeps it running, so such programs, and a
       remote desktop that looks for it, find it at once.</p>
-      <p><b>Discord.</b> Discord's own build plays no videos or GIFs: it ships without the H.264
-      video decoder they use. When you start it, a notice beside the shortcut bar says so, with
-      <b>Open anyway</b>, <b>Cancel</b> and <b>Don't ask again</b>. Vesktop, in Software as
-      <code>vesktop</code>, is an unofficial Discord client that plays them and signs in to the
-      same account.</p>
+      <p><b>Discord.</b> Discord plays its videos, GIFs and other people's streams with Cisco's
+      OpenH264 decoder, kept in your Discord folder, and at every start deletes the build it needs.
+      Caesar keeps that build in place for everyone on the computer who uses Discord: it fetches
+      it from Cisco, checks it against the sum Cisco publishes, and locks it in each person's
+      <code>~/.config/discord/discord_asset_cache/openh264</code> so Discord cannot delete it. This
+      happens when Discord is installed or updated, each time it starts, and once a day; the first
+      time you start Discord, close it and open it again if a video does not play. When Discord is
+      removed, the lock is let go.</p>
       <p><b>LibreOffice</b> is not on the installation media from 0.8.1, which keeps the media
       smaller. A computer installed from an earlier medium keeps it. To add it, search for
       <code>libreoffice</code> in Software.</p>
@@ -1956,7 +1970,8 @@ reboot -f</code></pre>
       <h2>2.23 The status card</h2>
       <p>The status card opens beside the shortcut bar when you select the dot on the bar, and
       folds away again when you select it once more. It shows the computer's state at a glance:
-      processor and memory use, each graphics card and its memory, network traffic, the free space
+      processor and memory use, each graphics card and its memory (NVIDIA's, and from update
+      0.9.31 AMD's and Intel's, with what their drivers report), network traffic, the free space
       on each data volume and system pool, the number of memories the agent holds, and the notes
       waiting for it. The dot gives the verdict; when something needs attention, the card lists
       it, such as a failed scheduled job or a degraded array, and something worse than before
@@ -2137,13 +2152,22 @@ reboot -f</code></pre>
       <code>WEBSEARCH=yes</code> in <code>/etc/caesar/inference.conf</code>, that page can search
       the web with DuckDuckGo; each search is recorded, with what was asked. The setting takes
       effect when the server is started again.</p>
-      <p>The model server is llama.cpp 0.8.0. A model on the graphics cards that is larger than
+      <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
       well, so loading it does not push running programs out to swap. When the computer starts,
       the server waits before reading its model in: for every other service to be running, for the
       desktop of the person at the screen and its status card, and for the file systems to finish
       reading in their free space, for ten minutes at most. Its log on the <b>Server</b> page says
       what it is waiting for.</p>
+      <p>A few settings are kept beside a model, in the file named like it with <code>.conf</code>
+      added, and take effect when the server starts again. From update 0.9.31:
+      <code>LAZY=off</code> keeps in memory a part of the model too large to load at once, which
+      llama.cpp otherwise reads from the drive for every word it writes: Qwen 4 keeps 20 GB of
+      this kind, and writes about three times faster with it in memory, at the cost of that much
+      of the computer's memory. <code>CPU_NODE=N</code> keeps the server on one processor socket
+      of a computer that has two, the one nearest its graphics cards: spread over both, it wrote
+      at a third of the speed. <code>TENSOR_SPLIT</code> gives each card its share of the model,
+      and <code>OVERRIDE_TENSOR</code> places named parts of it on a chosen card.</p>
       <p>A model served here can then be chosen as a provider (2.10). Programs that keep a model by
       name, such as Open WebUI, can be given a short one in place of its path:
       <code>caesar-kernel models settings ALIAS name</code>.</p>
@@ -2945,6 +2969,11 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           once. Grok Build cannot be handed the agent's memory cues with a message: they are kept
           and handed over with its first act after. The differences are being measured one
           harness at a time and closed.</li>
+        <li><b>Lunduke Terminal can show no text with its glowing effects</b> on some NVIDIA
+          cards (seen on a GTX 1080): only the glow is drawn. Its <b>Plain</b> look draws no
+          effects (<b>Ctrl + Shift + P</b> to try it, <b>Ctrl + Shift + S</b> to keep it), or
+          <code>renderer=cpu</code> in <code>~/.config/lunduke-terminal/settings.ini</code> draws
+          the effects with the processor. The cause is being looked for.</li>
         <li><b>An old Antigravity conversation is not taken up</b> after an update changes the
           tools its agent is offered (2.11). The pool says so and begins a new conversation; the
           old one can still be read in Conversations.</li>
