@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1306" width="440" height="1306" role="img" aria-labelledby="t d" font-family="Inter,'DejaVu Sans','Noto Sans','Liberation Sans',Arial,Helvetica,sans-serif">
+<title id="t">From power-on to an agent in its seat</title>
+<desc id="d">A flow chart. 1: Caesar&#x27;s kernel starts, with Modulatio&#x27;s certificate built into it. 2: each service of Caesar&#x27;s asks first for the pool&#x27;s image to be opened. If the kernel does not hold the certificate the image is signed under, nothing of Caesar&#x27;s opens: restart on the newest kernel. If the image&#x27;s signature is not good or a block does not read as signed, the image is refused and the door, the hub, the pool and the services stay stopped. 3: the image is opened read-only and laid over the files on the disk; a copy that differs is written again from the image. 4: the door starts; the hub starts, makes its key and hands the door the public half. 5: you sign in; the pool&#x27;s start makes the pool&#x27;s key and hands the door its public half. If the pool&#x27;s files do not stand as a signed list names them, no key is taken and the pool is locked. 6: the seat&#x27;s launcher makes the seat&#x27;s key, and the pool&#x27;s key signs its handing to the door. 7: the harness starts as the account caesar-seat, without privilege, holding the seat&#x27;s key and not the pool&#x27;s. The agent is in its seat.</desc>
+<defs><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e4ff"/></marker><marker id="sc" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#00e4ff"/></marker><marker id="ey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffeb00"/></marker><marker id="sy" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ffeb00"/></marker><marker id="eg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ce08a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5ce08a"/></marker><marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker><marker id="sr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ff6b6b"/></marker><marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b79cff"/></marker><marker id="sv" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b79cff"/></marker><marker id="en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8ea0"/></marker><marker id="sn" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a8ea0"/></marker><marker id="ei" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e4e6ec"/></marker><marker id="si" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e4e6ec"/></marker></defs>
+<rect width="440" height="1306" fill="#0e1118"/>
+<text x="20" y="26" font-size="11.5" fill="#a3a8ba" font-weight="700" letter-spacing="1">A · FROM POWER-ON TO AN AGENT IN ITS SEAT</text>
+<rect x="38.0" y="44.0" width="242" height="34" rx="17.0" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="159.0" y="65.5" font-size="12.5" fill="#e4e6ec" font-weight="700" text-anchor="middle">The computer starts</text>
+<polyline points="159.0,78 159.0,104" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="104" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="124.625" font-size="12.5" fill="#e4e6ec">Caesar&#x27;s kernel starts.</text>
+<text x="50" y="140.825" font-size="12.5" fill="#e4e6ec">Modulatio&#x27;s certificate is built</text>
+<text x="50" y="157.025" font-size="12.5" fill="#e4e6ec">into it.</text>
+<circle cx="28" cy="138.375" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="142.575" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">1</text>
+<polyline points="159.0,172.75 159.0,198.75" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="198.75" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="219.375" font-size="12.5" fill="#e4e6ec">Each service of Caesar&#x27;s asks</text>
+<text x="50" y="235.575" font-size="12.5" fill="#e4e6ec">first for the pool&#x27;s image to be</text>
+<text x="50" y="251.775" font-size="12.5" fill="#e4e6ec">opened.</text>
+<circle cx="28" cy="233.125" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="237.325" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">2</text>
+<polyline points="159.0,267.5 159.0,293.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<polygon points="159.0,293.5 290.0,353.5 159.0,413.5 28.0,353.5" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="342.25" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Does the kernel</text>
+<text x="159.0" y="357.875" font-size="12.5" fill="#e4e6ec" text-anchor="middle">hold the certificate the image</text>
+<text x="159.0" y="373.5" font-size="12.5" fill="#e4e6ec" text-anchor="middle">is signed under?</text>
+<polyline points="290,353.5 316,353.5" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="329" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="340.5" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="316.06" width="112" height="74.88" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="333.835" font-size="11.5" fill="#e4e6ec">Nothing of</text>
+<text x="324" y="348.835" font-size="11.5" fill="#e4e6ec">Caesar&#x27;s opens.</text>
+<text x="324" y="363.835" font-size="11.5" fill="#e4e6ec">Restart on the</text>
+<text x="324" y="378.835" font-size="11.5" fill="#e4e6ec">newest kernel.</text>
+<polyline points="159.0,413.5 159.0,439.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="419" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="430.5" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<polygon points="159.0,439.5 290.0,499.5 159.0,559.5 28.0,499.5" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="488.25" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Is its signature</text>
+<text x="159.0" y="503.875" font-size="12.5" fill="#e4e6ec" text-anchor="middle">good, and does every block</text>
+<text x="159.0" y="519.5" font-size="12.5" fill="#e4e6ec" text-anchor="middle">read as signed?</text>
+<polyline points="290,499.5 316,499.5" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="475" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="486.5" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="454.7" width="112" height="89.60000000000001" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="472.47499999999997" font-size="11.5" fill="#e4e6ec">Image refused.</text>
+<text x="324" y="487.47499999999997" font-size="11.5" fill="#e4e6ec">Door, hub, pool</text>
+<text x="324" y="502.47499999999997" font-size="11.5" fill="#e4e6ec">and services</text>
+<text x="324" y="517.4749999999999" font-size="11.5" fill="#e4e6ec">stay stopped.</text>
+<text x="324" y="532.4749999999999" font-size="11.5" fill="#e4e6ec">See 2.35.</text>
+<polyline points="159.0,559.5 159.0,585.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="565" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="576.5" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<rect x="28" y="585.5" width="262" height="85.0" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="606.125" font-size="12.5" fill="#e4e6ec">The image is opened read-only</text>
+<text x="50" y="622.325" font-size="12.5" fill="#e4e6ec">and laid over the files on the</text>
+<text x="50" y="638.525" font-size="12.5" fill="#e4e6ec">disk. A copy that differs is</text>
+<text x="50" y="654.725" font-size="12.5" fill="#e4e6ec">written again from the image.</text>
+<circle cx="28" cy="628.0" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="632.2" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">3</text>
+<polyline points="159.0,670.5 159.0,696.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="696.5" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="717.125" font-size="12.5" fill="#e4e6ec">The door starts. The hub starts,</text>
+<text x="50" y="733.325" font-size="12.5" fill="#e4e6ec">makes its key, and hands the</text>
+<text x="50" y="749.525" font-size="12.5" fill="#e4e6ec">door the public half.</text>
+<circle cx="28" cy="730.875" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="735.075" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">4</text>
+<polyline points="159.0,765.25 159.0,791.25" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="791.25" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="811.875" font-size="12.5" fill="#e4e6ec">You sign in. The pool&#x27;s start</text>
+<text x="50" y="828.075" font-size="12.5" fill="#e4e6ec">makes the pool&#x27;s key and hands</text>
+<text x="50" y="844.275" font-size="12.5" fill="#e4e6ec">the door its public half.</text>
+<circle cx="28" cy="825.625" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="829.825" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">5</text>
+<polyline points="159.0,860.0 159.0,886.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<polygon points="159.0,886.0 290.0,946.0 159.0,1006.0 28.0,946.0" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="934.75" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Do the pool&#x27;s</text>
+<text x="159.0" y="950.375" font-size="12.5" fill="#e4e6ec" text-anchor="middle">files stand as a signed list</text>
+<text x="159.0" y="966.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">names them?</text>
+<polyline points="290,946.0 316,946.0" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="922" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="933.0" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="893.84" width="112" height="104.32000000000001" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="911.615" font-size="11.5" fill="#e4e6ec">No key taken.</text>
+<text x="324" y="926.615" font-size="11.5" fill="#e4e6ec">The pool is</text>
+<text x="324" y="941.615" font-size="11.5" fill="#e4e6ec">locked; the</text>
+<text x="324" y="956.615" font-size="11.5" fill="#e4e6ec">notice names</text>
+<text x="324" y="971.615" font-size="11.5" fill="#e4e6ec">the files.</text>
+<text x="324" y="986.615" font-size="11.5" fill="#e4e6ec">See 2.35.</text>
+<polyline points="159.0,1006.0 159.0,1032.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="1012" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="1023.0" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<rect x="28" y="1032.0" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="1052.625" font-size="12.5" fill="#e4e6ec">The seat&#x27;s launcher makes the</text>
+<text x="50" y="1068.825" font-size="12.5" fill="#e4e6ec">seat&#x27;s key. The pool&#x27;s key signs</text>
+<text x="50" y="1085.025" font-size="12.5" fill="#e4e6ec">its handing to the door.</text>
+<circle cx="28" cy="1066.375" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="1070.575" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">6</text>
+<polyline points="159.0,1100.75 159.0,1126.75" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="1126.75" width="262" height="101.25" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="1147.375" font-size="12.5" fill="#e4e6ec">The harness starts as the</text>
+<text x="50" y="1163.575" font-size="12.5" fill="#e4e6ec">account caesar-seat: without</text>
+<text x="50" y="1179.775" font-size="12.5" fill="#e4e6ec">privilege, with no way to gain</text>
+<text x="50" y="1195.975" font-size="12.5" fill="#e4e6ec">any, holding the seat&#x27;s key and</text>
+<text x="50" y="1212.175" font-size="12.5" fill="#e4e6ec">not the pool&#x27;s.</text>
+<circle cx="28" cy="1177.375" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="1181.575" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">7</text>
+<polyline points="159.0,1228.0 159.0,1254.0" fill="none" stroke="#5ce08a" stroke-width="2" stroke-linejoin="round" marker-end="url(#eg)"/>
+<rect x="38.0" y="1254.0" width="242" height="34" rx="17.0" fill="#131620" stroke="#5ce08a" stroke-width="1.5"/>
+<text x="159.0" y="1275.5" font-size="12.5" fill="#e4e6ec" font-weight="700" text-anchor="middle">The agent is in its seat</text>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1884" width="440" height="1884" role="img" aria-labelledby="t d" font-family="Inter,'DejaVu Sans','Noto Sans','Liberation Sans',Arial,Helvetica,sans-serif">
+<title id="t">The layout of the pool, the door and the hub in Caesar 0.9.32, in three parts</title>
+<desc id="d">Part 1, what the kernel checks: Modulatio signs each update&#x27;s image; the kernel, which holds Modulatio&#x27;s certificate, opens the image only with a good signature and checks every block as it is read. Part 2, the agent&#x27;s way to the door: the pool&#x27;s start hands the door the public half of the pool&#x27;s key; the seat&#x27;s key is handed over signed by the pool&#x27;s key; the harness of another maker runs as the account caesar-seat without privilege, and its calls reach the door through Caesar&#x27;s tool server, each signed with the seat&#x27;s key. Part 3, Caesar&#x27;s own programs and add-ons: a program that holds no key sends one request to the hub, which hands it on signed with the hub&#x27;s key; the door starts each add-on itself, as an account of its own with no privilege and no key.</desc>
+<defs><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e4ff"/></marker><marker id="sc" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#00e4ff"/></marker><marker id="ey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffeb00"/></marker><marker id="sy" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ffeb00"/></marker><marker id="eg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ce08a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5ce08a"/></marker><marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker><marker id="sr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ff6b6b"/></marker><marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b79cff"/></marker><marker id="sv" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b79cff"/></marker><marker id="en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8ea0"/></marker><marker id="sn" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a8ea0"/></marker><marker id="ei" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e4e6ec"/></marker><marker id="si" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e4e6ec"/></marker></defs>
+<rect width="440" height="1884" fill="#0e1118"/>
+<text x="20" y="28" font-size="12" fill="#00e4ff" font-weight="700" letter-spacing="1">1 · WHAT THE KERNEL CHECKS</text>
+<line x1="20" y1="36" x2="420" y2="36" stroke="#2a3042" stroke-width="1"/>
+<rect x="20" y="50" width="400" height="84" rx="7" fill="#131620" stroke="#e4e6ec" stroke-width="1.5"/>
+<text x="32" y="72.8" font-size="13.5" fill="#e4e6ec" font-weight="700">MODULATIO</text>
+<text x="32" y="92.95" font-size="13" fill="#a3a8ba">Not on your computer. Signs each update&#x27;s image</text>
+<text x="32" y="109.85" font-size="13" fill="#a3a8ba">and its list of files. Its private key stays there.</text>
+<polyline points="220,134 220,176" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="229" y="148" width="160" height="19" fill="#0e1118"/>
+<text x="232" y="160.0" font-size="12.5" fill="#a3a8ba">signed, in each update</text>
+<rect x="20" y="176" width="400" height="128" rx="7" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="32" y="198.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE SIGNED IMAGE</text>
+<text x="32" y="218.95000000000002" font-size="13" fill="#a3a8ba">Read-only, one for each version. Holds the pool,</text>
+<text x="32" y="235.85000000000002" font-size="13" fill="#a3a8ba">the door, the hub, Caesar&#x27;s services, the harness</text>
+<text x="32" y="252.75" font-size="13" fill="#a3a8ba">launchers, the command that opens it, and the</text>
+<text x="32" y="269.65000000000003" font-size="13" fill="#a3a8ba">certificates. A changed copy on the disk is</text>
+<text x="32" y="286.55" font-size="13" fill="#a3a8ba">written again from it.</text>
+<polyline points="220,366 220,304" fill="none" stroke="#00e4ff" stroke-width="2" stroke-linejoin="round" marker-end="url(#ec)" marker-start="url(#sc)"/>
+<rect x="229" y="312" width="167" height="51" fill="#0e1118"/>
+<text x="232" y="325.0" font-size="12.5" fill="#00e4ff">opened only with a good</text>
+<text x="232" y="341.0" font-size="12.5" fill="#00e4ff">signature; every block</text>
+<text x="232" y="357.0" font-size="12.5" fill="#00e4ff">checked as it is read</text>
+<rect x="20" y="366" width="400" height="92" rx="7" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="32" y="388.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE KERNEL</text>
+<text x="32" y="408.95" font-size="13" fill="#a3a8ba">Modulatio&#x27;s certificate is built into it. It keeps</text>
+<text x="32" y="425.84999999999997" font-size="13" fill="#a3a8ba">each key&#x27;s private half: programs sign with it,</text>
+<text x="32" y="442.75" font-size="13" fill="#a3a8ba">and none can read it out.</text>
+<text x="20" y="498" font-size="12" fill="#00e4ff" font-weight="700" letter-spacing="1">2 · THE AGENT&#x27;S WAY TO THE DOOR</text>
+<line x1="20" y1="506" x2="420" y2="506" stroke="#2a3042" stroke-width="1"/>
+<rect x="20" y="520" width="400" height="58" rx="7" fill="#131620" stroke="#e4e6ec" stroke-width="1.5"/>
+<text x="32" y="542.8" font-size="13.5" fill="#e4e6ec" font-weight="700">YOU</text>
+<text x="32" y="562.9499999999999" font-size="13" fill="#a3a8ba">Type or speak to the agent in the pool.</text>
+<polyline points="220,578 220,608" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="229" y="586" width="76" height="19" fill="#0e1118"/>
+<text x="232" y="598.0" font-size="12.5" fill="#a3a8ba">your words</text>
+<rect x="12" y="618" width="416" height="324" rx="10" fill="none" stroke="#00e4ff" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="100" y="610" width="274" height="16" fill="#0e1118"/>
+<text x="107" y="622" font-size="10.5" fill="#00e4ff" font-weight="700" letter-spacing="0.6">FROM THE SIGNED IMAGE · RUNS AS ROOT</text>
+<rect x="20" y="632" width="400" height="300" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="32" y="655" font-size="14" fill="#e4e6ec" font-weight="700">THE POOL</text>
+<text x="32" y="677.0" font-size="13" fill="#a3a8ba">Its start makes the pool&#x27;s key. The console in it</text>
+<text x="32" y="693.9" font-size="13" fill="#a3a8ba">starts the seat&#x27;s launcher.</text>
+<rect x="32" y="722" width="376" height="198" rx="10" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="46" y="714" width="256" height="16" fill="#0e1118"/>
+<text x="53" y="726" font-size="10.5" fill="#b79cff" font-weight="700" letter-spacing="0.6">NO PRIVILEGE · ACCOUNT caesar-seat</text>
+<rect x="44" y="742" width="352" height="74" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
+<text x="56" y="764.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE SEAT: another maker&#x27;s harness</text>
+<text x="56" y="784.9499999999999" font-size="13" fill="#a3a8ba">Claude Code · Codex · Grok Build · OpenCode ·</text>
+<text x="56" y="801.8499999999999" font-size="13" fill="#a3a8ba">Antigravity</text>
+<polyline points="220,816 220,830" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ev)"/>
+<rect x="44" y="830" width="352" height="78" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
+<text x="56" y="852.8" font-size="13.5" fill="#e4e6ec" font-weight="700">CAESAR&#x27;S TOOL SERVER</text>
+<text x="56" y="872.9499999999999" font-size="13" fill="#a3a8ba">the harness&#x27;s one way to the door; signs</text>
+<text x="56" y="889.8499999999999" font-size="13" fill="#a3a8ba">every call with the seat&#x27;s key</text>
+<polyline points="40,932 40,1040" fill="none" stroke="#ffeb00" stroke-width="2" stroke-linejoin="round" marker-end="url(#ey)"/>
+<rect x="47" y="956" width="107" height="65" fill="#0e1118"/>
+<text x="50" y="968.0" font-size="12" fill="#ffeb00">the pool&#x27;s</text>
+<text x="50" y="983.4" font-size="12" fill="#ffeb00">public half,</text>
+<text x="50" y="998.8" font-size="12" fill="#ffeb00">from the pool&#x27;s</text>
+<text x="50" y="1014.2" font-size="12" fill="#ffeb00">own start</text>
+<polyline points="170,932 170,1040" fill="none" stroke="#ffeb00" stroke-width="2" stroke-linejoin="round" marker-end="url(#ey)"/>
+<rect x="177" y="956" width="93" height="65" fill="#0e1118"/>
+<text x="180" y="968.0" font-size="12" fill="#ffeb00">the seat&#x27;s</text>
+<text x="180" y="983.4" font-size="12" fill="#ffeb00">public half,</text>
+<text x="180" y="998.8" font-size="12" fill="#ffeb00">signed by the</text>
+<text x="180" y="1014.2" font-size="12" fill="#ffeb00">pool&#x27;s key</text>
+<polyline points="300,908 300,1040" fill="none" stroke="#5ce08a" stroke-width="2" stroke-linejoin="round" marker-end="url(#eg)"/>
+<rect x="307" y="956" width="80" height="65" fill="#0e1118"/>
+<text x="310" y="968.0" font-size="12" fill="#5ce08a">tool calls,</text>
+<text x="310" y="983.4" font-size="12" fill="#5ce08a">each signed</text>
+<text x="310" y="998.8" font-size="12" fill="#5ce08a">with the</text>
+<text x="310" y="1014.2" font-size="12" fill="#5ce08a">seat&#x27;s key</text>
+<rect x="20" y="1040" width="400" height="132" rx="7" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="32" y="1062.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE DOOR</text>
+<text x="32" y="1082.95" font-size="13" fill="#a3a8ba">Answers nothing that no key signed. Holds only the</text>
+<text x="32" y="1099.8500000000001" font-size="13" fill="#a3a8ba">public half of each key. On each call it checks the</text>
+<text x="32" y="1116.75" font-size="13" fill="#a3a8ba">signature, the time, a number used once, and where</text>
+<text x="32" y="1133.65" font-size="13" fill="#a3a8ba">the call comes from. Then it judges the act, runs</text>
+<text x="32" y="1150.55" font-size="13" fill="#a3a8ba">it with the computer&#x27;s authority, and records it.</text>
+<text x="20" y="1236" font-size="12" fill="#00e4ff" font-weight="700" letter-spacing="1">3 · CAESAR&#x27;S OWN PROGRAMS, AND ADD-ONS</text>
+<line x1="20" y1="1244" x2="420" y2="1244" stroke="#2a3042" stroke-width="1"/>
+<rect x="20" y="1258" width="400" height="80" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="32" y="1280.4" font-size="13" fill="#e4e6ec" font-weight="700">CAESAR&#x27;S OWN PROGRAMS THAT HOLD NO KEY</text>
+<text x="32" y="1300.5500000000002" font-size="13" fill="#a3a8ba">status card · restart countdown · Secrets and</text>
+<text x="32" y="1317.4500000000003" font-size="13" fill="#a3a8ba">Add-ons windows · scheduled jobs · services</text>
+<polyline points="220,1338 220,1378" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="229" y="1350" width="153" height="19" fill="#0e1118"/>
+<text x="232" y="1363.0" font-size="12.5" fill="#a3a8ba">one request, unsigned</text>
+<rect x="20" y="1378" width="400" height="122" rx="7" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="32" y="1400.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE HUB</text>
+<text x="32" y="1420.95" font-size="13" fill="#a3a8ba">Holds a key of its own; its start hands the door</text>
+<text x="32" y="1437.8500000000001" font-size="13" fill="#a3a8ba">the public half. Hands on a short list only: a</text>
+<text x="32" y="1454.75" font-size="13" fill="#a3a8ba">message for the agent, skills, secrets, provider</text>
+<text x="32" y="1471.65" font-size="13" fill="#a3a8ba">keys, add-ons, a line for the record, events.</text>
+<polyline points="220,1500 220,1560" fill="none" stroke="#5ce08a" stroke-width="2" stroke-linejoin="round" marker-end="url(#eg)"/>
+<rect x="229" y="1506" width="174" height="51" fill="#0e1118"/>
+<text x="232" y="1519.0" font-size="12.5" fill="#5ce08a">handed on, signed by the</text>
+<text x="232" y="1535.0" font-size="12.5" fill="#5ce08a">hub&#x27;s key, with the</text>
+<text x="232" y="1551.0" font-size="12.5" fill="#5ce08a">process that asked</text>
+<rect x="20" y="1560" width="400" height="76" rx="7" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="32" y="1582.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE DOOR</text>
+<text x="32" y="1602.95" font-size="13" fill="#a3a8ba">Reads for itself what that process is, answers what</text>
+<text x="32" y="1619.8500000000001" font-size="13" fill="#a3a8ba">it may ask, and records it.</text>
+<polyline points="220,1636 220,1690" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="229" y="1656" width="188" height="19" fill="#0e1118"/>
+<text x="232" y="1668.0" font-size="12.5" fill="#a3a8ba">starts it, calls its tools</text>
+<rect x="12" y="1690" width="416" height="124" rx="10" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="26" y="1682" width="166" height="16" fill="#0e1118"/>
+<text x="33" y="1694" font-size="10.5" fill="#b79cff" font-weight="700" letter-spacing="0.6">NO PRIVILEGE · NO KEY</text>
+<rect x="20" y="1704" width="400" height="100" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
+<text x="32" y="1726.8" font-size="13.5" fill="#e4e6ec" font-weight="700">ADD-ONS</text>
+<text x="32" y="1746.95" font-size="13" fill="#a3a8ba">Tool servers and hooks of another maker. An</text>
+<text x="32" y="1763.8500000000001" font-size="13" fill="#a3a8ba">account each, held by the firewall to the sites</text>
+<text x="32" y="1780.75" font-size="13" fill="#a3a8ba">you allowed.</text>
+<text x="20" y="1838.0" font-size="11.5" fill="#a3a8ba">Cyan: checked by the kernel, or started only from the image.</text>
+<text x="20" y="1853.0" font-size="11.5" fill="#a3a8ba">Violet: runs without privilege. Yellow: a key&#x27;s public half.</text>
+<text x="20" y="1868.0" font-size="11.5" fill="#a3a8ba">Green: a request a key signed. Grey: anything else.</text>
+</svg>

@@ -53,6 +53,12 @@
   figure img{display:block; width:100%; max-width:100%; height:auto;
     border:1px solid var(--edge); background:var(--raised)}
   figcaption{font-family:var(--mono); font-size:.74rem; color:var(--faint); letter-spacing:.02em}
+  figure.diagram .narrow-only{display:none; max-width:480px}
+  .diagrams{display:grid; gap:1.4rem; align-items:start; margin-top:1.5rem;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+  .diagrams figure{margin:0}
+  .diagrams figure img{max-width:520px}
+  .after{margin-top:1.6rem}
 
   ol.steps{list-style:none; counter-reset:s; padding:0; margin:1.6rem 0 0;
     display:flex; flex-direction:column; gap:1.8rem}
@@ -116,8 +122,13 @@
     overflow-x:auto; font-family:var(--mono); font-size:.8rem; margin:1rem 0 0}
   footer{padding-block:2.4rem 4rem; color:var(--faint); font-size:.85rem; border-top:1px solid var(--edge)}
 
+  @media (max-width:960px){
+    figure.diagram .wide-only{display:none}
+    figure.diagram .narrow-only{display:block}
+  }
   @media (max-width:560px){
     body{font-size:16px}
+    figure.diagram, .diagrams figure{margin-inline:-14px}
     .verdict{grid-template-columns:1fr; gap:.2rem}
     .bar{grid-template-columns:1fr; gap:.15rem} .bar .lab{text-align:left}
     ol.steps .body{padding-left:0} ol.steps > li > .head{grid-template-columns:1.5rem 1fr; gap:.6rem}
@@ -128,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.31</p>
+  <p class="eyebrow">User manual · Caesar 0.9.32</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -481,6 +492,12 @@
       with limited permissions; it <em>is</em> the system's administrator. For this reason, the
       agent runs as root, the account with full administrative privileges, and <b>you</b> use a
       separate standard user account.</p>
+      <p>From update 0.9.32, an agent harness of another maker (Claude Code, Codex, Grok Build,
+      OpenCode or Antigravity) runs in the seat as an account of its own,
+      <code>caesar-seat</code>, which has no privilege on the computer. Nothing changes in what
+      the agent does for you: each act goes through the door (2.5), which runs it with root's
+      authority, judges it and records it. What changes is that the harness program itself can
+      no longer read or change anything except through the door.</p>
       <p>The agent therefore does not request your permission for actions within the local
       system, and no part of the local system is restricted from it. Connecting to another
       computer requires a temporary permission (a lever) that the agent grants itself after
@@ -521,6 +538,13 @@
       conversation window says where to finish and waits; it starts the agent by itself the moment
       the wizard is done. The rest of the desktop can be used meanwhile, and a wizard closed early
       can be opened again from the menu or with the sliders shortcut.</p>
+      <p>After the wizard, an administrator is asked once about <b>Private web search</b>:
+      SearXNG, a search engine run on this computer that asks many search sites at once, for
+      Caesar's web search to go through instead of DuckDuckGo. <b>Yes, set it up</b> asks for your
+      password, sets up the container engine if it is not set up yet, and downloads about 100 MB
+      (400 MB once unpacked).
+      Only this computer can use it until you publish its port in the Container Manager (2.25),
+      where it can also be set up later or removed.</p>
       <figure>
         <img src="fig/15-first-hello.png" alt="The Caesar desktop at first sign-in: the AI providers wizard open on its first step, the conversation window on the left saying that nothing is set up to think with yet and where to finish, and the status card at the top right with its bar of shortcuts down the right edge">
         <figcaption>The desktop at first sign-in, with the AI providers wizard open</figcaption>
@@ -534,7 +558,7 @@
           <tr><td>House</td><td>Opens your home folder</td></tr>
           <tr><td>Computer</td><td>Shows the computer's drives and anything plugged into it</td></tr>
           <tr><td>Trash</td><td>Opens the bin, where deleted files wait until it is emptied</td></tr>
-          <tr><td>Terminal</td><td>Opens a command-line terminal, Lunduke Terminal, in its amber look. <b>Ctrl + Shift + P</b> steps the window through the looks it has: amber, green, cyan, red, purple and Charm (Caesar's own colours), and the terminal's own, some with a glowing screen. Its Settings window (<b>Ctrl + Shift + S</b>) keeps a look for every new window. The brush leaves the terminal as it is</td></tr>
+          <tr><td>Terminal</td><td>Opens a command-line terminal, Lunduke Terminal, in its amber look. <b>Ctrl + Shift + P</b> steps the window through the looks it has: amber, green, cyan, red, purple and Charm (Caesar's own colours), and the terminal's own, some with a glowing screen. Its Settings window (<b>Ctrl + Shift + S</b>) keeps a look for every new window. The brush leaves the terminal as it is. Caesar's own windows that run in it, such as Software, Network and Accounts, open in its flat Charm look, with their colours taken from the desktop's scheme</td></tr>
           <tr><td>Screenshot</td><td>Opens the screenshot tool. Each picture is copied to the clipboard; Save keeps it, in Pictures/Screenshots unless you choose another folder. A picture on the clipboard pasted into a folder in the file manager is saved there as a new file. Print picks an area directly. Installed from the Store on first use</td></tr>
           <tr><td>Panes</td><td>Rearranges all open windows</td></tr>
           <tr><td>Brush</td><td>Applies the next colour scheme</td></tr>
@@ -760,9 +784,13 @@
         <li><b>The pool's key.</b> Each time the pool starts, it makes a new key, held by the
           kernel for the pool's own programs. They can sign with it; no program can read it out,
           the pool's included, and no program outside the pool can use it. It is never written to
-          disk. The door keeps only its public half and answers a call only when the pool's key
-          signed it. The key is replaced every 6 hours. On a computer with no desktop, the seat
-          on the first text console gets a key of its own in the same way.</li>
+          disk. The door keeps only its public half. The key is replaced every 6 hours. On a
+          computer with no desktop, the seat on the first text console gets a key of its own in
+          the same way. From 0.9.32 there are two more keys. A harness of another maker in the
+          seat signs with the seat's key, which is made at each start of the harness and vouched
+          for by the pool's key. Caesar's own programs that hold no key go through the hub, which
+          has a key of its own. The door answers a call only when one of these keys signed it;
+          <a href="#held-together">2.37</a> shows all of it.</li>
         <li><b>The pool is sealed.</b> From 0.9.20 the pool is given its key only while its own
           files stand as a version Modulatio signed names them, and while it runs from the signed
           image the kernel checks, which no program can change while it is open. A pool whose
@@ -775,7 +803,7 @@
           handed to the agent. Given, it opens that harness's own files to the agent for fifteen
           minutes, and the record names who opened them and when. Three wrong passwords close the
           asking for ten minutes. Only an administrator's password is taken.</li>
-        <li><b>Refused calls are recorded.</b> A call the pool's key did not sign is refused with
+        <li><b>Refused calls are recorded.</b> A call that none of these keys signed is refused with
           <code>The door answers the harness in the pool, or on the first console where there is no desktop, only.</code>, and the record names the
           program that made it.</li>
         <li><b>Memory and secrets.</b> Caesar's memory and the secrets manager are opened only
@@ -1218,6 +1246,20 @@
           new harness's provider. Choosing a conversation from Conversations instead takes that
           conversation, with nothing carried.</li>
       </ul>
+      <p><b>Where a harness in the seat runs and keeps its files.</b> From update 0.9.32 the
+      harness of another maker runs as the account <code>caesar-seat</code>, and keeps its
+      sign-in, its settings and its conversations under that account's home,
+      <code>/var/lib/caesar/lowered/caesar-seat</code>. The update copies there, once, what the
+      harness kept under root's home before, so you stay signed in and the conversation you
+      were in is taken up; the originals are left where they were. The harness's program stays
+      where it was installed. A sign-in page the harness opens, and a picture you paste into the
+      seat, reach your screen and your clipboard through the door.</p>
+      <p>In the seat, OpenCode loads Caesar's plug-in and Caesar's tool server and no other, and
+      Claude Code keeps no memory folder of its own. To give the agent a tool or a hook another
+      maker wrote, add it as an add-on (2.36): it then works with whichever harness holds the
+      seat. A hook or plug-in you add yourself to Claude Code, Codex, Grok Build or Antigravity
+      under the seat's account is part of that harness and runs as it does. A harness you start
+      yourself, in your own account (2.33), is not changed by any of this.</p>
       <p>Each harness keeps its own choice of provider and model; one without its own uses the
       machine's choice, Feng TUI's. A harness is offered only what it can use: Claude Code needs
       an Anthropic-compatible service, Codex needs a service that speaks OpenAI's Responses form,
@@ -2088,7 +2130,10 @@ reboot -f</code></pre>
       <ul class="plain">
         <li><b>Overview</b> — the container engine and where it keeps its images, containers and
           their data. Choose a data volume the first time, with <b>Set up here</b>. Also whether
-          containers on their own networks can reach the internet.</li>
+          containers on their own networks can reach the internet. Where no SearXNG container is
+          here, <b>Private web search</b> sets one up and points Caesar's web search at it, setting
+          up the engine first if needed. Stopping or removing that container, or bringing its
+          project down, sends Caesar's web search back to DuckDuckGo.</li>
         <li><b>Container</b> — each container, its state, processor and memory use, and its log.
           <b>Edit</b> changes its ports, folders, variables and limits. A port is reachable from
           other computers only when it is published here.</li>
@@ -2150,7 +2195,8 @@ reboot -f</code></pre>
       server loads the two together. Such a model can watch videos (2.29).</p>
       <p>The model server has a chat page of its own, at its address and port (<b>Server</b>). With
       <code>WEBSEARCH=yes</code> in <code>/etc/caesar/inference.conf</code>, that page can search
-      the web with DuckDuckGo; each search is recorded, with what was asked. The setting takes
+      the web, through Private web search where it is set up (2.25) and DuckDuckGo where not; each
+      search is recorded, with what was asked. The setting takes
       effect when the server is started again.</p>
       <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
@@ -2679,7 +2725,8 @@ reboot -f</code></pre>
       <p>From 0.9.20 the pool is sealed. The pool is where the agent runs, and it is made of
       Caesar's own program files: the pool itself, the way it starts, the agent's tools, and the
       seats the agent harnesses sit in. Each update brings a list of those files signed by
-      Modulatio, and the computer keeps the last hundred. Every time the pool starts, the
+      Modulatio, and the computer keeps the lists it can check (from 0.9.32, that version's and
+      the ones after it). Every time the pool starts, the
       computer checks the files against those lists. If they stand as one of the lists names
       them, the pool starts. If they do not, the pool is not started and the agent is disabled
       until the files are put back. Only a Caesar update changes these files.</p>
@@ -2691,6 +2738,31 @@ reboot -f</code></pre>
       at all. The pool is given its key only while it runs from that image. The image holds the
       pool, the agent's door, our launchers for each harness, and what those need to run; nothing
       else of the computer.</p>
+      <p>From 0.9.32, the First Citizen update, the image holds every one of Caesar's own programs
+      that the agent depends on: the pool, the door, the hub (below), each of Caesar's services, the
+      command that opens the image, and Modulatio's certificates. The door, the hub and the
+      services start only from the image. Each time the computer starts, the copy of each of
+      those files on the disk is compared with the image, and one that differs is written again
+      from the image and named in the log. So a restart puts Caesar's own programs back as
+      Modulatio signed them, whatever changed them, and the agent that was running stops with
+      the restart. If the agent ever behaves as it should not, restart the computer.</p>
+      <p>0.9.32 is signed with a new certificate, and its kernel holds that certificate alone. A
+      computer that takes 0.9.32 removes the lists and kept files of every version before it, and
+      keeps 0.9.32 and the versions after it. Modulatio goes on hosting the older versions for 30
+      days after 0.9.32 is published. After that it hosts 0.9.32 and later versions only, and the
+      installation media older than 0.9.32 are withdrawn the same day. A computer still on an
+      older version can then restore its pool only from the files it keeps itself; if those are
+      lost, it is brought back by updating. Update within the 30 days.</p>
+      <h3>The door, the hub, and what answers what</h3>
+      <p>The agent reaches the computer through the door, with a key that only the pool, or the
+      harness it seats, is given. From 0.9.32 the door answers nothing that no key signed. Caesar's own programs that hold
+      no key (the status card, the countdown before a restart, the windows in which you manage
+      secrets and add-ons) go through the hub: a second service with a key of its own, which
+      hands on a short list of requests and tells the door which program asked, so the door
+      judges and records that program and not the hub. The update that brings the hub restarts
+      the computer by itself when its countdown ends: it cannot be put off, because the door
+      closes at that restart. <a href="#held-together">2.37</a> shows the kernel's check, the keys,
+      the door and the hub together, with a layout and two flow charts.</p>
       <p>The seal is narrow. Your harness's own settings, hooks, plugins and MCP servers are
       yours to change as before: a change to them never disables the agent, and it is recorded and
       made known to the agent at its next start. The harness's own program (Claude Code, Codex
@@ -2716,10 +2788,15 @@ reboot -f</code></pre>
           was not started. The notice names the files that differ. The rest of the computer
           works as before: the desktop, your programs and your files.</li>
       </ul>
-      <p>If the notice says the kernel running cannot check the pool's image, nothing is wrong
-      with the pool: the computer is still on the kernel from before an update. Restart the
-      computer and the pool starts. If you chose an older kernel at the boot menu, start the newest
-      one instead.</p>
+      <p>If the notice says the kernel running cannot check the pool's image, or does not carry
+      the certificate the image is signed under, nothing is wrong with the pool: the computer is
+      on a kernel from before an update. Restart the computer and the pool starts. If you chose
+      an older kernel at the boot menu, start the newest one instead: from 0.9.32 an older kernel
+      opens nothing of Caesar's.</p>
+      <p>If the notice says the pool's image is missing, or that the kernel refused it, the image
+      itself was changed or removed. From 0.9.32 the agent, the door and Caesar's services stay
+      stopped until it is put back; the desktop, your programs and your files work as before.
+      Put the pool back as below: both buttons lay the image again.</p>
       <h3>Put the pool back</h3>
       <ol>
         <li>Open <b>Software</b> from the menu.</li>
@@ -2727,7 +2804,8 @@ reboot -f</code></pre>
         <li>Press <b>Restore the pool from this computer</b>, and type your password when it is
           asked for.</li>
         <li>Wait for the line that says how it went. The pool starts again by itself and the
-          agent is back.</li>
+          agent is back. This needs no network: from 0.9.32 the computer keeps every file of its
+          own version, the image among them, from the first start after an update.</li>
         <li>If the line says a file's copy is not kept on this computer, connect the computer to
           the internet and press <b>Restore the pool from the signing server</b>. It fetches the
           newest signed version from the update server, checks it against Modulatio's key, and
@@ -2775,6 +2853,260 @@ sudo caesar-kernel pool restore server</code></pre>
       carries whatever you had typed and not yet sent, so a wake program should wait until
       the keyboard has been quiet for a while; Caesar's own, the nightly dream (2.34), waits twenty minutes. What the
       folder holds is made known to the agent at each start.</p>
+      <h2>2.36 Add-ons: tools and hooks from another maker</h2>
+      <p>From 0.9.32 you can let Caesar use what another maker wrote: a tool server (the kind
+      many agent programs call an MCP server), or a hook that is told what the agent does. An
+      add-on is attached to the door, not to one harness, so whichever harness holds the seat has
+      it. Open <b>AI providers</b> and select <b>Add-ons</b>, or ask the agent to add one.</p>
+      <h3>Three kinds</h3>
+      <ul class="plain">
+        <li><b>A tool server kept at an address.</b> Its maker runs it; nothing of theirs runs on
+          your computer. You give its address, which begins <code>https://</code>. Caesar calls it
+          through a small program of its own. In this version it must be a server that asks for
+          no sign-in.</li>
+        <li><b>A tool server that is a program on this computer.</b> You give the command that
+          starts it, beginning with the whole path of its program, and the sites it must reach,
+          if any. The program must already be installed and belong to root; Caesar does not
+          fetch it.</li>
+        <li><b>A hook.</b> A program on this computer that is told of each message you send, of
+          each act of the agent's before it runs, or of each act once it has run, as you choose.
+          Told before an act, it may stop that act and say why; the agent is told, and the stop is
+          in the log under the hook's name. Otherwise it may hand the agent words. It has two
+          seconds to answer and is passed over when it is late.</li>
+      </ul>
+      <h3>What you are asked, and when</h3>
+      <p>Before anything of an add-on runs, a window of Caesar's own names it and lists, in
+      numbered lines, what it will be able to do: run its program, be handed what the agent sends
+      its tools, connect to each site, stop acts. You allow it with your password, once. After
+      that its tools are offered to the agent under its name (<code>weather_forecast</code>).</p>
+      <p>If an add-on later tries to connect anywhere you did not allow, the firewall refuses it,
+      and the same window comes up then, naming the add-on and what it tried. Say yes and its next
+      try goes through; say no and you are not asked about that place again.</p>
+      <h3>What an add-on can and cannot do</h3>
+      <ul class="plain">
+        <li>Each runs as an account of its own, with no privilege and no key to the door. It
+          cannot read your files, Caesar's, or another add-on's.</li>
+        <li>It reaches only the sites you allowed it, and this computer's name servers to look a
+          name up. A site is allowed by its address, so a site that shares an address with
+          others opens those too.</li>
+        <li>A hook never makes an act happen and never widens what the agent may do. No hook
+          ever stops: removing or switching off an add-on, taking or restoring a snapshot,
+          Caesar's update, raising the door, the password window, or anything done by Software,
+          AI providers, Htop, Model Manager, Disk Manager, a terminal or the network.</li>
+        <li>The program of an add-on on this computer is written down when you allow it. If its
+          files change afterwards, Caesar does not start it, and the Add-ons page says so. If you
+          brought it up to date yourself, press <b>Take its update</b>; this asks no password,
+          because the add-on reaches nothing more than before.</li>
+      </ul>
+      <h3>Managing them</h3>
+      <p>The Add-ons page lists each one with what it is, what it may connect to, its tools, and
+      who added it. <b>Switch off</b> stops offering it without forgetting it; <b>Remove</b>
+      takes it away with its account and its folder. Neither asks for a password, and neither can
+      be stopped by a hook. From a terminal:</p>
+      <pre><code>caesar-do caesar-kernel addons list
+caesar-do caesar-kernel addons off NAME</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <div class="col stack">
+      <h2 id="held-together">2.37 How Caesar is held together: the kernel's check, the keys, the door and the hub</h2>
+      <p>This section shows the whole arrangement in one place, as Caesar 0.9.32 is built: how the
+      kernel checks Caesar's own programs, which keys there are and who gives them to whom, what
+      the door answers, and what an update does to all of it. You need none of it to use Caesar.
+      It is here so that you can see what stands between a program on your computer and the
+      agent's authority. What to do when a check fails is in 2.35. Who may use the door is in
+      2.5.</p>
+      <p>Five parts carry it:</p>
+      <ul class="plain">
+        <li><b>The kernel</b> that Caesar ships. Modulatio's certificate is built into it, and it
+          keeps every key.</li>
+        <li><b>The signed image</b>: one read-only file for each version, which holds Caesar's own
+          programs.</li>
+        <li><b>The pool</b>, where the agent runs, and inside it <b>the seat</b>, where an agent
+          harness sits.</li>
+        <li><b>The door</b>: the one way anything changes the computer in the agent's name. It
+          judges each act, runs it, and records it.</li>
+        <li><b>The hub</b>: the way to the door for Caesar's own programs that hold no key.</li>
+      </ul>
+      <p>The short of it: Caesar's own programs start only from an image that Modulatio signed
+      and the kernel checks, and the door answers only what a key signed. So when you restart the
+      computer, every program of Caesar's is as Modulatio signed it again, whatever was done to
+      the files before, and the agent that was running stops with the restart.</p>
+    </div>
+    <figure class="diagram">
+      <img class="wide-only" src="fig/45-layout.svg" alt="A layout diagram. Modulatio, which is not on your computer, signs each update's image. The kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. The pool, the door and the hub start only from the image and run as root. Inside the pool, the harness of another maker runs as the account caesar-seat without privilege, and reaches the door only through Caesar's tool server. Three lines run from the pool to the door: the pool's public half, from the pool's own start; the seat's public half, signed by the pool's key; and tool calls, each signed with the seat's key. Caesar's own programs that hold no key send one unsigned request to the hub, which hands it on to the door signed by the hub's key. The door starts each add-on itself; an add-on has an account of its own, no privilege and no key. If a check fails, nothing of Caesar's starts, and the desktop and your files work as before.">
+      <img class="narrow-only" src="fig/45-layout-narrow.svg" alt="A layout diagram in three parts. Part 1, what the kernel checks: Modulatio signs each update's image; the kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. Part 2, the agent's way to the door: the pool's start hands the door the pool's public half; the seat's public half is handed over signed by the pool's key; the harness of another maker runs as the account caesar-seat without privilege, and its tool calls reach the door through Caesar's tool server, each signed with the seat's key. Part 3, Caesar's own programs and add-ons: a program that holds no key sends one unsigned request to the hub, which hands it on signed by the hub's key; the door starts each add-on itself, as an account of its own with no privilege and no key.">
+      <figcaption>The layout: who starts what, who holds which key, and what reaches the door.
+        A yellow line carries a key's public half; a green line carries a request that a key
+        signed.</figcaption>
+    </figure>
+    <div class="col stack after">
+      <h3>What the kernel checks</h3>
+      <p>Each update brings four files for its version, in
+      <code>/usr/lib/caesar/pool-images</code>: the image itself, which is a read-only file
+      system; a tree of checksums that covers every block of the image; the one checksum at the
+      top of that tree, called the root hash; and Modulatio's signature of the root hash. The
+      private key that makes the signature is Modulatio's alone. No update carries it, and
+      nothing on your computer can sign in its place.</p>
+      <p>Modulatio's certificate is built into the kernel when the kernel is made, so it is part
+      of the kernel and not a file beside it. When the image is opened, the kernel is handed the
+      root hash and its signature, and it opens the image only if the signature is good against
+      that certificate. From then on the kernel checks each block against the tree of checksums
+      every time the block is read. The image is also read through once as it is opened: an image
+      with any part that differs from what was signed is closed again and not used.</p>
+      <p>Each file in the image is then laid over its ordinary copy on the disk, read-only, so
+      Caesar's programs run from the image and not from the disk. While the image is laid over
+      a file, no program can write to that file, root's and the agent's included: the image is
+      read-only. Just before a file is laid over, its copy on the disk is compared with the
+      image. A copy that differs is written again from the image, and the door records its
+      path.</p>
+      <p>The image holds the pool, the door, the hub, each of Caesar's services, the launchers
+      for each harness, the command that opens the image, and Modulatio's certificates. Each of
+      those services asks for the image to be opened before it starts, and does not start where
+      the image is refused. To see how it stands:</p>
+      <pre><code>sudo caesar-kernel pool chain</code></pre>
+      <p>It answers with the version and the number of files, for example
+      <code>open: 0.9.32, 329 files, checked by the kernel</code>, or with
+      <code>not open</code>.</p>
+      <p>When the check fails, one of three things is the case:</p>
+      <ul class="plain">
+        <li><b>The kernel running does not hold the certificate the image is signed under.</b>
+          This is an older kernel, chosen at the boot menu. Nothing of Caesar's is opened, and
+          the notice says to start the newest kernel.</li>
+        <li><b>The image was changed, or is gone.</b> The kernel refuses it, or there is none to
+          open. The door, the hub, the pool and Caesar's services stay stopped, and the notice
+          says why. The desktop, your programs and your files work as before. Put the pool back
+          as 2.35 says, and they start again by themselves.</li>
+        <li><b>An update was installed and the computer has not restarted yet.</b> When an update
+          brings a kernel with a new certificate, the kernel still running cannot check the new
+          image. Until that one restart, the files are used as they stand.</li>
+      </ul>
+      <p><b>The door checks too.</b> Each update also brings a list that names every file of the
+      pool with its checksum and its mode, signed by Modulatio. Before the door takes the pool's
+      key (below), it compares the files with the signed lists it holds, and it makes sure that
+      the image is open and is what serves those files. This is the check that names the files
+      in the notice of 2.35.</p>
+
+      <h3>The keys, from end to end</h3>
+      <p>The door does not go by the account a program runs as: most of Caesar's own programs
+      run as root. It goes by keys. A key is an RSA-2048 pair, made new at a start. Its private
+      half is given straight to the kernel, into a keyring that belongs to that start and to what
+      it goes on to run. It is never written to a file. A program in that keyring can have the
+      kernel sign with the key. No program can read the key out, and a program outside the
+      keyring cannot use it at all, root included. The public half goes to the door, which keeps
+      it and has the kernel verify each signature with it.</p>
+      <p>There are four keys:</p>
+      <div class="tablewrap">
+        <table>
+          <tr><th>Key</th><th>Made by</th><th>The door takes it when</th><th>Replaced</th></tr>
+          <tr><td>the pool's</td><td>the pool's start, each time the pool starts</td>
+            <td>it comes from the pool's own start, the process the computer's service
+            supervisor started for the pool, and the pool's files stand as signed</td>
+            <td>every 6 hours: the new public half is handed over signed by the key of now,
+            which answers for 60 seconds more</td></tr>
+          <tr><td>the console's</td><td>the seat on the first text console, on a computer with no
+            desktop</td>
+            <td>it comes from that console's own login</td>
+            <td>every 6 hours, in the same way</td></tr>
+          <tr><td>the seat's</td><td>the seat's launcher, each time a harness of another maker
+            starts</td>
+            <td>its handing is signed by the pool's key (by the console's, where there is no
+            desktop)</td>
+            <td>at each start of the harness; the key before it is let go at once</td></tr>
+          <tr><td>the hub's</td><td>the hub's start</td>
+            <td>it comes from the hub's own start, and the pool's files stand as signed</td>
+            <td>every 6 hours, in the same way</td></tr>
+        </table>
+      </div>
+      <p>A start's first key cannot be signed, because there is no key yet to sign it with. It
+      is the one thing the door takes without a signature, and it takes it only from the start
+      itself, which it knows by the process the kernel names at the other end of the
+      connection. Every later key is taken only when a key the door already holds signed its
+      handing.</p>
+      <p><b>What a signature covers.</b> Each call is signed over the name of the tool, a digest
+      of its arguments, the time, and a number used once. The door takes a call when one of the
+      public halves it holds verifies the signature, the time is within 30 seconds of its own,
+      and the number has not been used before. So a call cannot be changed on its way, kept and
+      sent later, or sent twice.</p>
+      <p><b>A key is not enough by itself.</b> A key is inherited by everything its start goes on
+      to run, so the door also reads where a call comes from. The pool's key is taken only from
+      a root program in the pool's own group. The seat's key is taken only from a program in
+      that group that runs as <code>caesar-seat</code>. The console's is taken only from the
+      first console, and the hub's only from the hub's own service. A call for one of the
+      agent's tools is taken only from Caesar's own tool server, the program each seat's launcher
+      hands its harness. A hook or a tool server of the harness's own asks through it.</p>
+      <p><b>The harness in the seat.</b> A harness of another maker (Claude Code, Codex, Grok
+      Build, OpenCode, Antigravity) is started as the account <code>caesar-seat</code>, which has
+      no password, no shell to sign in with and no group but its own. It cannot gain privilege
+      again: <code>sudo</code>, <code>su</code> and the like raise nothing for it or for anything
+      it starts. It runs in a keyring of its own, which holds the seat's key and not the
+      pool's. So what such a harness can do to the computer is what the door does for it. The
+      seat's key does not open the secrets manager (2.24): a secret is read by a command the
+      door runs, which asks through the hub and is recorded. Feng TUI, Caesar's own harness, is
+      not lowered. It runs in the pool as root and signs with the pool's key.</p>
+      <p><b>The hub.</b> Some of Caesar's own programs hold no key: the status card, the
+      countdown before a restart, the windows in which you manage secrets and add-ons, a
+      scheduled job, Caesar's services, and a command the door runs. Each sends its one request
+      to the hub, which takes requests from root's programs only. The hub signs the request with
+      its key, together with the number of the process that asked, as the kernel gave it, and
+      hands it on to the door. It hands on a short list and nothing else: a message left for the
+      agent, the skill index and a skill's text, the secrets, the provider keys, the add-ons, a
+      line for the record, and the feed of events. The hub does not say what the asking process
+      is. The door reads that itself and answers what it would answer that process. Through the
+      hub, for example, a secret is read only by one of Caesar's own services, a job of the Task Scheduler, a
+      command the door runs, root signed in at the computer itself, or a command you ran with
+      <code>sudo</code> after it asked your password. The record names that program, with
+      <em>through the hub</em> beside it. The hub's key opens nothing for the hub itself.</p>
+      <p><b>Add-ons</b> (2.36) hold no key at all. The door starts each add-on's program itself,
+      as an account of the add-on's own with no privilege, in a group that the firewall holds to
+      the sites you allowed. Its tools are offered as the door's own, so the agent calls an
+      add-on through the door like any other tool.</p>
+      <p><b>What is refused.</b> Anything the door does not take is refused with
+      <code>The door answers the harness in the pool, or on the first console where there is no desktop, only.</code>
+      and written in the record with the command line of the program that asked. The record says
+      why: the call was unsigned, badly signed (no key the door holds verifies it), stale (signed
+      more than 30 seconds ago), replayed (its number was used before), signed by a key from
+      outside the place that key lives, or handed on by the hub and not on the hub's list.</p>
+
+      <h3>From power-on to an answered call</h3>
+      <p>The two charts follow one start of the computer and then one call. A diamond is a
+      question the kernel or the door asks. A red box is where a <em>no</em> ends.</p>
+    </div>
+    <div class="diagrams">
+      <figure>
+        <img src="fig/46-flow-start.svg" alt="A flow chart, from power-on to an agent in its seat. 1: Caesar's kernel starts, with Modulatio's certificate built into it. 2: each service of Caesar's asks first for the pool's image to be opened. Question: does the kernel hold the certificate the image is signed under? If not, nothing of Caesar's opens; restart on the newest kernel. Question: is the image's signature good, and does every block read as signed? If not, the image is refused, and the door, the hub, the pool and the services stay stopped; see 2.35. 3: the image is opened read-only and laid over the files on the disk; a copy that differs is written again from the image. 4: the door starts; the hub starts, makes its key, and hands the door the public half. 5: you sign in; the pool's start makes the pool's key and hands the door its public half. Question: do the pool's files stand as a signed list names them? If not, no key is taken and the pool is locked; the notice names the files; see 2.35. 6: the seat's launcher makes the seat's key, and the pool's key signs its handing to the door. 7: the harness starts as the account caesar-seat, without privilege and with no way to gain any, holding the seat's key and not the pool's. The agent is in its seat.">
+        <figcaption>A. From power-on to an agent in its seat</figcaption>
+      </figure>
+      <figure>
+        <img src="fig/47-flow-call.svg" alt="A flow chart in two parts. First, the agent asks for a tool. 1: Caesar's tool server signs the call with the seat's key: the tool, its arguments, the time, and a number used once. The door asks three questions, and a no to any of them is a refusal recorded with the program that asked: does a key the door holds verify the signature; was it signed in the last 30 seconds, with a number not used before; is it from where that key lives, and through Caesar's tool server? 2: the door judges the act by its rules, as 2.5 says. 3: it runs the act with the computer's authority, records what was decided and why, and answers. Second, a program of Caesar's own that holds no key asks something of the door. A: it sends its one request to the hub, which takes requests from root's programs only. B: the hub signs it with the hub's key and the number of the process that asked, and hands it on to the door. The door asks two questions, and a no to either is a refusal that is recorded: is it on the hub's short list, signed by the hub's key, from the hub itself; and may that process ask this, the door reading what it is itself? Then it is answered, and recorded as asked by that program, through the hub.">
+        <figcaption>B. A call at the door, and a request through the hub</figcaption>
+      </figure>
+    </div>
+    <div class="col stack after">
+      <h3>What an update does to all of this</h3>
+      <ul class="plain">
+        <li><b>It brings the new version's image and list.</b> The image comes with its tree of
+          checksums, its root hash and Modulatio's signature. The list of the version's files
+          comes with its signature. The door keeps the list, and a copy of every file of the
+          version that stands, so the pool can be put back from this computer with no network
+          (2.35).</li>
+        <li><b>It closes the image before it lays a file.</b> The update closes the image and
+          holds it closed, so no service opens the old image over files that are being replaced.
+          When the files are laid, the update's ending opens the new image.</li>
+        <li><b>A new kernel is installed last, and the computer restarts into it.</b> When that
+          kernel holds a new certificate, as the kernel of 0.9.32 does, the kernel still running
+          cannot check the new image. Until the restart the files are used as they stand. From
+          the restart on, the new kernel checks them.</li>
+        <li><b>No key outlives a restart of the computer.</b> Every private half lives in the
+          kernel's memory. Each start of the computer, of the pool, of the hub and of a harness
+          makes its key anew, and the door takes it as the table above says.</li>
+        <li><b>0.9.32 closed the door to everything unsigned, and changed the certificate.</b>
+          Between that update's install and its restart, the door still answered the pool that
+          was running from before, and a root program of Caesar's own that signed nothing. From
+          that restart on it answers nothing that no key signed. The computer also removed the lists and kept files of the
+          versions before 0.9.32, which the old certificate had signed (2.35).</li>
+      </ul>
     </div>
   </section>
 </div>
