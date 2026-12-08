@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.32</p>
+  <p class="eyebrow">User manual · Caesar 0.9.33</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -558,7 +558,7 @@
           <tr><td>House</td><td>Opens your home folder</td></tr>
           <tr><td>Computer</td><td>Shows the computer's drives and anything plugged into it</td></tr>
           <tr><td>Trash</td><td>Opens the bin, where deleted files wait until it is emptied</td></tr>
-          <tr><td>Terminal</td><td>Opens a command-line terminal, Lunduke Terminal, in its amber look. <b>Ctrl + Shift + P</b> steps the window through the looks it has: amber, green, cyan, red, purple and Charm (Caesar's own colours), and the terminal's own, some with a glowing screen. Its Settings window (<b>Ctrl + Shift + S</b>) keeps a look for every new window. The brush leaves the terminal as it is. Caesar's own windows that run in it, such as Software, Network and Accounts, open in its flat Charm look, with their colours taken from the desktop's scheme</td></tr>
+          <tr><td>Terminal</td><td>Opens a command-line terminal, Lunduke Terminal, in its flat Charm look (Caesar's own colours). <b>Ctrl + Shift + P</b> steps the window through the looks it has: Charm, amber, green, cyan, red and purple, and the terminal's own, some with a glowing screen. Its Settings window (<b>Ctrl + Shift + S</b>) keeps a look for every new window. The brush leaves the terminal as it is. Caesar's own windows that run in it, such as Software, Network and Accounts, open in the Charm look too, with their colours taken from the desktop's scheme</td></tr>
           <tr><td>Screenshot</td><td>Opens the screenshot tool. Each picture is copied to the clipboard; Save keeps it, in Pictures/Screenshots unless you choose another folder. A picture on the clipboard pasted into a folder in the file manager is saved there as a new file. Print picks an area directly. Installed from the Store on first use</td></tr>
           <tr><td>Panes</td><td>Rearranges all open windows</td></tr>
           <tr><td>Brush</td><td>Applies the next colour scheme</td></tr>
@@ -662,7 +662,7 @@
         <tbody>
           <tr><td>Ctrl + C</td><td>Copy the selection</td></tr>
           <tr><td>Ctrl + V</td><td>Paste</td></tr>
-          <tr><td>Right click</td><td>Paste, in the terminal and the conversation</td></tr>
+          <tr><td>Right click</td><td>Paste. Just after you select with the mouse, a right-click copies and pastes nothing; the next one pastes</td></tr>
           <tr><td>Select with the mouse</td><td>Also copies, in the terminal and the conversation</td></tr>
           <tr><td>Ctrl + C, nothing selected</td><td>Goes to the program: in the terminal it stops the running program, and in the pool the agent harness takes it as its own (Grok Build cancels its turn, Claude Code clears its line)</td></tr>
         </tbody>
@@ -677,6 +677,7 @@
           <tr><td>/compact</td><td>Replace the conversation so far with a short summary written by the agent, and continue</td></tr>
           <tr><td>/tools</td><td>Show the actions of the last answer in full, as Ctrl + O does</td></tr>
           <tr><td>/theme</td><td>Apply another colour scheme to the conversation immediately</td></tr>
+          <tr><td>/ground</td><td>Paint the background: <code>/ground black</code> puts solid black under any theme, <code>/ground theme</code> gives each theme its own. The choice is kept.</td></tr>
           <tr><td>/restart</td><td>Restart the agent harness</td></tr>
         </tbody>
       </table>
@@ -922,7 +923,8 @@
       <p>Double-click a file to open it. Pictures (PNG, JPEG, GIF, WebP, SVG, BMP and TIFF) open in
       the <b>image viewer</b>, LXImage-Qt, which is also in the menu. Its arrow buttons go to the
       previous or next picture in the same folder. Text files open in FeatherPad, and music and
-      video in Lunduke Video. To use another program for a kind of file, right-click the file, choose
+      video in Lunduke Video. FeatherPad keeps one window: a file opened while it is running
+      opens as a new tab, and its window comes to the front, even when it was minimized. To use another program for a kind of file, right-click the file, choose
       <b>Open With</b> and then <b>Other Applications</b>, pick the program, and tick <b>Set
       selected application as default action of this file type</b>.</p>
       <p>To format a USB drive or a memory card, open it in the file window, right-click an empty
@@ -1271,11 +1273,11 @@
       own ChatGPT and xAI sign-ins, and every API key, are kept in the system's key store, which
       the door alone opens (2.24).</p>
       <p><b>How many steps Feng TUI takes in one answer.</b> Each act it makes, such as running a
-      command or reading a file, is a step, and one answer may take at most 24. From update 0.9.31,
+      command or reading a file, is a step, and one answer may take at most 48 (24 before update 0.9.33). From update 0.9.31,
       three steps before that end it is told so, and asked to use them to save what is done and to
       say what was done, what is left and how to go on; ask it to go on from there. A different
       number for this computer alone is a customization of this computer, not a change to Caesar:
-      ask the agent to make it, or run <code>echo '{"steps": 40}' | sudo caesar-config keep</code>.
+      ask the agent to make it, or run <code>echo '{"steps": 64}' | sudo caesar-config keep</code>.
       Changing it from a settings window asks for your password. Never change the number in
       Caesar's own code: that code is sealed, and a changed file there disables the Caesar agent
       in the pool (2.35). Also from update 0.9.31, an answer that fails part-way, such as one
@@ -1343,11 +1345,16 @@
       <code>/var/lib/caesar/skills</code>.</p>
       <figure>
         <img src="fig/27-skills.png" alt="The skills folder holding twenty-four plain markdown files with names such as code-nerd.md, medicine.md, runbook.md and pointing-and-typing.md, and a folder named evals">
-        <figcaption>Twenty-four skills are included, each a plain text file you can open and read</figcaption>
+        <figcaption>The skills folder. Caesar ships with forty-one skills, each a plain text file you can open and read</figcaption>
       </figure>
       <p>You can read and edit skills, and add your own. No programming is required; skills are
       written in plain language. The agent also creates new skills as it determines how tasks
       are performed on your system.</p>
+      <p>Two skills are yours to call by name, and the agent never uses them by itself. In a
+      harness that takes skills by name, such as Claude Code, type <code>/bro</code> to have
+      the agent say its last message again in plain words, without jargon, or
+      <code>/wait-what</code> when a message did not land, to have it pitched again with some
+      context, in simple technical English.</p>
     </div>
   </section>
 
@@ -1355,14 +1362,19 @@
     <div class="col stack">
       <h2>2.14 Installing software</h2>
       <p>The software store is the <b>Software</b> window, in <b>System Tools</b> alongside the
-      terminal and the other system tools. Its second tab, <b>Caesar Update</b>, updates the
-      operating system; see 2.16.</p>
+      terminal and the other system tools. It has three tabs: <b>Nix</b>, the software store;
+      <b>Community</b>, programs written for Caesar by its community (below); and <b>Caesar
+      Update</b>, which updates the operating system (see 2.16).</p>
       <figure>
         <img src="fig/23-system-tools.png" alt="The System Tools category holding Accounts, AI providers, Audio Manager, Caesar On a Stick, Container Manager, Conversations, Disk Manager, Htop, Manage printing, Model Manager, Network, Pictor, Software, Task Scheduler and Terminal">
         <figcaption>System Tools. Open <b>Software</b>.</figcaption>
       </figure>
       <p>Enter a search term and press <b>Enter</b>. Installed programs are listed on the
-      right.</p>
+      right. Select one and press <b>Update</b> to update that program alone, or <b>Update all</b>
+      for every one. A program carried over from an older installation, which the store holds
+      with no record of where it came from, is installed again from the store under its own
+      name, so it can be updated from then on. The store's own tool, nix, is updated with
+      Caesar, not here.</p>
       <figure>
         <img src="fig/25-store.png" alt="The Software window with a search box at the top, an empty results table, and a list of installed packages on the right">
         <figcaption>Software: search on the left, installed programs on the right, and the Caesar Update tab</figcaption>
@@ -1378,7 +1390,7 @@
       of software into the system: its own packages, named <code>caesar-</code>…, and programs
       from the store (Nix). Everything else of that kind is refused, in these words: "This is
       an unsupported install package - <i>name</i> is unsupported. Please have your agent
-      repackage it as a caesar xbps." Your agent can pack a program from another system again
+      repackage it as a cxbps." Your agent can pack a program from another system again
       as a Caesar package. Everything refused:</p>
       <ul class="plain">
         <li><b>Another system's packages.</b> The package manager itself refuses to install,
@@ -1412,6 +1424,29 @@
       continue. The approval is recorded under your account in
       <code>/var/log/caesar/packages</code>, and the program's name is added to
       <code>/etc/caesar/unfree</code>, so later installs of the same program do not ask again.</p>
+      <p><b>Community programs.</b> The Caesar community repository is a community maintained
+      and operated repository. The <b>Community</b> tab lists the programs that people wrote
+      for Caesar and shared in it. Each is read by a reviewer before
+      it is accepted, then built from that exact source by Modulatio and signed with Modulatio's
+      community key, which every Caesar computer trusts for this tab. The reviewed source of each
+      is published beside it at <code>get.modulatio.ai/community</code>. Select a program to see
+      what it does, its licence and every file it installs, then select <b>Install</b>.
+      Installed programs are listed on the right with any newer version beside them;
+      <b>Update</b> updates the one selected and <b>Update all</b> updates them all.
+      <b>Remove</b> takes one off. Installing, updating and removing ask for your password, and
+      each is recorded in <code>/var/log/caesar/packages</code>.</p>
+      <p>A community program installs only under <code>/usr/local</code>, has no setup script
+      that runs as it is installed, and depends on nothing that is not already on the computer.
+      It never replaces part of Caesar: a name Caesar uses is refused. Community programs are
+      updated only from this tab, never by a Caesar update. Each carries one of these
+      open-source licences, in its standard text: Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause,
+      ISC, GPL-2.0, GPL-3.0, LGPL-2.1, LGPL-3.0 or MPL-2.0.</p>
+      <p><b>No guarantee.</b> Modulatio Labs makes no guarantees on software downloaded and
+      installed from the Caesar community repository with cxbps. Each program's bugs and
+      upgrades are strictly the responsibility of its creator. We scan and vet every program, but
+      this is best effort: download and install at your own risk.</p>
+      <p><b>Submitting a program.</b> Please upload your submissions at
+      <a href="https://motorhero.ddnsfree.com:8443/modulatio-labs/community/issues">https://motorhero.ddnsfree.com:8443/modulatio-labs/community/issues</a>.</p>
       <p><b>Graphics for store programs.</b> Programs from the store use the store's own Mesa
       graphics driver, in 64-bit and 32-bit versions. It is installed with the first program and
       kept current with <b>Update all</b>. On a computer whose screen is on an NVIDIA card running
@@ -3360,6 +3395,9 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           runs past the right edge of the screen. An X11 program drawn smaller can leave a strip of
           the patio empty below it, as the X11 display system cannot be told a window taller than
           the screen. Maximize it, or choose a wider resolution for the main screen.</li>
+        <li>Feng TUI's theme can give way to the desktop's colours: changing the
+          desktop's colours with the brush while Feng TUI wears another theme (/theme) puts the
+          desktop's colours back in its window. Choose the theme again with /theme.</li>
         <li>Task Scheduler cuts long job names short in its list; select a job to see its full
           name.</li>
         <li>In the Antigravity seat, the lines that separate the turns are narrower than the pool,
