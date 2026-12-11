@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1593" width="440" height="1593" role="img" aria-labelledby="t d" font-family="Inter,'DejaVu Sans','Noto Sans','Liberation Sans',Arial,Helvetica,sans-serif">
+<title id="t">A call at the door, and a request through the hub</title>
+<desc id="d">A flow chart in two parts. First part, the agent asks for a tool. 1: Caesar&#x27;s tool server signs the call with the seat&#x27;s key: the tool, its arguments, the time, and a number used once. The door asks three things, and a no to any of them is a refusal recorded with the program that asked: does a key the door holds verify the signature; was it signed in the last 30 seconds with a number not used before; is it from where that key lives, and through Caesar&#x27;s tool server. 2: the door judges the act by its rules. 3: it runs the act with the computer&#x27;s authority, records what was decided and why, and answers. Second part, a program of Caesar&#x27;s own that holds no key. A: it sends its one request to the hub, which takes requests from root&#x27;s programs only. B: the hub signs it with the hub&#x27;s key and the number of the process that asked, and hands it on to the door. The door asks two things, and a no to either is a refusal that is recorded: is it on the hub&#x27;s short list, signed by the hub&#x27;s key, from the hub itself; may that process ask this, the door reading what it is itself. Then it is answered, and recorded as asked by that program, through the hub.</desc>
+<defs><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e4ff"/></marker><marker id="sc" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#00e4ff"/></marker><marker id="ey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffeb00"/></marker><marker id="sy" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ffeb00"/></marker><marker id="eg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ce08a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5ce08a"/></marker><marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker><marker id="sr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ff6b6b"/></marker><marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b79cff"/></marker><marker id="sv" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b79cff"/></marker><marker id="en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8ea0"/></marker><marker id="sn" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a8ea0"/></marker><marker id="ei" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e4e6ec"/></marker><marker id="si" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e4e6ec"/></marker></defs>
+<rect width="440" height="1593" fill="#0e1118"/>
+<text x="20" y="26" font-size="11.5" fill="#a3a8ba" font-weight="700" letter-spacing="1">B · A CALL AT THE DOOR</text>
+<rect x="38.0" y="44.0" width="242" height="34" rx="17.0" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="159.0" y="65.5" font-size="12.5" fill="#e4e6ec" font-weight="700" text-anchor="middle">The agent asks for a tool</text>
+<polyline points="159.0,78 159.0,104" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="104" width="262" height="85.0" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="124.625" font-size="12.5" fill="#e4e6ec">Caesar&#x27;s tool server signs the</text>
+<text x="50" y="140.825" font-size="12.5" fill="#e4e6ec">call with the seat&#x27;s key: the</text>
+<text x="50" y="157.025" font-size="12.5" fill="#e4e6ec">tool, its arguments, the time,</text>
+<text x="50" y="173.225" font-size="12.5" fill="#e4e6ec">and a number used once.</text>
+<circle cx="28" cy="146.5" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="150.7" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">1</text>
+<polyline points="159.0,189.0 159.0,215.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<polygon points="159.0,215.0 290.0,275.0 159.0,335.0 28.0,275.0" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="263.75" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Does a key the</text>
+<text x="159.0" y="279.375" font-size="12.5" fill="#e4e6ec" text-anchor="middle">door holds verify the</text>
+<text x="159.0" y="295.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">signature?</text>
+<polyline points="290,275.0 316,275.0" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="250" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="262.0" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="237.56" width="112" height="74.88" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="255.335" font-size="11.5" fill="#e4e6ec">Refused, and</text>
+<text x="324" y="270.33500000000004" font-size="11.5" fill="#e4e6ec">recorded with</text>
+<text x="324" y="285.33500000000004" font-size="11.5" fill="#e4e6ec">the program</text>
+<text x="324" y="300.33500000000004" font-size="11.5" fill="#e4e6ec">that asked.</text>
+<polyline points="159.0,335.0 159.0,361.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="340" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="352.0" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<polygon points="159.0,361.0 290.0,421.0 159.0,481.0 28.0,421.0" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="409.75" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Signed in the last</text>
+<text x="159.0" y="425.375" font-size="12.5" fill="#e4e6ec" text-anchor="middle">30 seconds, and the number</text>
+<text x="159.0" y="441.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">not used before?</text>
+<polyline points="290,421.0 316,421.0" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="396" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="408.0" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="383.56" width="112" height="74.88" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="401.335" font-size="11.5" fill="#e4e6ec">Refused, and</text>
+<text x="324" y="416.335" font-size="11.5" fill="#e4e6ec">recorded with</text>
+<text x="324" y="431.335" font-size="11.5" fill="#e4e6ec">the program</text>
+<text x="324" y="446.335" font-size="11.5" fill="#e4e6ec">that asked.</text>
+<polyline points="159.0,481.0 159.0,507.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="486" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="498.0" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<polygon points="159.0,507.0 290.0,567.0 159.0,627.0 28.0,567.0" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="555.75" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Is it from where</text>
+<text x="159.0" y="571.375" font-size="12.5" fill="#e4e6ec" text-anchor="middle">that key lives, and through</text>
+<text x="159.0" y="587.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">Caesar&#x27;s tool server?</text>
+<polyline points="290,567.0 316,567.0" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="542" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="554.0" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="529.56" width="112" height="74.88" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="547.3349999999999" font-size="11.5" fill="#e4e6ec">Refused, and</text>
+<text x="324" y="562.3349999999999" font-size="11.5" fill="#e4e6ec">recorded with</text>
+<text x="324" y="577.3349999999999" font-size="11.5" fill="#e4e6ec">the program</text>
+<text x="324" y="592.3349999999999" font-size="11.5" fill="#e4e6ec">that asked.</text>
+<polyline points="159.0,627.0 159.0,653.0" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="632" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="644.0" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<rect x="28" y="653.0" width="262" height="52.5" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="673.625" font-size="12.5" fill="#e4e6ec">The door judges the act by its</text>
+<text x="50" y="689.825" font-size="12.5" fill="#e4e6ec">rules (2.5).</text>
+<circle cx="28" cy="679.25" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="683.45" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">2</text>
+<polyline points="159.0,705.5 159.0,731.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="731.5" width="262" height="85.0" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="752.125" font-size="12.5" fill="#e4e6ec">It runs the act with the</text>
+<text x="50" y="768.325" font-size="12.5" fill="#e4e6ec">computer&#x27;s authority, records</text>
+<text x="50" y="784.525" font-size="12.5" fill="#e4e6ec">what was decided and why, and</text>
+<text x="50" y="800.725" font-size="12.5" fill="#e4e6ec">answers.</text>
+<circle cx="28" cy="774.0" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="778.2" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">3</text>
+<polyline points="159.0,816.5 159.0,842.5" fill="none" stroke="#5ce08a" stroke-width="2" stroke-linejoin="round" marker-end="url(#eg)"/>
+<rect x="38.0" y="842.5" width="242" height="34" rx="17.0" fill="#131620" stroke="#5ce08a" stroke-width="1.5"/>
+<text x="159.0" y="864.0" font-size="12.5" fill="#e4e6ec" font-weight="700" text-anchor="middle">Answered</text>
+<line x1="20" y1="906.5" x2="420" y2="906.5" stroke="#2a3042" stroke-width="1"/>
+<text x="20" y="930.5" font-size="11.5" fill="#a3a8ba" font-weight="700" letter-spacing="1">A PROGRAM OF CAESAR&#x27;S OWN THAT HOLDS NO KEY</text>
+<rect x="38.0" y="948.5" width="242" height="34" rx="17.0" fill="#131620" stroke="#00e4ff" stroke-width="1.5"/>
+<text x="159.0" y="970.0" font-size="12.5" fill="#e4e6ec" font-weight="700" text-anchor="middle">It asks something of the door</text>
+<polyline points="159.0,982.5 159.0,1008.5" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="1008.5" width="262" height="68.75" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="1029.125" font-size="12.5" fill="#e4e6ec">It sends its one request to the</text>
+<text x="50" y="1045.325" font-size="12.5" fill="#e4e6ec">hub. The hub takes requests from</text>
+<text x="50" y="1061.525" font-size="12.5" fill="#e4e6ec">root&#x27;s programs only.</text>
+<circle cx="28" cy="1042.875" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="1047.075" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">A</text>
+<polyline points="159.0,1077.25 159.0,1103.25" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="28" y="1103.25" width="262" height="85.0" rx="7" fill="#131620" stroke="#3a4158" stroke-width="1.5"/>
+<text x="50" y="1123.875" font-size="12.5" fill="#e4e6ec">The hub signs it with the hub&#x27;s</text>
+<text x="50" y="1140.075" font-size="12.5" fill="#e4e6ec">key and the number of the</text>
+<text x="50" y="1156.275" font-size="12.5" fill="#e4e6ec">process that asked, and hands</text>
+<text x="50" y="1172.475" font-size="12.5" fill="#e4e6ec">it on to the door.</text>
+<circle cx="28" cy="1145.75" r="11" fill="#0e1118" stroke="#00e4ff" stroke-width="1.6"/>
+<text x="28" y="1149.95" font-size="12" fill="#00e4ff" font-weight="700" text-anchor="middle">B</text>
+<polyline points="159.0,1188.25 159.0,1214.25" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<polygon points="159.0,1214.25 290.0,1274.25 159.0,1334.25 28.0,1274.25" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="1263.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">On the hub&#x27;s short</text>
+<text x="159.0" y="1278.625" font-size="12.5" fill="#e4e6ec" text-anchor="middle">list, signed by the hub&#x27;s key,</text>
+<text x="159.0" y="1294.25" font-size="12.5" fill="#e4e6ec" text-anchor="middle">from the hub itself?</text>
+<polyline points="290,1274.25 316,1274.25" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="1250" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="1261.25" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="1251.53" width="112" height="45.44" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="1269.305" font-size="11.5" fill="#e4e6ec">Refused, and</text>
+<text x="324" y="1284.305" font-size="11.5" fill="#e4e6ec">recorded.</text>
+<polyline points="159.0,1334.25 159.0,1360.25" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
+<rect x="165" y="1340" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="1351.25" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<polygon points="159.0,1360.25 290.0,1420.25 159.0,1480.25 28.0,1420.25" fill="#131620" stroke="#ffeb00" stroke-width="1.6"/>
+<text x="159.0" y="1409.0" font-size="12.5" fill="#e4e6ec" text-anchor="middle">May that process</text>
+<text x="159.0" y="1424.625" font-size="12.5" fill="#e4e6ec" text-anchor="middle">ask this? The door reads</text>
+<text x="159.0" y="1440.25" font-size="12.5" fill="#e4e6ec" text-anchor="middle">what it is itself.</text>
+<polyline points="290,1420.25 316,1420.25" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-linejoin="round" marker-end="url(#er)"/>
+<rect x="292" y="1396" width="20" height="18" fill="#0e1118"/>
+<text x="302.0" y="1407.25" font-size="11.5" fill="#ff6b6b" font-weight="700" text-anchor="middle">No</text>
+<rect x="316" y="1382.81" width="112" height="74.88" rx="7" fill="#131620" stroke="#ff6b6b" stroke-width="1.5"/>
+<text x="324" y="1400.585" font-size="11.5" fill="#e4e6ec">Refused, and</text>
+<text x="324" y="1415.585" font-size="11.5" fill="#e4e6ec">recorded with</text>
+<text x="324" y="1430.585" font-size="11.5" fill="#e4e6ec">the program</text>
+<text x="324" y="1445.585" font-size="11.5" fill="#e4e6ec">that asked.</text>
+<polyline points="159.0,1480.25 159.0,1506.25" fill="none" stroke="#5ce08a" stroke-width="2" stroke-linejoin="round" marker-end="url(#eg)"/>
+<rect x="165" y="1486" width="27" height="18" fill="#0e1118"/>
+<text x="168.0" y="1497.25" font-size="11.5" fill="#5ce08a" font-weight="700">Yes</text>
+<rect x="28" y="1506.25" width="262" height="68.75" rx="7" fill="#131620" stroke="#5ce08a" stroke-width="1.5"/>
+<text x="50" y="1526.875" font-size="12.5" fill="#e4e6ec">Answered, and recorded as asked</text>
+<text x="50" y="1543.075" font-size="12.5" fill="#e4e6ec">by that program, through the</text>
+<text x="50" y="1559.275" font-size="12.5" fill="#e4e6ec">hub.</text>
+</svg>
