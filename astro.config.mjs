@@ -101,7 +101,7 @@ export default defineConfig({
 				},
 				{ label: 'Methodology', slug: 'methodology' },
 				{ label: 'Roadmap', slug: 'roadmap' },
-				{ label: 'Caesar', slug: 'caesar' },
+				{ label: 'Caesar AOS', slug: 'caesar' },
 				{ label: 'Troubleshooting', slug: 'troubleshooting' },
 				{
 					label: 'Releases',
