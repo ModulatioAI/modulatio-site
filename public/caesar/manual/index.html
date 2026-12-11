@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar 0.9.33</p>
+  <p class="eyebrow">User manual · Caesar 0.9.34</p>
   <h1>Caesar User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -344,6 +344,24 @@
           On a disk that already holds agent memory, the options are: <b>Keep the existing agent
           memory</b>, <b>Keep the existing agent memory and reset the agent name</b>,
           <b>Replace with new agent memory</b>, or <b>Store agent memory with the system</b>.</p>
+          <p>On the testing medium, <code>caesar-0.9.34-dev.iso</code>, the same page also sets
+          where the <b>home folders</b> are stored; the stable medium, <code>caesar-0.9.32.iso</code>,
+          stores them with the system. By default they are
+          stored with the system. Choose <b>Separate home partition</b> to give them a partition
+          of their own; it is offered at 128 GB, and you can type any size in whole GB. The bar
+          shows the result as you type, and in <b>Custom</b> you can also drag its edge. The
+          installer refuses only a size that cannot work: one that leaves the system less than
+          8 GB, or one too small to hold the home folders being copied in plus 1 GB. A separate
+          home partition has a fixed size: home folders cannot grow past it, and the system
+          cannot use its space. It holds <code>/home</code> and <code>/root</code>, and is
+          mirrored with the system.</p>
+          <p>On a disk that already holds a separate home partition, the page opens on <b>Keep
+          the existing home folders</b>, with the partition's size shown; no size is asked for.
+          The reinstall keeps that partition and everything in it, and only the system around it
+          is replaced. The other options are <b>Replace with a new, empty home partition</b> and
+          <b>Store home folders with the system</b>; both erase the home folders on it. If the
+          kept partition cannot be opened, the installation stops before the disk is changed,
+          and says so.</p>
           <figure>
             <img src="fig/05-installer-layout.png" alt="The layout page on a disk that already holds agent memory: the four memory options, Keep the existing agent memory chosen, the Keep agent memory and Custom buttons, a bar showing boot 1.0 GB, swap 8.0 GB, memory 3.2 GB kept and Caesar 27.8 GB, and the mirror choice">
             <figcaption>Reinstalling while keeping the existing agent memory</figcaption>
@@ -528,7 +546,8 @@
       background is called the <b>patio</b>.</p>
       <p>The desktop contains two elements: the <b>conversation</b> window on the left, where you
       communicate with the agent, and a bar of your <b>shortcuts</b> down the opposite edge, which
-      also opens the <b>status card</b>, a few lines that show how the machine is. Each screen
+      also opens the <b>status card</b>, a few lines that show how the machine is and which
+      version of Caesar it runs. Each screen
       also has a bar, along its top unless you move it, with the menu, your windows and the clock
       (2.22).</p>
       <p>At the first sign-in nothing is set up for the agent to think with yet. The
@@ -920,7 +939,7 @@
       <b>Keep this Caesar's</b>. Esc asks again at the next sign-in. Installing a program may ask
       your password. Passwords, keys, networks and devices are never in the note: they stay
       the computer's.</p>
-      <p>Double-click a file to open it. Pictures (PNG, JPEG, GIF, WebP, SVG, BMP and TIFF) open in
+      <p>Double-click a file to open it. Pictures (PNG, JPEG, GIF, WebP, AVIF, JPEG XL, SVG, BMP and TIFF) open in
       the <b>image viewer</b>, LXImage-Qt, which is also in the menu. Its arrow buttons go to the
       previous or next picture in the same folder. Text files open in FeatherPad, and music and
       video in Lunduke Video. FeatherPad keeps one window: a file opened while it is running
@@ -1375,10 +1394,6 @@
       with no record of where it came from, is installed again from the store under its own
       name, so it can be updated from then on. The store's own tool, nix, is updated with
       Caesar, not here.</p>
-      <figure>
-        <img src="fig/25-store.png" alt="The Software window with a search box at the top, an empty results table, and a list of installed packages on the right">
-        <figcaption>Software: search on the left, installed programs on the right, and the Caesar Update tab</figcaption>
-      </figure>
       <p>Programs are installed in a separate area of the disk rather than into the system
       directories, so installed software cannot damage the core system. Software can also be
       compiled from source, because Caesar was compiled from source and includes the complete
@@ -1435,6 +1450,10 @@
       <b>Update</b> updates the one selected and <b>Update all</b> updates them all.
       <b>Remove</b> takes one off. Installing, updating and removing ask for your password, and
       each is recorded in <code>/var/log/caesar/packages</code>.</p>
+      <figure>
+        <img src="fig/25-store.png" alt="The Software window on its Community tab: the Nix, Community and Caesar Update tabs at the top, the community notice under them, an empty list of programs on the left, and on the right the words The community archive holds no programs yet, an empty list of installed programs, and the Install, Remove and Update buttons">
+        <figcaption>Software on its Community tab, with its notice, before the first community program was published</figcaption>
+      </figure>
       <p>A community program installs only under <code>/usr/local</code>, has no setup script
       that runs as it is installed, and depends on nothing that is not already on the computer.
       It never replaces part of Caesar: a name Caesar uses is refused. Community programs are
@@ -1516,7 +1535,9 @@
         files and the agent memory are intact. <b>Do not reinstall</b>: installing again erases
         them. Return to the restore point the update made before it installed the kernel. In the
         emergency shell, <code>zfs list -r -t snapshot -o name -s creation rpool/ROOT</code> lists the
-        restore points, the newest last; then type:</p>
+        restore points, the newest last. On a computer installed with Caesar 0.9.34 or later the
+        pool is named <code>rpool-</code> and eight letters and numbers, which <code>zpool list</code>
+        shows: use that name for <code>rpool</code> here and below. Then type:</p>
         <pre><code>zpool export rpool
 zpool import -N -f rpool
 zfs rollback -r rpool/ROOT/&lt;name&gt;@&lt;the newest restore point&gt;
@@ -1541,18 +1562,20 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.16 Updating Caesar</h2>
-      <p>Caesar receives updates from two places, each named on a <code>repository=</code> line
+      <p>Caesar receives updates from three places, each named on a <code>repository=</code> line
       of <code>/etc/xbps.d/00-caesar.conf</code>: <b>get.modulatio.ai</b>, which any computer
-      connected to the internet can reach, and Modulatio's own private network, for the computers
-      on it. Both hold the same updates. Each is asked in turn, and the newest version either one
-      holds is the one installed. If one cannot be reached, it is passed over without a message. If
-      neither can be reached, the update check says so, “No update location could be reached”,
+      connected to the internet can reach, the <b>Modulatio Labs mirror</b>, and Modulatio's own
+      private network, for the computers on it. All three hold the same updates. Each is asked in
+      turn, and the newest version any one holds is the one installed; between equal versions, the
+      first named serves it. If one cannot be reached, it is passed over without a message. If
+      none can be reached, the update check says so, “No update location could be reached”,
       rather than reporting that the computer is up to date: check the network connection and try
       again. In the first five minutes after the computer starts, while its network is still
       coming up, the check asks again for up to a minute and a half before saying so. Every update is signed, and the computer checks the signature against the key it was
       installed with, so where an update comes from does not change what is trusted.</p>
-      <p>Caesar 0.8.5 and later know both places. A computer installed from an earlier medium knows
-      only the private network until it takes 0.8.5 or later from there.</p>
+      <p>Caesar 0.8.5 and later know get.modulatio.ai and the private network; the next update
+      after 0.9.33 adds the mirror. A computer installed from an earlier medium knows only the
+      private network until it takes 0.8.5 or later from there.</p>
       <p><b>Version numbers.</b> Caesar 0.9.0 is version 0.9 as it was first released. Each update
       to 0.9 takes the next number: 0.9.1, 0.9.2 and so on, as 0.8's updates ran from 0.8.1 to 0.8.33.
       A new installation medium is not a new version: a medium is named for the update it was made
@@ -1995,12 +2018,13 @@ reboot -f</code></pre>
       the other screens have no bar until it is plugged in again.</p>
       <p>The place buttons act on the front window on their own bar's screen. <b>L</b> puts it in
       the left half, <b>R</b> in the right half, <b>T</b> in the top half, <b>B</b> in the bottom
-      half, <b>1</b> to <b>4</b> in the corners, and <b>5</b> over the whole screen. On the
+      half, <b>1</b> to <b>4</b> in the corners, <b>5</b> over the whole screen, and <b>6</b> back
+      over the whole space beside the pool, as a new window opens. On the
       screen the pool is on, all but 5 stay in the space beside the pool; on any other screen they
       use the whole screen. The place buttons have keys of their own, with tiling on or off:
-      <b>Super+Alt+arrows</b>, <b>Super+Alt+F</b> and <b>Super+Alt+1</b> to <b>5</b>. The panes
+      <b>Super+Alt+arrows</b>, <b>Super+Alt+1</b> to <b>5</b>, and <b>Super+Alt+F</b> for 6. The panes
       shortcut on the shortcut bar lays out every screen at once.</p>
-      <p>The <b>Tile</b> button, after the 5, switches tiling on and off, as do
+      <p>The <b>Tile</b> button, after the 6, switches tiling on and off, as do
       <b>Ctrl+Shift+G</b> and <b>Tiling on or off</b> in the desktop menu. With tiling on, each
       window that opens is given its place beside the others, and the rest close up when one
       closes: beside the pool on the pool's screen, over the whole screen on any other. The

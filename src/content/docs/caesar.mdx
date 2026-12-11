@@ -201,7 +201,7 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<label><span data-feature="Why it would help you">What you expected to happen</span> <textarea name="expected" rows="3" maxlength="3000"></textarea></label>
 		<label data-bug-only><span>Steps that make it happen again</span> <textarea name="steps" rows="4" maxlength="6000"></textarea></label>
 		<label>The computer (make and model, graphics card) <input type="text" name="computer" maxlength="400" /></label>
-		<label>Caesar's version <input type="text" name="version" value="0.9.33" maxlength="12" /></label>
+		<label>Caesar's version <input type="text" name="version" value="0.9.34" maxlength="12" /></label>
 		<label>Files, if they help: screenshots, logs or text, or a zip of them (up to 3 files, 10 MB each) <input type="file" name="files[]" multiple accept=".png,.jpg,.jpeg,.webp,.gif,.txt,.log,.json,.conf,.md,.zip,.gz,.tgz,.xz,.zst,.pdf" /></label>
 		<label class="caesar-bugform__check"><input type="checkbox" name="private" value="yes" /> Keep this report private: do not show it on Discord</label>
 		<label class="caesar-bugform__trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -229,21 +229,24 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<p class="caesar-finale__mark">CAESAR</p>
 		<p class="caesar-finale__line">YOUR MACHINE. AWAKE.</p>
 		<p class="caesar-status">
-			Caesar 0.9.33 is the current update of the beta. The medium below installs 0.9.32, and Caesar brings itself to each newer update once installed. It is early software: expect rough edges.
+			Caesar 0.9.34 is the current update of the beta. The stable medium below installs 0.9.32, and Caesar brings itself to each newer update once installed. It is early software: expect rough edges.
 			Installing erases the disk you choose, so keep a copy of anything on it.
 			Found a bug, or missing a feature? Send it with the form above, and you will get a reply with its number.
 			Reports are shown on our Discord, without your address, unless you ask us to keep one private.
 		</p>
 		<p class="caesar-status caesar-status--sum">
-			Rather send it by mail? Open the report in <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact%40modulatio.ai&su=Caesar%200.9.33%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.32%0A" target="_blank" rel="noopener">Gmail</a>
-			or <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contact%40modulatio.ai&subject=Caesar%200.9.33%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.32%0A" target="_blank" rel="noopener">Outlook</a>, or write from any email to
+			Rather send it by mail? Open the report in <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact%40modulatio.ai&su=Caesar%200.9.34%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.32%0A" target="_blank" rel="noopener">Gmail</a>
+			or <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contact%40modulatio.ai&subject=Caesar%200.9.34%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.32%0A" target="_blank" rel="noopener">Outlook</a>, or write from any email to
 			contact@modulatio.ai with [Bug Report] at the end of the subject, or [Feature Request] for something you would like Caesar to do.
 		</p>
 		<p class="caesar-status caesar-status--sum">
-			caesar-0.9.32.iso &middot; 4.70 GB, fits a DVD &middot; SHA-256 25e7c17fd027bb69d45d75a9661110788298cb45d6aa70c8089e08c905a28e88
+			Stable medium: caesar-0.9.32.iso &middot; 4.70 GB, fits a DVD &middot; SHA-256 25e7c17fd027bb69d45d75a9661110788298cb45d6aa70c8089e08c905a28e88
 			<br />The same file is also on <a href="https://gitlab.com/api/v4/projects/88681293/packages/generic/caesar-installer/0.9.32/caesar-0.9.32.iso">GitLab</a>.
 			<br />Download mirror: <a href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-iso/0.9.32/caesar-0.9.32.iso">the installer</a>
 			and <a href="https://motorhero.ddnsfree.com:8443/modulatio-labs/-/packages/generic/caesar-x86_64/repo">the update packages</a>, on Modulatio Labs' mirror.
+			<br />Testing medium, with alpha features such as a separate home partition, for people who want the newest features and will help us test them:
+			<a href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-iso/0.9.34-dev/caesar-0.9.34-dev.iso">caesar-0.9.34-dev.iso</a>
+			&middot; 4.70 GB &middot; SHA-256 1936664bb6aec725de2b7d641a3c6e91b7d57a9c60907e023f5b3b16f41b4cd9, on Modulatio Labs' mirror only. Expect more rough edges than the stable medium.
 			<br />The <a href="/caesar/manual/">user guide</a> covers installing Caesar and using it. The same guide comes with Caesar.
 		</p>
 		<p class="caesar-status caesar-status--sum" id="raspberry-pi">
@@ -261,7 +264,7 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 			its patches are public on <a href="https://gitlab.com/modulatio-labs/modulatio-labs-caesar">GitLab</a>.
 		</p>
 		<div class="caesar-hero__actions">
-			<a class="caesar-button caesar-button--solid" href="https://get.modulatio.ai/media/caesar-0.9.32.iso">DOWNLOAD THE BETA</a>
+			<a class="caesar-button caesar-button--solid" href="https://get.modulatio.ai/media/caesar-0.9.32.iso">DOWNLOAD THE BETA (STABLE)</a>
 			<a class="caesar-button caesar-button--solid" href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-pi/0.1.3/caesar-0.1.3-pi5.img.zst">DOWNLOAD FOR RASPBERRY PI 5</a>
 			<a class="caesar-button" href="/caesar/manual/">READ THE USER GUIDE</a>
 			<a class="caesar-button" href="/caesar/pi-manual/">READ THE RASPBERRY PI GUIDE</a>
