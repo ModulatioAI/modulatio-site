@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.34</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.35</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -877,6 +877,10 @@
       why. A few refusals can never be loosened by a learned rule: the record, the policy list,
       the firewall, boot environments and storage pools, sending a key, and switching off the
       agent's senses.</p>
+      <p>Restore points are protected the same way. When the agent itself deletes a restore point
+      (a snapshot), you are asked first; it cannot delete a boot environment or a storage pool at
+      all unless it lifts the refusal for that one act, which the record shows with its reason.
+      The scheduled cleanup that lets old restore points go runs on its own and is not affected.</p>
     </div>
   </section>
 
