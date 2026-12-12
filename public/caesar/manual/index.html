@@ -3361,6 +3361,13 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
       <p>The following issues were observed on installed systems up to Caesar 0.9.0, not predicted.
       You are likely to encounter them.</p>
       <ul class="plain">
+        <li><b>Reinstalling a mirrored system while keeping its agent memory stops at 5%</b> with
+          the 0.9.35 installer. The layout page opens on <b>No mirror</b>, and the installation
+          then stops with "The agent memory is on &hellip;, not on the memory partition of &hellip;"
+          and says the disk is incomplete. Nothing has been changed: the system and the agent
+          memory on both disks are as they were. Select <b>Back</b> until the layout page, select
+          <b>Mirror to</b> the second disk under <b>Mirror the system to a second disk?</b>, and
+          continue. The next installer selects the mirror itself.</li>
         <li><b>Keys must be entered manually</b> in a virtual machine. Copy and paste between host
           and guest is not yet supported, and a mistyped key is reported only as a rejection.</li>
         <li><b>Quiet lines in the red and purple terminal looks.</b> Feng TUI shows its quieter
