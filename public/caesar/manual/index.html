@@ -250,7 +250,7 @@
       <p>When the computer starts from the installation media, a <b>live session</b> opens
       automatically. (The medium's start menu also offers <b>Make Caesar On a Stick</b>, which
       opens the window described in 2.19 instead.) To start the installer, double-click
-      <b>Install Caesar</b> on the desktop,
+      <b>Install Caesar AOS</b> on the desktop,
       or press <b>Super+I</b>. No disk has been changed at this point.</p>
       <p>The installer works from the keyboard alone: <b>Tab</b> moves between items, the arrow
       keys choose, and <b>Enter</b> confirms.</p>
@@ -274,7 +274,7 @@
     account that belongs to the installation media. The installer does not copy it to the
     installed system.</div>
     <figure>
-      <img src="fig/02-installer-language.png" alt="The installer's first page, titled Install Caesar, with the Caesar Agent version beneath: Select a language, Select a keyboard layout, and Select a time zone">
+      <img src="fig/02-installer-language.png" alt="The installer's first page, titled Install Caesar AOS, with the Caesar AOS version beneath: Select a language, Select a keyboard layout, and Select a time zone">
       <figcaption>The first page of the installer</figcaption>
     </figure>
   </section>
@@ -365,7 +365,7 @@
           kept partition cannot be opened, the installation stops before the disk is changed,
           and says so.</p>
           <figure>
-            <img src="fig/05-installer-layout.png" alt="The layout page on a disk that already holds agent memory: the four memory options, Keep the existing agent memory chosen, the Keep agent memory and Custom buttons, a bar showing boot 1.0 GB, swap 8.0 GB, memory 3.2 GB kept and Caesar 27.8 GB, and the mirror choice">
+            <img src="fig/05-installer-layout.png" alt="The layout page on a disk that already holds agent memory: the four memory options, Keep the existing agent memory chosen, where the home folders are stored, the Keep agent memory and Custom buttons, a bar showing boot 1.0 GB, swap 8.0 GB, memory 3.2 GB kept and Caesar 27.8 GB, and the mirror choice">
             <figcaption>Reinstalling while keeping the existing agent memory</figcaption>
           </figure>
           <p>When the computer has a second disk of at least the same size, the page also offers
@@ -374,7 +374,7 @@
           disk fails. Each disk has its own boot entry. A mirror uses both entire disks, so it
           requires <b>Entire disk</b>, or keeping agent memory that is already mirrored.</p>
           <figure>
-            <img src="fig/31-installer-mirror.png" alt="The layout page: the agent memory location with Separate partition on this disk chosen, Entire disk selected, a bar showing boot 1.0 GB, swap 8.0 GB, memory 3.2 GB and Caesar 27.8 GB, and Mirror to a second 40.0 GB disk selected">
+            <img src="fig/31-installer-mirror.png" alt="The layout page: the agent memory location with Separate partition on this disk chosen, where the home folders are stored, Entire disk selected, a bar showing boot 1.0 GB, swap 8.0 GB, memory 3.2 GB and Caesar 27.8 GB, and Mirror to a second 40.0 GB disk selected">
             <figcaption>Entire disk, mirrored to a second disk of the same size</figcaption>
           </figure>
         </div>
@@ -448,8 +448,11 @@
           <p>When a network connection is already available, no action is needed and the page says
           so. Otherwise, select a wireless network on this page. What the agent thinks with is not
           asked here: it is set up at the first sign-in, in the AI providers window (2.2).</p>
+          <p>With a connection, the page also offers to <b>download Caesar's ears and voice after
+          installing</b>, about 1 GB: the models that hear and speak (2.21). It is ticked; cleared,
+          they can be downloaded later in Model Manager.</p>
           <figure>
-            <img src="fig/09-installer-network.png" alt="The network page: Connected to the network. A network connection is already available. No action is needed.">
+            <img src="fig/09-installer-network.png" alt="The network page: Connected to the network. A network connection is already available. No action is needed. Below it, ticked, the box Download Caesar's ears and voice after installing (about 1 GB).">
             <figcaption>A network connection is already available</figcaption>
           </figure>
         </div>
@@ -486,7 +489,7 @@
           system.</p>
           <p>Sign in with the administrator account:</p>
           <figure>
-            <img src="fig/01-signin.png" alt="The Caesar sign-in screen: the sign-in box, titled Caesar Agent, with the user name demo, a password field, and Restart and Shut down buttons, beside a painting of Caesar enthroned">
+            <img src="fig/01-signin.png" alt="The Caesar sign-in screen: the sign-in box, titled Caesar AOS, with the user name demo, a password field, and Restart and Shut down buttons, beside a laurel wreath around a full moon over a glowing grid">
             <figcaption>The sign-in screen. The user name is filled in; enter the password.</figcaption>
           </figure>
           <p><b>Restart</b> and <b>Shut down</b> are available on the sign-in screen, so the
@@ -544,8 +547,8 @@
   <section>
     <div class="col stack">
       <h2>2.2 The desktop</h2>
-      <p>After you sign in, the desktop displays a painted picture of Caesar on his throne. This
-      background is called the <b>patio</b>.</p>
+      <p>After you sign in, the desktop displays a laurel wreath around a full moon, over a glowing
+      grid. This background is called the <b>patio</b>.</p>
       <p>The desktop contains two elements: the <b>conversation</b> window on the left, where you
       communicate with the agent, and a bar of your <b>shortcuts</b> down the opposite edge, which
       also opens the <b>status card</b>, a few lines that show how the machine is and which
@@ -555,7 +558,7 @@
       <p>At the first sign-in nothing is set up for the agent to think with yet. The
       <b>AI providers</b> window opens by itself as a <b>wizard</b> that first shows the Laws the
       agent holds to, then sets up an AI provider, an
-      agent harness that can use it, and a model (2.10). Until the wizard is finished, the
+      agent harness that can use it, a model, and what embeds the agent's memories (2.10). Until the wizard is finished, the
       conversation window says where to finish and waits; it starts the agent by itself the moment
       the wizard is done. The rest of the desktop can be used meanwhile, and a wizard closed early
       can be opened again from the menu or with the sliders shortcut.</p>
@@ -567,7 +570,7 @@
       Only this computer can use it until you publish its port in the Container Manager (2.25),
       where it can also be set up later or removed.</p>
       <figure>
-        <img src="fig/15-first-hello.png" alt="The Caesar desktop at first sign-in: the AI providers wizard open on its first step, the conversation window on the left saying that nothing is set up to think with yet and where to finish, and the status card at the top right with its bar of shortcuts down the right edge">
+        <img src="fig/15-first-hello.png" alt="The Caesar desktop at first sign-in: the AI providers wizard open on its first step, the Laws, with its steps Laws, Provider, Harness, Model and Memory above them and Keep and continue below; the conversation window on the left saying that nothing is set up to think with yet and where to finish; and the bar of shortcuts down the right edge">
         <figcaption>The desktop at first sign-in, with the AI providers wizard open</figcaption>
       </figure>
       <p>The shortcuts, from the top of the bar:</p>
@@ -619,7 +622,7 @@
       the main screen (2.22). To line every icon up again, those moved by hand included,
       right-click the desktop and choose an order under <b>Sorting</b>. On the installation medium
       the desktop shows an
-      <b>Install Caesar</b> icon. On Caesar On a Stick, Install Caesar is the last shortcut on the
+      <b>Install Caesar AOS</b> icon. On Caesar On a Stick, Install Caesar is the last shortcut on the
       bar, and the first time each account signs in it is put on the desktop too, with a notice
       saying the stick can install Caesar on this computer; it installs Caesar on the computer's own
       drive (2.19).</p>
@@ -1047,7 +1050,7 @@
       <p>The tools that manage the computer are all in <b>System Tools</b>. <b>Preferences</b> holds
       personal settings: colour and name and character.</p>
       <figure>
-        <img src="fig/24-preferences.png" alt="The Preferences category holding Color scheme and Name and character">
+        <img src="fig/24-preferences.png" alt="The Preferences category of the menu holding Accessibility, Color scheme, Email links and Name and character, beside the status card on the laurel and moon background">
         <figcaption>Preferences</figcaption>
       </figure>
       <p>Each settings tool performs a single function and can change only a fixed set of
@@ -1142,10 +1145,11 @@
       then nothing the agent reads leaves the machine.</p>
       <h3>The wizard</h3>
       <p><b>Start wizard</b> steps through the three settings in order, each step offering only what
-      the step before allows:</p>
+      the step before allows, and a fourth, <b>Memory</b>, while nothing is chosen yet to embed the
+      agent's memories:</p>
       <figure>
-        <img src="fig/41-ai-wizard.png" alt="The AI providers wizard on its first step, Provider: the subscriptions to sign in with, each naming the agent harness that keeps the sign-in, and below them the providers used with an API key; this computer and servers on the network follow further down">
-        <figcaption>The wizard's first step. Harness and Model follow.</figcaption>
+        <img src="fig/41-ai-wizard.png" alt="The AI providers wizard on its Provider step, after the Laws: the subscriptions to sign in with, each naming the agent harness that keeps the sign-in, and below them the providers used with an API key; this computer and servers on the network follow further down">
+        <figcaption>The Provider step. Harness, Model and Memory follow.</figcaption>
       </figure>
       <ol class="steps">
         <li><div class="head"><h3>Provider</h3></div>
@@ -1165,6 +1169,12 @@
           be typed. For this computer, the models held in Model Manager are listed, and the one
           chosen is loaded; <b>Get more models</b> opens Model Manager to fetch others. A harness
           signed in to its own subscription can be left to choose its own model.</p></div></li>
+        <li><div class="head"><h3>Memory</h3></div>
+          <div class="body"><p>What embeds your memories, so they can be found again.
+          <b>Local</b> keeps them on this computer. A provider that offers an embedder sends each
+          memory's words to it, and is calibrated first, about a minute on test notes. A computer
+          with too little memory for the local embedder needs a key for OpenAI, Google, Vertex or
+          OpenRouter here. Shown only until the choice is made.</p></div></li>
       </ol>
       <p><b>Finish</b> saves the choice and gives the harness the seat in the conversation window,
       downloading it first if needed; what the download says is shown until it is done.</p>
@@ -1568,10 +1578,10 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.16 Updating Caesar</h2>
-      <p>Caesar receives updates from three places, each named on a <code>repository=</code> line
+      <p>Caesar receives updates from two places, each named on a <code>repository=</code> line
       of <code>/etc/xbps.d/00-caesar.conf</code>: <b>get.modulatio.ai</b>, which any computer
-      connected to the internet can reach, the <b>Modulatio Labs mirror</b>, and Modulatio's own
-      private network, for the computers on it. All three hold the same updates. Each is asked in
+      connected to the internet can reach, and the <b>Modulatio Labs mirror</b>. Both hold the same
+      updates. Each is asked in
       turn, and the newest version any one holds is the one installed; between equal versions, the
       first named serves it. If one cannot be reached, it is passed over without a message. If
       none can be reached, the update check says so, “No update location could be reached”,
