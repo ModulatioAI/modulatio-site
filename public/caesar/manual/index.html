@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.35</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.36</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -221,24 +221,21 @@
     <div class="col stack">
       <h2>1.3 Create the installation media</h2>
       <p>Caesar is distributed as a single file ending in <code>.iso</code>, named for its
-      version: <code>caesar-0.9.32.iso</code>, with a <code>.sha256</code> checksum file beside it
+      version: <code>caesar-0.9.36.iso</code>, with a <code>.sha256</code> checksum file beside it
       to confirm the download is complete. Download it from <b>modulatio.ai/caesar</b>, with
-      <b>Download the beta</b>; the page also gives its size and SHA-256 checksum. Under it is a
-      testing medium, <code>caesar-0.9.34-dev.iso</code>, with alpha features such as a separate
-      home partition, for people who will help test them; it is on Modulatio Labs' mirror only, and
-      is written and started the same way. The same file supports two methods:</p>
+      <b>Download the beta</b>; the page also gives its size and SHA-256 checksum. The same file supports two methods:</p>
       <ul class="plain">
         <li>Written to a USB flash drive.</li>
         <li>Copied to a multi-boot USB tool, such as Ventoy, alongside other systems.</li>
         <li>Burned to a single-layer DVD.</li>
       </ul>
-      <p>The file is about 4.70 GB, which fits a standard single-layer DVD (4.7 GB). The media
+      <p>The file is about 4.66 GB, which fits a standard single-layer DVD (4.7 GB). The media
       for 0.9.9 to 0.9.17 were 5.2 GB and did not.</p>
       <p>On Linux or macOS, use <code>dd</code> to write the file to a USB flash drive. Replace
       <code>sdX</code> with the device name of the flash drive and verify it carefully, because
       this operation erases the flash drive:</p>
     </div>
-    <pre>sudo dd if=caesar-0.9.32.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+    <pre>sudo dd if=caesar-0.9.36.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
     <div class="warn col"><b>Verify the device name.</b> <code>dd</code> writes to the specified
     device without confirmation, even if it is your system disk. Run <code>lsblk</code> first
     and confirm that the device name refers to the USB flash drive.</div>
@@ -261,7 +258,7 @@
       medium into the computer's memory before the session starts. The USB flash drive can
       then be taken out, and the installer still works without it. This needs as much memory as
       the medium's system image plus 4 GB: about 7,900 MiB, about 8.3 GB, for
-      <code>caesar-0.9.32.iso</code>. A computer with less starts from the medium, as the first
+      <code>caesar-0.9.36.iso</code>. A computer with less starts from the medium, as the first
       entry does, and says so among the boot messages; press <b>Esc</b> on the boot screen to see
       them.</p>
     </div>
@@ -346,9 +343,7 @@
           On a disk that already holds agent memory, the options are: <b>Keep the existing agent
           memory</b>, <b>Keep the existing agent memory and reset the agent name</b>,
           <b>Replace with new agent memory</b>, or <b>Store agent memory with the system</b>.</p>
-          <p>On the testing medium, <code>caesar-0.9.34-dev.iso</code>, the same page also sets
-          where the <b>home folders</b> are stored; the stable medium, <code>caesar-0.9.32.iso</code>,
-          stores them with the system. By default they are
+          <p>The same page also sets where the <b>home folders</b> are stored. By default they are
           stored with the system. Choose <b>Separate home partition</b> to give them a partition
           of their own; it is offered at 128 GB, and you can type any size in whole GB. The bar
           shows the result as you type, and in <b>Custom</b> you can also drag its edge. The
@@ -884,6 +879,10 @@
       (a snapshot), you are asked first; it cannot delete a boot environment or a storage pool at
       all unless it lifts the refusal for that one act, which the record shows with its reason.
       The scheduled cleanup that lets old restore points go runs on its own and is not affected.</p>
+      <p>A command of the agent's that mounts or unmounts a file system, installs a package, or
+      updates or restores the system is run only on a line of its own. If the agent writes such a
+      command beside other work in one line, nothing in that line is run, and the agent is told
+      to run the command by itself. Your own terminal is not affected.</p>
     </div>
   </section>
 
@@ -1595,7 +1594,7 @@ reboot -f</code></pre>
       <p><b>Version numbers.</b> Caesar 0.9.0 is version 0.9 as it was first released. Each update
       to 0.9 takes the next number: 0.9.1, 0.9.2 and so on, as 0.8's updates ran from 0.8.1 to 0.8.33.
       A new installation medium is not a new version: a medium is named for the update it was made
-      from, as <code>caesar-0.9.32.iso</code> is, and a computer installed from it is at that
+      from, as <code>caesar-0.9.36.iso</code> is, and a computer installed from it is at that
       update. The version is written in
       <code>/etc/os-release</code>, in the installer's title, and on the <b>Installed version</b>
       line of Caesar Update, followed there by the package the update came in: the day it was made
@@ -3361,13 +3360,6 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
       <p>The following issues were observed on installed systems up to Caesar 0.9.0, not predicted.
       You are likely to encounter them.</p>
       <ul class="plain">
-        <li><b>Reinstalling a mirrored system while keeping its agent memory stops at 5%</b> with
-          the 0.9.35 installer. The layout page opens on <b>No mirror</b>, and the installation
-          then stops with "The agent memory is on &hellip;, not on the memory partition of &hellip;"
-          and says the disk is incomplete. Nothing has been changed: the system and the agent
-          memory on both disks are as they were. Select <b>Back</b> until the layout page, select
-          <b>Mirror to</b> the second disk under <b>Mirror the system to a second disk?</b>, and
-          continue. The next installer selects the mirror itself.</li>
         <li><b>Keys must be entered manually</b> in a virtual machine. Copy and paste between host
           and guest is not yet supported, and a mistyped key is reported only as a rejection.</li>
         <li><b>Quiet lines in the red and purple terminal looks.</b> Feng TUI shows its quieter
