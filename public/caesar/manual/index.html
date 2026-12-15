@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.37</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.38</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -889,12 +889,21 @@
       <code>/tmp</code> and <code>/var/tmp</code>, in its own inbox and scratch folders, and in the places
       of work you list in <code>/etc/caesar/work-places</code>, one full path to a line (a project's
       folder, a build tree). Writing that file asks your password. Anywhere else, the door opens a
-      password window, which stays on the screen until you give your password or decline. A command
-      refused something only you may allow (a mount, a key, a program's socket, a place outside its places of
-      work) is offered to your password the same way: given, that one command runs once with the whole machine,
-      and the record names you. Nothing the agent asks for is refused without that offer, except a change to
+      password window, which stays on the screen until you give your password or decline. The window
+      asks how long to keep your password: 15 minutes, 3 hours, or until the computer restarts, counted
+      from the agent's last act. While it stands, nothing the agent asks for opens the window again. A command
+      refused something only you may allow (a mount, a key, a program's socket such as Docker's, a place
+      outside its places of work) is offered to your password the same way: given, or while it stands, that
+      one command runs once more with the whole machine, and the record names you; asked again, it asks
+      again. Nothing the agent asks for is refused without that offer, except a change to
       Caesar's own files: those change only by Caesar's signed updates, and a change made any other way
       locks the pool.</p>
+      <p>The agent's <code>/tmp</code> and <code>/var/tmp</code> are its own: every command it runs,
+      and its file tools, see temporary folders kept for the agent alone, apart from yours. A file
+      it leaves for you in <code>/tmp</code> is therefore not in your <code>/tmp</code>; ask it to
+      put such a file in your home folder instead. Its folders lie under
+      <code>/tmp/.caesar-held</code> and <code>/var/tmp/.caesar-held</code>, which only the
+      administrator's account can open.</p>
       <p>A command of the agent's that mounts or unmounts a file system, installs a package, or
       updates or restores the system is run only on a line of its own. If the agent writes such a
       command beside other work in one line, nothing in that line is run, and the agent is told
@@ -1168,9 +1177,12 @@
       </figure>
       <ol class="steps">
         <li><div class="head"><h3>Provider</h3></div>
-          <div class="body"><p>Subscriptions are listed first, each named with the agent harness
-          that keeps its sign-in: a Claude subscription is used only through Claude Code, and a
-          ChatGPT or xAI sign-in through Codex, Grok Build, OpenCode or Feng TUI. Then providers
+          <div class="body"><p>Subscriptions are listed first. A Claude subscription is used only
+          through Claude Code, and a Google sign-in only through Antigravity. A ChatGPT, xAI or Nous
+          Portal sign-in is kept once by the computer, and every other harness can use it: Feng TUI,
+          Claude Code, Codex, Grok Build and OpenCode. Each reaches it through Caesar's relay on this
+          computer, which answers only with a key the computer makes, so no harness is handed the
+          sign-in itself. Then providers
           used with an API key, then this computer and servers on your network, marked
           <i>not running</i> when they do not answer. A provider that still needs a key asks for it
           here; one that needs a sign-in shows the page to open and the code to enter.</p></div></li>
@@ -1193,6 +1205,11 @@
       </ol>
       <p><b>Finish</b> saves the choice and gives the harness the seat in the conversation window,
       downloading it first if needed; what the download says is shown until it is done.</p>
+      <p>The model each seat uses and its token counts (input, cached, output, and the conversation's
+      size beside its window) are kept up to date in <code>/run/caesar/seats/</code>, a file for
+      each harness, at the end of each turn, readable by every account and holding nothing of the
+      conversation: for a dashboard or a watchdog of your own. Claude Code, Antigravity and Feng TUI
+      write it.</p>
       <p>The harness given the seat is the computer's administrator: it runs with full rights and
       can read any file on the computer, the keys and passwords kept in Secrets Manager among
       them. A model that runs at a provider receives what it reads there. Choose a model on this
@@ -1227,8 +1244,10 @@
           in the browser. A sign-in that gives back a code to paste shows a box for it. The
           ChatGPT page and code can be opened on another device, a phone with your passkey for
           one. xAI's page names Grok Build, because the sign-in goes through the same xAI sign-in
-          Grok Build uses; if it shows a code to copy into Grok Build, nothing needs copying. The
-          ChatGPT and xAI sign-ins are renewed once a day while nothing uses them. One the
+          Grok Build uses; if it shows a code to copy into Grok Build, nothing needs copying. Nous
+          Portal's page asks you to approve the sign-in, which Nous lets stand for 30 days; the
+          Providers page shows <i>Ends in N days</i> beside it, and <b>Sign in again</b> approves it
+          anew. The ChatGPT, xAI and Nous Portal sign-ins are renewed while nothing uses them. One the
           provider will no longer renew is shown as lapsed, and asks you to sign in again, rather
           than as ready.</li>
         <li><b>Custom endpoint</b>: a name, the base URL, whether it is OpenAI- or
