@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.36</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.37</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -879,6 +879,22 @@
       (a snapshot), you are asked first; it cannot delete a boot environment or a storage pool at
       all unless it lifts the refusal for that one act, which the record shows with its reason.
       The scheduled cleanup that lets old restore points go runs on its own and is not affected.</p>
+      <p>Before the agent changes a file, a snapshot is taken, and the record names it beside the act.
+      The agent's commands do not see the snapshots' folders. To have one file put back as it was,
+      ask the agent: its tool <b>earlier</b> shows the file as a snapshot holds it and puts that one
+      file back, judged as any change to a file is, with a new snapshot taken first. The files that hold
+      passwords are shown by neither. Your own terminal sees the snapshots as before, under the
+      <code>.zfs/snapshot</code> folder of each file system.</p>
+      <p>The agent's commands write without your password in your own folders, in
+      <code>/tmp</code> and <code>/var/tmp</code>, in its own inbox and scratch folders, and in the places
+      of work you list in <code>/etc/caesar/work-places</code>, one full path to a line (a project's
+      folder, a build tree). Writing that file asks your password. Anywhere else, the door opens a
+      password window, which stays on the screen until you give your password or decline. A command
+      refused something only you may allow (a mount, a key, a program's socket, a place outside its places of
+      work) is offered to your password the same way: given, that one command runs once with the whole machine,
+      and the record names you. Nothing the agent asks for is refused without that offer, except a change to
+      Caesar's own files: those change only by Caesar's signed updates, and a change made any other way
+      locks the pool.</p>
       <p>A command of the agent's that mounts or unmounts a file system, installs a package, or
       updates or restores the system is run only on a line of its own. If the agent writes such a
       command beside other work in one line, nothing in that line is run, and the agent is told
@@ -1645,7 +1661,12 @@ reboot -f</code></pre>
       and where both changed the same lines, the agent's version stays and a note tells it what
       to carry in.</p>
       <p>Restore points are listed on the same tab: the last five updates, each a snapshot that
-      can be restored with <b>Restore selected point</b> (2.15). <b>Export</b> saves the agent
+      can be restored with <b>Restore selected point</b> (2.15). Update 0.9.37 is a one-way upgrade. Caesar is
+      signed with a new key, its kernel trusts only that key, and the kernels before it are removed once
+      the computer has started well on the new one. Restoring an older Caesar AOS is not supported: a
+      restore point or ZFS snapshot taken before 0.9.37, or an old kernel brought back from one, starts
+      the computer, but Caesar's own parts (the agent, its door and the pool) stay stopped, with a
+      notice, until the machine is updated again. Updating forward puts everything back. <b>Export</b> saves the agent
       data (memories, skills and settings, the permission rules it learned (2.5) and the situations
       its practices are judged against) as a single file with a checksum file beside it.
       <b>Import</b> loads such a file, oldest memories first, and keeps the data already on the
@@ -2889,6 +2910,18 @@ reboot -f</code></pre>
       Ctrl+Alt+F2, is always there):</p>
       <pre><code>sudo caesar-kernel pool restore local
 sudo caesar-kernel pool restore server</code></pre>
+      <p>If Caesar did not start at all, and a notice said <b>Caesar did not start</b> because its
+      signed image was refused, the computer started and works as usual, but nothing of Caesar's
+      runs, so the buttons in Software cannot answer. Put the pool back from the second console
+      with one of the two lines above, then restart the computer. Caesar starts again with the
+      restart.</p>
+      <p>Caesar also checks the files of Python that its own code loads, against what the package
+      manager recorded when it installed them, and each kernel against its package. If the notice
+      names one of those files, install the package it names again, then put the pool back:</p>
+      <pre><code>sudo xbps-install -f caesar-python
+sudo caesar-kernel pool restore local</code></pre>
+      <p>Updating Python, or anything else, through the package manager is always fine: the check
+      follows what it installs.</p>
       <p>Restoring lays back each file that differs, as the newest signed version has it, and
       takes away a file added to the pool's folders that the pool would load. It does not touch the agent's
       memory, your settings, your conversations or your files, and it is recorded in the log.
