@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.38</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.39</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -820,8 +820,9 @@
           or the door's. A harness's own files (its settings, hooks and plugins) are yours. When the
           agent needs to change one, it asks you: the computer draws a window of its own that names
           the harness and asks your password. The password is checked by the computer and never
-          handed to the agent. Given, it opens that harness's own files to the agent for fifteen
-          minutes, and the record names who opened them and when. Three wrong passwords close the
+          handed to the agent. Given, it opens that harness's own files to the agent for as long as
+          you choose in the window (15 minutes, 3 hours, or until the computer restarts), and the
+          record names who opened them and when. Three wrong passwords close the
           asking for ten minutes. Only an administrator's password is taken.</li>
         <li><b>Refused calls are recorded.</b> A call that none of these keys signed is refused with
           <code>The door answers the harness in the pool, or on the first console where there is no desktop, only.</code>, and the record names the
@@ -903,7 +904,10 @@
       it leaves for you in <code>/tmp</code> is therefore not in your <code>/tmp</code>; ask it to
       put such a file in your home folder instead. Its folders lie under
       <code>/tmp/.caesar-held</code> and <code>/var/tmp/.caesar-held</code>, which only the
-      administrator's account can open.</p>
+      administrator's account can open. From update 0.9.39, when the agent opens one of its own
+      temporary files in a program on your desktop, the program is given a copy of it, in a folder
+      of its own under <code>/tmp</code> whose name begins <code>caesar-look-</code>, which your
+      account can read.</p>
       <p>A command of the agent's that mounts or unmounts a file system, installs a package, or
       updates or restores the system is run only on a line of its own. If the agent writes such a
       command beside other work in one line, nothing in that line is run, and the agent is told
