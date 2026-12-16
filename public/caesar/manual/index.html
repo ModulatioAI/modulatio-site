@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.39</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.40</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -769,10 +769,17 @@
         grant the permission, the task is performed, and the permission expires automatically
         afterwards. Reaching another machine is one: a web address, and from update 0.9.11 a
         session or a copy that names the machine without one (<code>ssh</code>, <code>scp</code>,
-        <code>rsync</code>, <code>sftp</code>, <code>nc</code> and the like).</span></div>
+        <code>rsync</code>, <code>sftp</code>, <code>nc</code> and the like). From update 0.9.40
+        a picture of a web page on another machine is one as well; a page on this computer asks
+        nothing.</span></div>
       <div class="verdict" style="--v:var(--accent)"><b>Ask</b><span><em>Confirmation required.</em>
         Any action not covered by the policy list falls into this category, so a new type of
-        action always requires confirmation.</span></div>
+        action always requires confirmation. From update 0.9.40, an action the policy list
+        itself leaves to you is opened by your password, in the password window, and no longer
+        by the agent's own word: the network's addresses, firewall and listening ports, users
+        and groups, a package from another source or a source added, a restore point deleted,
+        a file system destroyed, a key used for a new purpose, another harness, and the seat.
+        Listening on this computer alone asks nothing.</span></div>
       <div class="verdict" style="--v:#6ee7a8"><b>Do</b><span><em>Routine. No confirmation.</em>
         Operations within the local system. Actions that affect only the local system do not
         require your approval.</span></div>
@@ -1333,7 +1340,9 @@
       Claude Code keeps no memory folder of its own. To give the agent a tool or a hook another
       maker wrote, add it as an add-on (2.36): it then works with whichever harness holds the
       seat. A hook or plug-in you add yourself to Claude Code, Codex, Grok Build or Antigravity
-      under the seat's account is part of that harness and runs as it does. A harness you start
+      under the seat's account is part of that harness and runs as it does. A harness's own
+      settings are yours to set to your liking: an update of Caesar changes the seat Caesar lays
+      for a harness, and nothing you set in the harness itself. A harness you start
       yourself, in your own account (2.33), is not changed by any of this.</p>
       <p>Each harness keeps its own choice of provider and model; one without its own uses the
       machine's choice, Feng TUI's. A harness is offered only what it can use: Claude Code needs
@@ -2316,6 +2325,11 @@ reboot -f</code></pre>
       the web, through Private web search where it is set up (2.25) and DuckDuckGo where not; each
       search is recorded, with what was asked. The setting takes
       effect when the server is started again.</p>
+      <p>The model server answers this computer alone, and asks its programs for no key: a
+      harness or a tool here reaches the local model as it is. On a computer shared with accounts
+      you would not have use it, put <code>KEY_REQUIRED=yes</code> in the same file: every
+      client must then present the servers' key, which Caesar's own programs are handed. It
+      takes effect when the server is started again.</p>
       <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
       well, so loading it does not push running programs out to swap. When the computer starts,
