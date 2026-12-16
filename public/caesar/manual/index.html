@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.40</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.41</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -526,6 +526,12 @@
     <div class="note col"><b>Important:</b> your user account and the agent's root account are
     separate. For administrative tasks, such as installing a system program or changing a driver,
     use <code>sudo</code> and enter <em>your</em> password, as on any Linux system.</div>
+    <div class="note col"><b>A sudo rule of your own.</b> A rule you or a program of yours adds
+    in <code>/etc/sudoers.d</code> is left as it is, under any name but two: names beginning
+    <code>zz-caesar-</code> or <code>zzz-caesar-</code> are kept for Caesar's own rules. An update
+    moves any other file under those names to <code>/etc/caesar/sudoers-kept</code>, where
+    nothing reads it as a rule, and says so in <code>/var/log/caesar/packages</code>. Give your
+    rule another name, such as <code>50-mytool</code>.</div>
     <div class="note col"><b>When a window asks your password.</b> From update 0.9.0, a program
     running in your account acts as root only through the agent, which judges each act and
     records it, or through a window that asks <em>your</em> password. The window says what is
@@ -691,6 +697,7 @@
         <tbody>
           <tr><td>/providers</td><td>Configure an AI provider: its address, its API key, or its sign-in</td></tr>
           <tr><td>/model</td><td>Select a model from a configured AI provider</td></tr>
+          <tr><td>/backup</td><td>Select a backup model for Feng TUI, asked when its model does not answer; <b>No backup</b> removes it</td></tr>
           <tr><td>/effort</td><td>Set the reasoning effort level of the model</td></tr>
           <tr><td>/clear</td><td>Start a new conversation</td></tr>
           <tr><td>/compact</td><td>Replace the conversation so far with a short summary written by the agent, and continue</td></tr>
@@ -1220,7 +1227,10 @@
       size beside its window) are kept up to date in <code>/run/caesar/seats/</code>, a file for
       each harness, at the end of each turn, readable by every account and holding nothing of the
       conversation: for a dashboard or a watchdog of your own. Claude Code, Antigravity and Feng TUI
-      write it.</p>
+      give the model and the counts. Every harness gives two more things: <code>conversation</code>,
+      the id the harness keeps the seat's conversation under, and <code>workers</code>, how many
+      sub-agents the seat has at work. The file is written again as each worker begins or
+      ends, so a watchdog can tell a seat that is waiting on its workers from one that is idle.</p>
       <p>The harness given the seat is the computer's administrator: it runs with full rights and
       can read any file on the computer, the keys and passwords kept in Secrets Manager among
       them. A model that runs at a provider receives what it reads there. Choose a model on this
@@ -1285,6 +1295,22 @@
       chooses Feng TUI's model, and <code>/effort</code> how hard it thinks: five levels from
       <b>max</b> down to <b>off</b>, with exactly what each sends to the current provider. These
       write the same settings as the window.</p>
+      <p><code>/backup</code> gives Feng TUI a second model for when the first does not answer.
+      The backup takes a question over when the model's provider refuses the request (it is
+      overloaded, over its rate limit, out of credit, or the conversation is too long for the
+      model), when the provider cannot be reached, or when a provider on the internet sends
+      nothing for 90 seconds. The seat says so at each switch. The backup is told what the first
+      model had already said and done for that question, so no action is made twice. It then
+      answers for five minutes; after that the first model is asked again, and the seat says
+      when it answers again. A model's own words are never a reason to switch, a refusal in its
+      own words included. A model server on this computer has no 90-second limit, because it
+      can take longer to load a model; it switches when it cannot be reached or reports an error.</p>
+      <div class="warn"><b>A backup is reached with an API key or a provider's own sign-in.</b>
+      It is chosen from the providers Feng TUI can use: an API key (Anthropic's included, on
+      prepaid credit), the ChatGPT or xAI sign-in, or a model on this computer. A Claude
+      subscription is used by Claude Code alone and Antigravity's Google sign-in by Antigravity
+      alone, so neither can be a backup, and no other agent harness has one: Caesar cannot change
+      how another maker's harness chooses its model.</div>
     </div>
   </section>
 
@@ -1545,6 +1571,9 @@
       Steam and most games, open in normal windows on the desktop. The desktop starts
       the Xwayland compatibility server with itself and keeps it running, so such programs, and a
       remote desktop that looks for it, find it at once.</p>
+      <p><b>Leaving a game.</b> A game often keeps the mouse inside its window and takes the
+      keyboard's shortcuts for itself. <b>Super+T</b> always works: it moves the cursor to the
+      pool and frees the mouse, and the game keeps running. Click the game to go back to it.</p>
       <p><b>Discord.</b> Discord plays its videos, GIFs and other people's streams with Cisco's
       OpenH264 decoder, kept in your Discord folder, and at every start deletes the build it needs.
       Caesar keeps that build in place for everyone on the computer who uses Discord: it fetches
@@ -1615,6 +1644,21 @@ reboot -f</code></pre>
         kernel laid back is written to the disk before the update goes on, so that holds from the
         moment it is laid; before, a computer stopped in the first few seconds after could still
         arrive here.</p></div></li>
+      <li><div class="head"><h3>If a start fails before Caesar runs</h3></div>
+        <div class="body"><p>When the early part of a start cannot go on (it does not find the
+        system's disk, for one), it writes its report before it stops: what it tried, the drives
+        and partitions it saw, and the kernel's messages. The report is kept on the system's own
+        boot partition as <code>caesar-crash/&lt;time&gt;-&lt;name&gt;.txt</code>, the time in UTC. An
+        installation medium or a Caesar On a Stick with no such partition in reach writes it to a FAT
+        or exFAT partition on a drive that can be taken out, such as the stick itself. No other
+        system's partition is written. The screen says where the report was kept.</p>
+        <p>At the next start that succeeds, on this computer or on another the stick is started on
+        or plugged into, Caesar moves each report to <code>/var/log/caesar-crash</code> and leaves
+        the agent a note, so the agent reads it and tells you what went wrong. The same is done
+        with the record the kernel leaves in the computer's crash store when it stops in a panic,
+        where the computer keeps one. An installation medium reads a report and leaves it where it
+        is. A partition keeps the newest eight reports, each at most 1 MB. A start that fails
+        before the kernel runs (the firmware never reaches it) leaves no report.</p></div></li>
       <li><div class="head"><h3>The parachute</h3></div>
         <div class="body"><p>The parachute is a set of emergency tools stored in a separate area
         of the disk, so that a damaged system cannot affect them. Every tool in that folder is
@@ -1900,16 +1944,17 @@ reboot -f</code></pre>
       <h2>2.20 Conversations</h2>
       <p>Every conversation held in the pool is kept, by every agent harness on the computer. Open
       <b>Conversations</b> from System Tools to see them: a searchable list on the left, newest
-      first, and the latest messages of the selected conversation on the right. <b>Earlier
-      messages</b>, above the messages, loads the fifty before, back to the start of the
-      conversation. Typing in the search box narrows the list by title as you type; pressing
+      first, and the whole of the selected conversation on the right, newest at the bottom.
+      Scroll it with the scroll bar, the touchpad, the mouse wheel, or Page Up and Page Down. Drag
+      across words to select them, and Control+C copies them. A very long conversation takes some
+      seconds to open the first time, and opens at once after that. Typing in the search box narrows the list by title as you type; pressing
       Enter searches inside the conversations, lists those with a message holding your words,
       and shows those messages when you open one. A search inside reads every conversation, so
       it can take some seconds. Each
       conversation is titled by the agent, or by the first thing you said until it has a title.</p>
       <figure>
-        <img src="fig/34-conversations.png" alt="The Conversations window: a search box and three conversations on the left, each with its harness, when it was last active and its size; on the right the chosen conversation's title, Switch the pool and resume, a format list with Export, and its latest messages from You and from Caesar">
-        <figcaption>Conversations, with one chosen and its latest messages shown</figcaption>
+        <img src="fig/34-conversations.png" alt="The Conversations window: a search box and three conversations on the left, each with its harness, when it was last active and its size; on the right the chosen conversation's title, Switch the pool and resume, a format list with Export, and the whole conversation from You and from Caesar, newest at the bottom, with a scroll bar beside it and a few words selected">
+        <figcaption>Conversations, with one chosen: the whole conversation, its scroll bar, and words selected to copy</figcaption>
       </figure>
       <ul class="plain">
         <li><b>Resume in the pool</b> — the pool takes the conversation up again. If the
@@ -2112,6 +2157,9 @@ reboot -f</code></pre>
       puts it back when pressed again. <b>Super+S</b> turns the split the front window is in:
       side by side becomes one above the other, and back. <b>Super+Shift+S</b> lays the windows
       out evenly again, undoing every edge you moved and every split you turned. A window you drag away or place with a place button leaves the tiling.
+      <b>Super+Shift+F</b> takes the front window out of the tiling, or puts it in: use it to
+      give a game with a window of a fixed size a place among the tiled windows, or to take a
+      tiled game out and put it in a corner with a place key.
       Your choice is kept for the next sign-in. Tiling is off until you switch it on, and with
       it off the windows are placed by hand as before.</p>
       <p><b>Super+F11</b> gives the front window the whole screen, over the bar and with no title
@@ -2157,7 +2205,8 @@ reboot -f</code></pre>
       <p><b>Talk to Caesar</b> on the card opens the microphone for a spoken conversation, and
       closes it again (2.21); while any microphone is open the card shows <b>Listening</b>, and
       the bar's dot has a ring around it. <b>Super+T</b> puts the cursor in the pool, ready to
-      type.</p>
+      type. It works from inside any window, including a game or a remote desktop that takes
+      every other key for itself, and it frees the mouse from a game that holds it.</p>
       <figure>
         <img src="fig/37-desktop-card.png" alt="The status card at the top right after signing in, saying Caesar is well, with processor, memory, network, the system pools and the memory count, beside the bar of shortcuts down the right edge">
         <figcaption>The status card after signing in</figcaption>
@@ -2685,7 +2734,7 @@ reboot -f</code></pre>
 
   <section>
     <div class="col stack">
-      <h2>2.32 Reporting a bug, or asking for a feature</h2>
+      <h2>2.32 Reporting a bug</h2>
       <p>Caesar is a beta. When something does not work as it should, report it, in either of
       these ways:</p>
       <ul class="plain">
@@ -2697,15 +2746,13 @@ reboot -f</code></pre>
         <code>[Bug Report]</code>, such as <code>Caesar 0.9.0: the panel clock stops [Bug
         Report]</code>.</li>
       </ul>
-      <p>When Caesar works as it was built and you would like it to do something it does not do
-      yet, send a <b>feature request</b> the same way: on the form, choose <b>A feature
-      request</b> at the top; by email, end the subject with <code>[Feature Request]</code>. A
-      feature request is read and recorded. Not every one is built; if yours is, you are written
-      to when the version carrying it is published and asked whether it does what you wanted. A
-      report that asks for something new is recorded as a feature request under its own number,
-      and you are told by email.</p>
-      <p>You can also ask the agent to report a bug or request a feature for you. It checks on the
-      computer which of the two it is and tells you, gathers the version, the computer and what
+      <p>The bug reports take faults only. When Caesar works as it was built and you would like it
+      to do something it does not do yet, write to <b>contact@modulatio.ai</b> as an ordinary
+      email, without <code>[Bug Report]</code> in the subject. A request sent as a bug report is
+      not filed: you are answered by email to send it that way instead.</p>
+      <p>You can also ask the agent to report a bug for you. It checks on the computer whether it
+      is a fault or a request for something new and tells you (a request it helps you write as an
+      ordinary email), gathers the version, the computer and what
       shows the fault, and then asks you once: it shows what will be sent, says the report is shown
       in Modulatio's Discord unless you keep it private, and asks for your email address if it does
       not have it. It sends the report once you agree, and does not ask again about anything you
@@ -2737,8 +2784,9 @@ reboot -f</code></pre>
       same setup as Caesar's own Feng TUI: the providers set up on this computer and their
       keys, the ChatGPT and xAI sign-ins, and this computer's own models with the settings
       given to them in the Model Manager. With no choice of your own it uses the model chosen
-      for the machine. <code>/model</code> chooses another for your own conversations, kept
-      in <code>~/.config/feng-tui</code>; it does not change what Caesar uses. A Claude
+      for the machine. <code>/model</code> chooses another for your own conversations, and
+      <code>/backup</code> a backup for them, both kept
+      in <code>~/.config/feng-tui</code>; they do not change what Caesar uses. A Claude
       subscription and Antigravity's Google sign-in are not offered here, as they are not
       offered to Feng TUI in the pool. It does not come online, hears nothing spoken at the
       desktop, and keeps its conversation in <code>~/.local/state/feng-tui</code>. An account
