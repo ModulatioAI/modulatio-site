@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.42</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.43</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -792,12 +792,14 @@
         require your approval.</span></div>
     </div>
     <div class="col stack" style="margin-top:1.3rem">
-      <p>In addition, by design, <b>the agent can raise the door (grant itself a lever)
-      without assistance.</b> This requires neither a stated reason nor your approval, and a raised
-      door covers every action, refused ones included, until the agent has been idle for 15 minutes.
-      This is not a security gap: the policy list exists to prevent <em>accidental</em> actions,
-      not to restrict the agent. Each raise, and every action taken under it, is recorded in the
-      log.</p>
+      <p>The agent opens one act at a time itself, with a lever, where the policy list leaves it
+      to the agent: it needs no reason from you, and the lever lasts until the agent has been idle
+      for 15 minutes. From update 0.9.37, raising the <b>whole</b> door, which would cover every
+      action at once, refused ones included, is yours: it asks your password in the password
+      window, as do an act the policy list keeps for you and a place outside the agent's places of
+      work (below). The policy list exists to prevent <em>accidental</em> actions; your password is
+      how you stop an agent that something it read has turned, and put it back. Each lever, each
+      raise, and every action taken under one is recorded in the log.</p>
       <p>From update 0.9.30, when one command would do several things the door stops, the door
       names all of them in one answer, under a number, instead of one at a time. The agent can
       open everything that answer named at once by giving the number, or open one of them alone.
@@ -1710,15 +1712,14 @@ reboot -f</code></pre>
       <p>Two equivalent methods are available: type <code>caesar-kernel update</code> in a
       terminal, or open <b>Software</b> → <b>Caesar Update</b>, select <b>Check for updates</b>,
       then <b>Apply updates</b>. The update lists the incoming changes, creates a restore point,
-      installs the changes and records an entry in the log. An update that changes only Caesar's
-      own services restarts those services after a 30-second countdown on the status card, and the
-      computer keeps running. An update with anything that takes effect only when the desktop
-      starts, such as the desktop's programs, its settings or the system itself, restarts the
-      computer after the same countdown, once the agent has finished any answer it is writing and
-      no scheduled job is running. While a job runs, the status card names it and the computer
-      waits for it, for two hours at most; restarting only Caesar's services does not wait for
-      jobs. Choose <b>Restart later</b> to restart it yourself when you are ready, and the status
-      card reminds you until you do. Sign in again when the sign-in screen appears. With <b>Restart
+      installs the changes and records an entry in the log. From update 0.9.39, every update of
+      Caesar's own code ends in a restart of the computer, so that every part of Caesar starts on
+      the new code together. Caesar is off from the installation until the computer restarts: the
+      pool's panel says so, and the status card counts down to the restart, once the agent has
+      finished any answer it is writing and no scheduled job is running. While a job runs, the
+      status card names it and the computer waits for it, for two hours at most. Choose
+      <b>Restart later</b> to restart it yourself from the menu when you are ready; your other
+      programs keep running until then, and the status card reminds you until you restart. Sign in again when the sign-in screen appears. With <b>Restart
       after applying updates</b> cleared, the update is installed and takes effect at the next
       restart you make; until then Caesar's window keeps running as it was.</p>
       <p>An update that brings a new kernel installs only once a snapshot of every storage pool has
