@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.41</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.42</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -1400,13 +1400,16 @@
       program. Antigravity is held to Caesar's tools like every other harness, and it never
       spends paid AI credits beyond your plan. The first time it starts, it asks you to choose a
       colour scheme; choose one and press Enter.</p>
-      <p>Antigravity sends the whole conversation again at every turn, so Caesar compacts it as
-      Claude Code compacts its own: when a turn nears the model's working limit (92% of it), the
-      model writes a summary of the conversation, and the seat goes on in a new conversation that
-      begins with that summary and the last few messages. The old conversation stays in the
-      conversations list, whole. To compact sooner and spend fewer tokens, put
+      <p>Antigravity sends the whole conversation again at every turn, and compacts it itself, as
+      Claude Code compacts its own: when the conversation nears the model's working limit (92% of
+      it), Antigravity summarises the earlier part and goes on in the same conversation, keeping
+      the workers still at work. To compact sooner and spend fewer tokens, put
       <code>TRIM_PERCENT=50</code> (a share of the limit) or <code>TRIM_TOKENS=100000</code> in
-      <code>/etc/caesar/antigravity.conf</code>, with sudo.</p>
+      <code>/etc/caesar/antigravity.conf</code>, with sudo; Caesar hands it to Antigravity when the
+      seat starts, never under 64,000 tokens, since a turn needs about 40,000 before anything is
+      said. If a conversation reaches 98% of the limit all the same, Caesar asks the model
+      for a summary and the seat goes on in a new conversation that begins with it; the old one
+      stays in the conversations list, whole.</p>
       <p>In the pool, Antigravity runs as an agent of Caesar's own, not as Antigravity's default
       agent. Antigravity's own web search, scheduling and sub-agents are not offered there,
       because nothing they do passes the door. The agent uses Caesar's search and the
@@ -3546,6 +3549,11 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           down, or right-click the desktop and choose <b>Sorting</b>.</li>
         <li>In a narrow Conversations window, the format list and <b>Export…</b> are cut off at
           the right. Maximise the window to reach them.</li>
+        <li><b>Switching to a very large conversation takes a while.</b> Taking up another
+          conversation starts the harness again, which takes about half a minute whatever its
+          size. The harness then reads the whole conversation itself before it shows it: one of
+          close to a gigabyte can take a few minutes more. Reading it in Conversations is quick;
+          taking it up is what takes the time.</li>
         <li><b>A program much wider than the screen still runs past its edge.</b> A program
           that will not be as narrow as the screen is drawn smaller, down to half its
           size, an X11 one too; one that would need to be drawn at less than half its size still
