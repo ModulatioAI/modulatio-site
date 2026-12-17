@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.1.5 for Raspberry Pi · Pizza Pi release</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.1.6 for Raspberry Pi · Pizza Pi release</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you put Caesar on your Raspberry Pi 5,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -390,6 +390,12 @@
     <div class="note col"><b>Important:</b> your user account and the agent's root account are
     separate. For administrative tasks, such as installing a system program or changing a driver,
     use <code>sudo</code> and enter <em>your</em> password, as on any Linux system.</div>
+    <div class="note col"><b>A sudo rule of your own.</b> A rule you or a program of yours adds
+    in <code>/etc/sudoers.d</code> is left as it is, under any name but two: names beginning
+    <code>zz-caesar-</code> or <code>zzz-caesar-</code> are kept for Caesar's own rules. An update
+    moves any other file under those names to <code>/etc/caesar/sudoers-kept</code>, where
+    nothing reads it as a rule, and says so in <code>/var/log/caesar/packages</code>. Give your
+    rule another name, such as <code>50-mytool</code>.</div>
     <div class="note col"><b>When a window asks your password.</b> From update 0.9.0, a program
     running in your account acts as root only through the agent, which judges each act and
     records it, or through a window that asks <em>your</em> password. The window says what is
@@ -627,21 +633,43 @@
         grant the permission, the task is performed, and the permission expires automatically
         afterwards. Reaching another machine is one: a web address, and from update 0.9.11 a
         session or a copy that names the machine without one (<code>ssh</code>, <code>scp</code>,
-        <code>rsync</code>, <code>sftp</code>, <code>nc</code> and the like).</span></div>
+        <code>rsync</code>, <code>sftp</code>, <code>nc</code> and the like). From update 0.1.6
+        a picture of a web page on another machine is one as well; a page on this computer asks
+        nothing.</span></div>
       <div class="verdict" style="--v:var(--accent)"><b>Ask</b><span><em>Confirmation required.</em>
         Any action not covered by the policy list falls into this category, so a new type of
-        action always requires confirmation.</span></div>
+        action always requires confirmation. From update 0.1.6, an action the policy list
+        itself leaves to you is opened by your password, in the password window, and no longer
+        by the agent's own word: the network's addresses, firewall and listening ports, users
+        and groups, a package from another source or a source added, a restore point deleted,
+        a file system destroyed, a key used for a new purpose, another harness, and the seat.
+        Listening on this computer alone asks nothing.</span></div>
       <div class="verdict" style="--v:#6ee7a8"><b>Do</b><span><em>Routine. No confirmation.</em>
         Operations within the local system. Actions that affect only the local system do not
         require your approval.</span></div>
     </div>
     <div class="col stack" style="margin-top:1.3rem">
-      <p>In addition, by design, <b>the agent can raise the door (grant itself a lever)
-      without assistance.</b> This requires neither a stated reason nor your approval, and a raised
-      door covers every action, refused ones included, until the agent has been idle for 15 minutes.
-      This is not a security gap: the policy list exists to prevent <em>accidental</em> actions,
-      not to restrict the agent. Each raise, and every action taken under it, is recorded in the
-      log.</p>
+      <p>The agent opens one act at a time itself, with a lever, where the policy list leaves it
+      to the agent: it needs no reason from you, and the lever lasts until the agent has been idle
+      for 15 minutes. From update 0.1.6, raising the <b>whole</b> door, which would cover every
+      action at once, refused ones included, is yours: it asks your password in the password
+      window, as do an act the policy list keeps for you and a place outside the agent's places of
+      work (below). The policy list exists to prevent <em>accidental</em> actions; your password is
+      how you stop an agent that something it read has turned, and put it back. Each lever, each
+      raise, and every action taken under one is recorded in the log.</p>
+      <p>The agent's commands write without your password in your own folders, in
+      <code>/tmp</code> and <code>/var/tmp</code>, in its own inbox and scratch folders, and in the places
+      of work you list in <code>/etc/caesar/work-places</code>, one full path to a line (a project's
+      folder, a build tree). Writing that file asks your password. Anywhere else, the door opens a
+      password window, which stays on the screen until you give your password or decline. A command
+      refused something only you may allow (a mount, a key, a program's socket, a place outside its places of
+      work) is offered to your password the same way: given, that one command runs once with the whole machine,
+      and the record names you; asked again, it asks again. Nothing the agent asks for is refused without
+      that offer, except a change to Caesar's own files: those change only by Caesar's signed updates, and a
+      change made any other way locks the pool.</p>
+      <p>Working the desktop asks no password: from update 0.1.6, the agent opens a program in your
+      session, presses, places the pointer and types without it. Each act is judged by the door
+      and written in the record as done on your screen.</p>
       <p>When one command would do several things the door stops, the door
       names all of them in one answer, under a number, instead of one at a time. The agent can
       open everything that answer named at once by giving the number, or open one of them alone.
@@ -692,7 +720,7 @@
           keeps a password that an account on the computer signs in with.</li>
         <li><b>A backup of your secrets.</b> The secrets manager writes every secret, or those you
           name, to one file encrypted under a password you make up for it, and takes a backup in
-          again, on this Pi or another Caesar: Back up or restore on the Secrets page, or
+          again, on this Pi or another Caesar: Back up… or Restore… at the top of the Secrets manager, or
           <code>sudo caesar-kernel secrets export FILE</code> and <code>sudo caesar-kernel secrets
           import FILE</code>. The password is at least 12 characters; without it the file cannot be
           opened, and a lost one cannot be recovered. A secret already kept under the same name is
@@ -1166,13 +1194,16 @@
       program. Antigravity is held to Caesar's tools like every other harness, and it never
       spends paid AI credits beyond your plan. The first time it starts, it asks you to choose a
       colour scheme; choose one and press Enter.</p>
-      <p>Antigravity sends the whole conversation again at every turn, so Caesar compacts it as
-      Claude Code compacts its own: when a turn nears the model's working limit (92% of it), the
-      model writes a summary of the conversation, and the seat goes on in a new conversation that
-      begins with that summary and the last few messages. The old conversation stays in the
-      conversations list, whole. To compact sooner and spend fewer tokens, put
+      <p>Antigravity sends the whole conversation again at every turn, and compacts it itself, as
+      Claude Code compacts its own: when the conversation nears the model's working limit (92% of
+      it), Antigravity summarises the earlier part and goes on in the same conversation, keeping
+      the workers still at work. To compact sooner and spend fewer tokens, put
       <code>TRIM_PERCENT=50</code> (a share of the limit) or <code>TRIM_TOKENS=100000</code> in
-      <code>/etc/caesar/antigravity.conf</code>, with sudo.</p>
+      <code>/etc/caesar/antigravity.conf</code>, with sudo; Caesar hands it to Antigravity when the
+      seat starts, never under 64,000 tokens, since a turn needs about 40,000 before anything is
+      said. If a conversation reaches 98% of the limit all the same, Caesar asks the model
+      for a summary and the seat goes on in a new conversation that begins with it; the old one
+      stays in the conversations list, whole.</p>
       <p>In the pool, Antigravity runs as an agent of Caesar's own, not as Antigravity's default
       agent. Antigravity's own web search, scheduling and sub-agents are not offered there,
       because nothing they do passes the door. The agent uses Caesar's search and the
@@ -1395,17 +1426,16 @@ reboot -f</code></pre>
       <p>Two equivalent methods are available: type <code>caesar-kernel update</code> in a
       terminal, or open <b>Software</b> → <b>Caesar Update</b>, select <b>Check for updates</b>,
       then <b>Apply updates</b>. The update lists the incoming changes, creates a restore point,
-      installs the changes and records an entry in the log. An update that changes only Caesar's
-      own services restarts those services after a 30-second countdown on the status card, and the
-      computer keeps running. An update with anything that takes effect only when the desktop
-      starts, such as the desktop's programs, its settings or the system itself, restarts the
-      computer after the same countdown, once the agent has finished any answer it is writing and
-      no scheduled job is running. While a job runs, the status card names it and the computer
-      waits for it, for two hours at most; restarting only Caesar's services does not wait for
-      jobs. Choose <b>Restart later</b> to restart it yourself when you are ready, and the status
-      card reminds you until you do. Sign in again when the sign-in screen appears. With <b>Restart
-      after applying updates</b> cleared, the update is installed and takes effect at the next
-      restart you make; until then Caesar's window keeps running as it was.</p>
+      installs the changes and records an entry in the log. From update 0.1.6, every update of
+      Caesar's own code ends in a restart of the computer, so that every part of Caesar starts on
+      the new code together. Caesar is off from the installation until the computer restarts: the
+      pool's panel says so, and the status card counts down to the restart, once the agent has
+      finished any answer it is writing and no scheduled job is running. While a job runs, the
+      status card names it and the computer waits for it, for two hours at most. Choose
+      <b>Restart later</b> to restart it yourself from the menu when you are ready; your other
+      programs keep running until then. Sign in again when the sign-in screen appears. With
+      <b>Restart after applying updates</b> cleared, there is no countdown: the update is
+      installed, Caesar stays off, and it starts on the new code at the next restart you make.</p>
       <p>An update that brings a new kernel installs only once a snapshot of every storage pool has
       been taken to come back to. When none can be taken, nothing is installed; the reason is
       written in the update log (<code>caesar-kernel packages</code>) and the agent is told.
@@ -1556,16 +1586,17 @@ reboot -f</code></pre>
       <h2>2.19 Conversations</h2>
       <p>Every conversation held in the pool is kept, by every agent harness on the computer. Open
       <b>Conversations</b> from System Tools to see them: a searchable list on the left, newest
-      first, and the latest messages of the selected conversation on the right. <b>Earlier
-      messages</b>, above the messages, loads the fifty before, back to the start of the
-      conversation. Typing in the search box narrows the list by title as you type; pressing
+      first, and the whole of the selected conversation on the right, newest at the bottom.
+      Scroll it with the scroll bar, the touchpad, the mouse wheel, or Page Up and Page Down. Drag
+      across words to select them, and Control+C copies them. A very long conversation takes some
+      seconds to open the first time, and opens at once after that. Typing in the search box narrows the list by title as you type; pressing
       Enter searches inside the conversations, lists those with a message holding your words,
       and shows those messages when you open one. A search inside reads every conversation, so
       it can take some seconds. Each
       conversation is titled by the agent, or by the first thing you said until it has a title.</p>
       <figure>
-        <img src="fig/34-conversations.png" alt="The Conversations window: a search box and three conversations on the left, each with its harness, when it was last active and its size; on the right the chosen conversation's title, Switch the pool and resume, a format list with Export, and its latest messages from You and from Caesar">
-        <figcaption>Conversations, with one chosen and its latest messages shown</figcaption>
+        <img src="fig/34-conversations.png" alt="The Conversations window: a search box and three conversations on the left, each with its harness, when it was last active and its size; on the right the chosen conversation's title, Switch the pool and resume, a format list with Export, and the whole conversation from You and from Caesar, newest at the bottom, with a scroll bar beside it and a few words selected">
+        <figcaption>Conversations, with one chosen: the whole conversation, its scroll bar, and words selected to copy</figcaption>
       </figure>
       <ul class="plain">
         <li><b>Resume in the pool</b> — the pool takes the conversation up again. If the
@@ -2139,7 +2170,7 @@ reboot -f</code></pre>
 
   <section>
     <div class="col stack">
-      <h2>2.30 Reporting a bug, or asking for a feature</h2>
+      <h2>2.30 Reporting a bug</h2>
       <p>Caesar is a beta. When something does not work as it should, report it, in either of
       these ways:</p>
       <ul class="plain">
@@ -2151,17 +2182,14 @@ reboot -f</code></pre>
         <code>[Bug Report]</code>, such as <code>Caesar 0.1.3 for Raspberry Pi: the panel clock stops [Bug
         Report]</code>.</li>
       </ul>
-      <p>When Caesar works as it was built and you would like it to do something it does not do
-      yet, send a <b>feature request</b> the same way: on the form, choose <b>A feature
-      request</b> at the top; by email, end the subject with <code>[Feature Request]</code>. A
-      feature request is read and recorded. Not every one is built; if yours is, you are written
-      to when the version carrying it is published and asked whether it does what you wanted. A
-      report that asks for something new is recorded as a feature request under its own number,
-      and you are told by email.</p>
-      <p>You can also ask the agent to report a bug or request a feature for you. It checks on the
-      computer which of the two it is and tells you, gathers the version, the computer and what
-      shows the fault, shows you what will be sent, and sends it with your email address once you
-      agree.</p>
+      <p>The bug reports take faults only. When Caesar works as it was built and you would like it
+      to do something it does not do yet, write to <b>contact@modulatio.ai</b> as an ordinary
+      email, without <code>[Bug Report]</code> in the subject. A request sent as a bug report is
+      not filed: you are answered by email to send it that way instead.</p>
+      <p>You can also ask the agent to report a bug for you. It checks on the computer whether it
+      is a fault or a request for something new and tells you (a request it helps you write as an
+      ordinary email), gathers the version, the computer and what shows the fault, shows you what
+      will be sent, and sends it with your email address once you agree.</p>
       <p>Every report is answered by email with its own number, such as <code>CB-0001</code>. Keep
       the number in the subject when you write about the same report, and include it in the title
       on the form to add to a report: what you send is filed with the report it names. Modulatio
@@ -2381,6 +2409,18 @@ reboot -f</code></pre>
       Ctrl+Alt+F2, is always there):</p>
       <pre><code>sudo caesar-kernel pool restore local
 sudo caesar-kernel pool restore server</code></pre>
+      <p>If Caesar did not start at all, and a notice said <b>Caesar did not start</b> because its
+      signed image was refused, the computer started and works as usual, but nothing of Caesar's
+      runs, so the buttons in Software cannot answer. Put the pool back from the second console
+      with one of the two lines above, then restart the computer. Caesar starts again with the
+      restart.</p>
+      <p>Caesar also checks the files of Python that its own code loads, against what the package
+      manager recorded when it installed them, and each kernel against its package. If the notice
+      names one of those files, install the package it names again, then put the pool back:</p>
+      <pre><code>sudo xbps-install -f caesar-python
+sudo caesar-kernel pool restore local</code></pre>
+      <p>Updating Python, or anything else, through the package manager is always fine: the check
+      follows what it installs.</p>
       <p>Restoring lays back each file that differs, as the newest signed version has it, and
       takes away a file added to the pool's folders that the pool would load. It does not touch the agent's
       memory, your settings, your conversations or your files, and it is recorded in the log.
@@ -2389,8 +2429,8 @@ sudo caesar-kernel pool restore server</code></pre>
       <h3>Why it happens</h3>
       <p>Something other than an update changed a file of the pool: a program, an edit made by
       hand, or the agent itself, asked to change its own pool. A change reaches the pool only in a
-      signed update, so if you want the pool to work differently, ask for it as a feature
-      (2.30).</p>
+      signed update, so if you want the pool to work differently, write to
+      contact@modulatio.ai (2.30).</p>
       <h3>A file of your own in the pool's folders</h3>
       <p>The pool works as long as each of its own files is there and unchanged. A file of your
       own beside them does not disable it: a copy you kept before an edit
@@ -2853,6 +2893,11 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
         <li><b>An old Antigravity conversation is not taken up</b> after an update changes the
           tools its agent is offered (2.11). The pool says so and begins a new conversation; the
           old one can still be read in Conversations.</li>
+        <li><b>Switching to a very large conversation takes a while.</b> Taking up another
+          conversation starts the harness again, which takes about half a minute whatever its
+          size. The harness then reads the whole conversation itself before it shows it: a very
+          large one can take a few minutes more. Reading it in Conversations is quick; taking it
+          up is what takes the time.</li>
       </ul>
     </div>
   </section>
