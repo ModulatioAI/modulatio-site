@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.9.43</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.9.44</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -839,7 +839,10 @@
           handed to the agent. Given, it opens that harness's own files to the agent for as long as
           you choose in the window (15 minutes, 3 hours, or until the computer restarts), and the
           record names who opened them and when. Three wrong passwords close the
-          asking for ten minutes. Only an administrator's password is taken.</li>
+          asking for ten minutes, and so do three windows declined or left unanswered; a right
+          password forgets the declined ones. A window nobody answers closes after ten minutes.
+          Only an administrator's password is taken: when the person at the screen is not an
+          administrator, no window opens and the agent is told so.</li>
         <li><b>Refused calls are recorded.</b> A call that none of these keys signed is refused with
           <code>The door answers the harness in the pool, or on the first console where there is no desktop, only.</code>, and the record names the
           program that made it.</li>
@@ -906,13 +909,16 @@
       <code>/tmp</code> and <code>/var/tmp</code>, in its own inbox and scratch folders, and in the places
       of work you list in <code>/etc/caesar/work-places</code>, one full path to a line (a project's
       folder, a build tree). Writing that file asks your password. Anywhere else, the door opens a
-      password window, which stays on the screen until you give your password or decline. The window
+      password window. It lists, one line each and in plain words, what the agent asks to do (reach
+      a named site over the network, write in a system folder, install a named update, run a
+      command with the whole machine, with the command itself beneath it), and gives the agent's
+      reason. It waits for your answer for ten minutes, then closes as declined. The window
       asks how long to keep your password: 15 minutes, 3 hours, or until the computer restarts, counted
       from the agent's last act. While it stands, nothing the agent asks for opens the window again. A command
       refused something only you may allow (a mount, a key, a program's socket such as Docker's, a place
       outside its places of work) is offered to your password the same way: given, or while it stands, that
       one command runs once more with the whole machine, and the record names you; asked again, it asks
-      again. Nothing the agent asks for is refused without that offer, except a change to
+      again. Every act your password opened says so in the record, act by act, with your name. Nothing the agent asks for is refused without that offer, except a change to
       Caesar's own files: those change only by Caesar's signed updates, and a change made any other way
       locks the pool.</p>
       <p>The agent's <code>/tmp</code> and <code>/var/tmp</code> are its own: every command it runs,
@@ -1014,7 +1020,9 @@
       system's own disk, asks for the administrator's password before it is mounted.</p>
       <p>Everyone with an account on the computer, administrator or not, can open, unlock, eject
       and safely remove a USB drive or a memory card without a password while sitting at the
-      computer. Nobody can do it from another computer, over SSH for instance. Formatting a
+      computer. From anywhere else, over SSH or in a remote desktop session, it asks an
+      administrator's password. Restarting, shutting down, sleep and the screen's brightness work the
+      same way for a person who is not an administrator; an administrator has those anywhere. Formatting a
       drive still needs an administrator. An external hard disk in a USB case is listed as a drive
       too, so it can be powered off before you unplug it. When you eject a drive, a notice says
       when it is safe to remove: "<i>name</i> is safe to remove" appears only once everything
@@ -1070,7 +1078,9 @@
       can also keep a scheme of its own. Type <code>/theme</code> followed by one of
       <code>desktop</code> (follow the brush again), <code>house</code>, <code>amber</code>, <code>green</code>, <code>cyan</code>,
       <code>red</code> or <code>purple</code>. The scheme applies immediately, from the
-      next line onward, and is retained for later sessions. <code>house</code> is Charm's
+      next line onward, and is retained for later sessions. In a Feng TUI you start yourself, your
+      scheme and your ground (<code>/ground</code>) are kept in your own folder, for you alone; the
+      computer's own stay as they were. <code>house</code> is Charm's
       colours, a dark violet background with purple and pink accents. The others are one
       colour each on black, the same colours as the terminal's looks of those names. On the computer's own text screen the conversation uses its eight
       colours, and with <code>NO_COLOR</code> set it uses none.</p>
@@ -1124,7 +1134,8 @@
       connection type off and on, and both configure an address, automatic or static, with its
       DNS servers. <b>Tailscale</b> provides the functions of the <code>tailscale</code> command:
       connecting, joining a tailnet, viewing the devices on it, and managing its settings and
-      sharing. <b>Adapters</b> lists every network adapter, turns an adapter off or on, and
+      sharing. An administrator who signs in at the computer is made the tailnet's operator, who
+      can do all of that without a password; another person signing in leaves the operator as it was. <b>Adapters</b> lists every network adapter, turns an adapter off or on, and
       installs a driver pack for an adapter the system does not yet support. Common USB wifi
       adapters that require a separate driver are supported by drivers already included. A driver
       pack is built for the kernel running; when an update brings a new kernel, every pack you
