@@ -169,6 +169,19 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 </section>
 
 <section class="caesar-section">
+	<p class="caesar-kicker">NEW IN 0.10 · CANDY</p>
+	<h2 class="caesar-heading">One machine. Two looks.</h2>
+	<p class="caesar-lede">Candy is a second look for the whole desktop: its own icons, windows, bars, sign-in and boot screen, in Light and Dark, with eight accent colours. Nothing moves. The pool, the panel and the shortcut bar stay where they are, and one button in Pictor switches the whole machine, and switches it back.</p>
+	<div class="caesar-gallery">
+		<figure class="caesar-gallery__wide"><a href="/caesar/screens/49-candy-light.jpg"><img src="/caesar/screens/49-candy-light.jpg" alt="The Caesar desktop under Candy in Light: a pale glass bar across the top, the pool on white at the left, a light status card with blue bars, a rounded shortcut bar at the right edge" loading="lazy" /></a><figcaption>Candy in Light, on a newly installed machine.</figcaption></figure>
+		<figure><a href="/caesar/screens/51-candy-dark.jpg"><img src="/caesar/screens/51-candy-dark.jpg" alt="The same desktop under Candy in Dark: graphite bars, the pool on a dark ground, a dark status card" loading="lazy" /></a><figcaption>Candy in Dark: the same desktop, one press later.</figcaption></figure>
+		<figure><a href="/caesar/screens/50-pictor-candy.jpg"><img src="/caesar/screens/50-pictor-candy.jpg" alt="Pictor's Candy tab: Light and Dark, eight accent colours, and Candy's backgrounds" loading="lazy" /></a><figcaption>Pictor's Candy tab: Light or Dark, eight accents, its own backgrounds.</figcaption></figure>
+		<figure><a href="/caesar/screens/52-candy-signin.jpg"><img src="/caesar/screens/52-candy-signin.jpg" alt="The sign-in screen: the time, the account's initial in a round badge, a password box, Restart and Shut Down, over a softened picture of the background" loading="lazy" /></a><figcaption>The new sign-in screen, here under Candy.</figcaption></figure>
+		<figure><a href="/caesar/screens/53-candy-boot.jpg"><img src="/caesar/screens/53-candy-boot.jpg" alt="Candy's boot screen in Light: a glossy blue bust of Caesar with a gold laurel on white, the words CAESAR AOS and three dots under it" loading="lazy" /></a><figcaption>Candy's boot screen, in Light.</figcaption></figure>
+	</div>
+</section>
+
+<section class="caesar-section">
 	<p class="caesar-kicker">THE FACTS</p>
 	<h2 class="caesar-heading">Caesar AOS, plainly.</h2>
 	<ul class="caesar-facts">
@@ -197,7 +210,7 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<label><span>What you expected to happen</span> <textarea name="expected" rows="3" maxlength="3000"></textarea></label>
 		<label><span>Steps that make it happen again</span> <textarea name="steps" rows="4" maxlength="6000"></textarea></label>
 		<label>The computer (make and model, graphics card) <input type="text" name="computer" maxlength="400" /></label>
-		<label>Caesar's version <input type="text" name="version" value="0.9.45" maxlength="12" /></label>
+		<label>Caesar's version <input type="text" name="version" value="0.10.1" maxlength="12" /></label>
 		<label>Files, if they help: screenshots, logs or text, or a zip of them (up to 3 files, 10 MB each) <input type="file" name="files[]" multiple accept=".png,.jpg,.jpeg,.webp,.gif,.txt,.log,.json,.conf,.md,.zip,.gz,.tgz,.xz,.zst,.pdf" /></label>
 		<label class="caesar-bugform__check"><input type="checkbox" name="private" value="yes" /> Keep this report private: do not show it on Discord</label>
 		<label class="caesar-bugform__trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -229,20 +242,20 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<p class="caesar-finale__mark">CAESAR AOS</p>
 		<p class="caesar-finale__line">YOUR MACHINE. AWAKE.</p>
 		<p class="caesar-status">
-			Caesar AOS 0.9.45 is the current update of the beta. The stable medium below installs 0.9.36, and Caesar brings itself to each newer update once installed. A machine on 0.9.36 or earlier takes a one-way upgrade, as 0.9.37 was: read the notes before you install it. It is early software: expect rough edges.
+			Caesar AOS 0.10.1 is the current update of the beta, and the first of version 0.10: it brings Candy, a second look for the whole desktop. The stable medium below installs 0.10.1, and Caesar brings itself to each newer update once installed. A machine on 0.9.36 or earlier takes a one-way upgrade on its way, as 0.9.37 was: read the notes before you install it. It is early software: expect rough edges.
 			Installing erases the disk you choose, so keep a copy of anything on it.
 			Found a bug? Send it with the form above, and you will get a reply with its number.
 			Reports are shown on our Discord, without your address, unless you ask us to keep one private.
 		</p>
 		<p class="caesar-status caesar-status--sum">
-			Rather send it by mail? Open the report in <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact%40modulatio.ai&su=Caesar%200.9.45%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.45%0A" target="_blank" rel="noopener">Gmail</a>
-			or <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contact%40modulatio.ai&subject=Caesar%200.9.45%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.9.45%0A" target="_blank" rel="noopener">Outlook</a>, or write from any email to
+			Rather send it by mail? Open the report in <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact%40modulatio.ai&su=Caesar%200.10.1%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.10.1%0A" target="_blank" rel="noopener">Gmail</a>
+			or <a href="https://outlook.live.com/mail/0/deeplink/compose?to=contact%40modulatio.ai&subject=Caesar%200.10.1%3A%20%28what%20went%20wrong%2C%20in%20a%20few%20words%29%20%5BBug%20Report%5D&body=What%20happened%3A%0A%0A%0AWhat%20you%20expected%20to%20happen%3A%0A%0A%0ASteps%20that%20make%20it%20happen%20again%3A%0A1.%0A2.%0A3.%0A%0AThe%20computer%20%28make%20and%20model%2C%20graphics%20card%29%3A%0A%0ACaesar%27s%20version%3A%200.10.1%0A" target="_blank" rel="noopener">Outlook</a>, or write from any email to
 			contact@modulatio.ai with [Bug Report] at the end of the subject.
 		</p>
 		<p class="caesar-status caesar-status--sum">
-			Stable medium: caesar-0.9.36.iso &middot; 4.66 GB, fits a DVD &middot; SHA-256 09b78fa82332030888513acb834b635a954b35ee34341eac56e0ece01ca372ca
-			<br />The same file is also on <a href="https://gitlab.com/api/v4/projects/88681293/packages/generic/caesar-installer/0.9.36/caesar-0.9.36.iso">GitLab</a>.
-			<br />Download mirror: <a href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-iso/0.9.36/caesar-0.9.36.iso">the installer</a>
+			Stable medium: caesar-0.10.1.iso &middot; 4.70 GB, fits a DVD &middot; SHA-256 dedbc6b3443d773fd25a87110b8b2e8b8c5f225e4ee0bde2fc7d7f640a921393
+			<br />The same file is also on <a href="https://gitlab.com/api/v4/projects/88681293/packages/generic/caesar-installer/0.10.1/caesar-0.10.1.iso">GitLab</a>.
+			<br />Download mirror: <a href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-iso/0.10.1/caesar-0.10.1.iso">the installer</a>
 			and <a href="https://motorhero.ddnsfree.com:8443/modulatio-labs/-/packages/generic/caesar-x86_64/repo">the update packages</a>, on Modulatio Labs' mirror.
 			<br />The <a href="/caesar/manual/">user guide</a> covers installing Caesar and using it. The same guide comes with Caesar.
 		</p>
@@ -261,7 +274,7 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 			its patches are public on <a href="https://gitlab.com/modulatio-labs/modulatio-labs-caesar">GitLab</a>.
 		</p>
 		<div class="caesar-hero__actions">
-			<a class="caesar-button caesar-button--solid" href="https://get.modulatio.ai/media/caesar-0.9.36.iso">DOWNLOAD THE BETA (STABLE)</a>
+			<a class="caesar-button caesar-button--solid" href="https://get.modulatio.ai/media/caesar-0.10.1.iso">DOWNLOAD THE BETA (STABLE)</a>
 			<a class="caesar-button caesar-button--solid" href="https://motorhero.ddnsfree.com:8443/api/packages/modulatio-labs/generic/caesar-pi/0.1.3/caesar-0.1.3-pi5.img.zst">DOWNLOAD FOR RASPBERRY PI 5</a>
 			<a class="caesar-button" href="/caesar/manual/">READ THE USER GUIDE</a>
 			<a class="caesar-button" href="/caesar/pi-manual/">READ THE RASPBERRY PI GUIDE</a>
