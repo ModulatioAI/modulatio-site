@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.1</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.2</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you install Caesar on your computer,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -1078,7 +1078,7 @@
       <h2>2.8 Themes and the Candy look</h2>
       <p>Caesar has two looks. <b>First Citizen</b> is Caesar's own, in one of six themes.
       <b>Candy</b> is a second look for the whole desktop. Both are chosen in <b>Pictor</b>:
-      select the brush shortcut on the bar, or open Pictor from System Tools. Neither asks for a
+      select the brush shortcut on the bar, or open Pictor from Settings. Neither asks for a
       password, and what is chosen applies to the whole computer, for every account.</p>
       <h3>Themes</h3>
       <p>Pictor's <b>Themes</b> tab has a button for each theme, drawn in that theme's own
@@ -1153,11 +1153,18 @@
       <b>Applications</b> in the left column. Installed programs are organized by category. A
       category with nothing in it is not shown.</p>
       <figure>
-        <img src="fig/22-apps.png" alt="The menu's categories on a new installation: Favorites, All Applications, Accessories, AI Harnesses, Games, Graphics, Internet, Sound &amp; Video, System Tools, LXQt Settings and Preferences">
+        <img src="fig/22-apps.png" alt="The menu with System Tools open, holding Caesar On a Stick, Conversations, Terminal and USB Drive Repair; the categories Favorites, All Applications, Accessories, AI Harnesses, Games, Graphics, Internet, Sound &amp; Video, System Tools, Desktop settings and Preferences; the gear for Settings below them">
         <figcaption>Click a category to open it</figcaption>
       </figure>
-      <p>The tools that manage the computer are all in <b>System Tools</b>. <b>Preferences</b> holds
-      personal settings: accessibility, email links, and name and character.</p>
+      <p>The tools that manage the computer are all in <b>Settings</b>: open it with the gear
+      shortcut on the bar, or the gear button at the bottom of the menu. Its <b>System Settings</b>
+      hold Accounts, AI providers, Audio Manager, Caesar Vision, Container Manager, Disk Manager,
+      Htop, Manage printing, Model Manager, Network, Pictor, Software and Task Scheduler; its
+      <b>Desktop settings</b> hold Appearance, Brightness, File Associations, Locale, Power
+      Management and Time zone, which the menu also lists under Desktop settings. <b>System
+      Tools</b> holds four: Caesar On a Stick, Conversations, Terminal and USB Drive Repair.
+      <b>Preferences</b> holds personal settings: accessibility, email links, and name and
+      character.</p>
       <figure>
         <img src="fig/24-preferences.png" alt="The Preferences category of the menu holding Accessibility, Email links and Name and character, beside the status card on the laurel and moon background">
         <figcaption>Preferences</figcaption>
@@ -1175,8 +1182,8 @@
           <tr><td>The network</td><td><b>Network</b></td><td class="need">No</td></tr>
           <tr><td>User accounts</td><td><b>Accounts</b></td><td class="need">Listing: no. Creating or changing an account: yes. It cannot modify the root account</td></tr>
           <tr><td>Displays: arrangement, resolution, scale, turn, background and the main screen</td><td><b>Pictor</b></td><td class="need">No</td></tr>
-          <tr><td>The time zone the whole computer keeps, and every clock with it (Caesar's services and the pool start again after a countdown on the status card, so they keep it too)</td><td><b>Time zone</b>, also in LXQt Settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
-          <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in LXQt Settings</td><td class="need">No</td></tr>
+          <tr><td>The time zone the whole computer keeps, and every clock with it (Caesar's services and the pool start again after a countdown on the status card, so they keep it too)</td><td><b>Time zone</b>, also in Desktop settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
+          <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in Desktop settings</td><td class="need">No</td></tr>
           <tr><td>All other settings</td><td>A terminal and <code>sudo</code></td><td class="need">Yes, your password</td></tr>
         </tbody>
       </table>
@@ -1238,7 +1245,7 @@
       access to models: a hosted service reached with an API key or a sign-in, this computer's own
       model server, or an endpoint of your own. The <b>agent harness</b> is the program that runs
       the agent (2.11). The <b>model</b> is the one it uses. All three are set in the
-      <b>AI providers</b> window, opened from System Tools, the sliders shortcut on the bar, or
+      <b>AI providers</b> window, opened from Settings, the sliders shortcut on the bar, or
       <b>Set up AI…</b> in Model Manager. Its pages are listed on the left: <b>Providers</b>,
       <b>Secrets manager</b> (2.24), <b>Harnesses</b> (2.11) and <b>Laws</b>, with
       <b>Start wizard</b> below them.</p>
@@ -1503,7 +1510,7 @@
   <section>
     <div class="col stack">
       <h2>2.12 Accounts</h2>
-      <p>Open <b>Accounts</b> from System Tools. You can create a user account, set a password, and
+      <p>Open <b>Accounts</b> from Settings. You can create a user account, set a password, and
       select the groups a user belongs to. Each group includes a plain-language description of the
       access it grants.</p>
       <figure>
@@ -1540,13 +1547,13 @@
   <section>
     <div class="col stack">
       <h2>2.14 Installing software</h2>
-      <p>The software store is the <b>Software</b> window, in <b>System Tools</b> alongside the
-      terminal and the other system tools. It has three tabs: <b>Nix</b>, the software store;
+      <p>The software store is the <b>Software</b> window, in <b>Settings</b> with the other
+      tools that manage the computer. It has three tabs: <b>Nix</b>, the software store;
       <b>Community</b>, programs written for Caesar by its community (below); and <b>Caesar
       Update</b>, which updates the operating system (see 2.16).</p>
       <figure>
-        <img src="fig/23-system-tools.png" alt="The System Tools category holding Accounts, AI providers, Audio Manager, Caesar On a Stick, Container Manager, Conversations, Disk Manager, Htop, Manage printing, Model Manager, Network, Pictor, Software, Task Scheduler and Terminal">
-        <figcaption>System Tools. Open <b>Software</b>.</figcaption>
+        <img src="fig/23-system-tools.png" alt="The Settings window: Desktop settings (Appearance, Brightness, File Associations, Locale, Power Management, Time zone) and System Settings (Accounts, AI providers, Audio Manager, Caesar Vision, Container Manager, Disk Manager, Htop, Manage printing, Model Manager, Network, Pictor, Software, Task Scheduler)">
+        <figcaption>Settings. Open <b>Software</b>.</figcaption>
       </figure>
       <p>Enter a search term and press <b>Enter</b>. Installed programs are listed on the
       right. Select one and press <b>Update</b> to update that program alone, or <b>Update all</b>
@@ -1833,7 +1840,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.17 Disks and RAID</h2>
-      <p>Open <b>Disk Manager</b> from System Tools. Its pages are listed on the left:</p>
+      <p>Open <b>Disk Manager</b> from Settings. Its pages are listed on the left:</p>
       <ul class="plain">
         <li><b>Overview</b> — one verdict for every drive, storage pool and volume, then the data
           volume, the drives and the system's own pools at a glance.</li>
@@ -1907,7 +1914,7 @@ reboot -f</code></pre>
       microphone muted. If a program does not follow, the notice names it. You can also ask
       Caesar to use your headset, or integrated sound. The microphone button beside it mutes
       and unmutes the microphone in use; a headset is offered only while one is plugged in.</p>
-      <p>Open <b>Audio Manager</b> from System Tools, or from the <b>Mixer</b> button in the
+      <p>Open <b>Audio Manager</b> from Settings, or from the <b>Mixer</b> button in the
       panel's volume control. Its first page, <b>Sound</b>, has a card for every device that can
       play: <b>Headset</b>, <b>Integrated</b>, <b>Monitor</b> for speakers in a screen connected by
       HDMI or DisplayPort, and any other speakers. One press of a card moves both the sound and the
@@ -2119,7 +2126,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.22 Screens and backgrounds</h2>
-      <p>Open <b>Pictor</b> with the brush shortcut on the bar, or from System Tools (search for
+      <p>Open <b>Pictor</b> with the brush shortcut on the bar, or from Settings (search for
       <b>Screens</b> finds it too). It has four tabs: <b>Screens</b> and <b>Monitor Affinity</b>,
       described here, and <b>Themes</b> and <b>Candy</b>, described in 2.8. On the Screens tab, each
       connected screen is drawn as a box showing its background. Drag the boxes to arrange the
@@ -2130,6 +2137,10 @@ reboot -f</code></pre>
       press Enter; if you do nothing for 15 seconds, the screens go back to how they were. A kept
       layout returns after a restart, and when a monitor is unplugged and plugged in again, even
       into another socket. A change of background or of the main screen needs no countdown.</p>
+      <p><b>Window buttons</b> puts the minimize, maximize and close buttons on the right or the left
+      of every window's title bar, at once and with no countdown. Each look keeps its own choice:
+      Caesar's look has them on the right, and Candy on the left, until you change it while that
+      look is on.</p>
       <p><b>Choosing a resolution.</b> The pool keeps the left 40% of the main screen, and every
       window opens in the patio, the other 60% (the side and the share can be changed in
       Accessibility, on its Pool tab). A bar that keeps a strip on the left or right edge
@@ -2373,7 +2384,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.25 Containers</h2>
-      <p>Open <b>Container Manager</b> from System Tools to run programs in containers. Its pages
+      <p>Open <b>Container Manager</b> from Settings to run programs in containers. Its pages
       are listed on the left:</p>
       <figure>
         <img src="fig/39-containers.png" alt="The Container Manager's Overview on a new computer: needs attention, because no container engine is installed, and Set up the engine with where it will keep its data and the Set up here button">
@@ -2409,7 +2420,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.26 Local models</h2>
-      <p>Open <b>Model Manager</b> from System Tools to run AI models on this computer's own
+      <p>Open <b>Model Manager</b> from Settings to run AI models on this computer's own
       graphics cards. Its five pages are listed on the left; <b>Set up AI…</b> below them opens the
       AI providers wizard, where <i>This computer</i> is chosen as the provider (2.10):</p>
       <figure>
@@ -2480,7 +2491,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.27 Scheduled jobs</h2>
-      <p>Open <b>Task Scheduler</b> from System Tools. It lists every scheduled job, yours first
+      <p>Open <b>Task Scheduler</b> from Settings. It lists every scheduled job, yours first
       and then the system's, with the account it runs as under its name, when it runs next, and
       how its last run went. Choose a job to see what it runs and its recent runs, with what each
       printed.</p>
@@ -2787,7 +2798,7 @@ reboot -f</code></pre>
         <img src="fig/43-vision.png" alt="The Caesar Vision window: Pictures and Live tabs, Caesar Vision is off with On and Off buttons, a search box for names, what was seen, people and memories, the Newest first and All lists, 0 pictures, and Choose a picture on the right">
         <figcaption>The Vision window on a computer with no pictures yet</figcaption>
       </figure>
-      <p>Open <b>Caesar Vision</b> from System Tools. <b>Pictures</b> lists every picture held,
+      <p>Open <b>Caesar Vision</b> from Settings. <b>Pictures</b> lists every picture held,
       <b>Newest first</b>, <b>Oldest first</b> or <b>By name</b>, and shows <b>All</b>,
       <b>Recent</b>, <b>Kept</b> or <b>People</b>, with a search across names, what was seen, people
       and memories. Choose a picture to see it: <b>Keep, with a memory</b> keeps it, and
@@ -2871,6 +2882,22 @@ reboot -f</code></pre>
       <code>search_files</code> to read, <code>write_file</code> and <code>edit_file</code> to
       change files, <code>run_shell</code> to run commands, and, from 0.9.18, <code>skills</code>
       and <code>skill</code> for its skills.</p>
+      <p><b>MCP servers.</b> From 0.10.2 it also uses the tools of MCP servers you give it: programs
+      that offer tools to an AI harness, in the same form Claude Code, Codex and the others read. They
+      are named in <code>~/.config/feng-tui/mcp.json</code>, as
+      <code>{"mcpServers": {"NAME": {"command": "PROGRAM", "args": [...], "env": {...}}}}</code> for a
+      program, or <code>{"url": "https://..."}</code> for one kept at an address, so an entry can be
+      copied from another harness's settings as it is. <code>/mcp</code> lists them, whether each is
+      running and its tools; <code>/mcp add NAME COMMAND ARGS</code> or <code>/mcp add NAME URL</code>
+      names one, <code>/mcp remove NAME</code> takes one away, and <code>/mcp restart</code> starts
+      them again. Each runs as you, started with the conversation, without the providers' keys. Its
+      tools are offered as <code>NAME_TOOL</code>, and each is asked about before it is first used,
+      showing what it is given: once, for this conversation, always, or deny, and <code>/rp</code>
+      takes these back too. The first time, the file is written with the computer's secrets helper
+      in it, <code>caesar-secrets</code>, when your account may reach it (see the secrets helper
+      for harnesses of your own): with it, the conversation can list the secrets you have shared
+      with it and make a web request with one without the model ever seeing the secret. From
+      then on the file is yours, and nothing is written over it.</p>
       <p><b>Its skills.</b> From 0.9.18 it keeps skills of its own: written practices it reads
       before a kind of work, corrects when one proves wrong, and adds to as it learns, in
       <code>~/feng-tui/skills</code>, one file each. The first time it starts, the folder is filled
@@ -3635,13 +3662,6 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           the screen. Maximize it, or choose a wider resolution for the main screen.</li>
         <li><b>Under the Candy look the menus have square corners.</b> Windows, the panel, the
           shortcut bar and notices are round; the menus that open from them are not yet.</li>
-        <li><b>A terminal dragged free of its place can hold fewer rows than it was opened
-          with.</b> A terminal in the desktop's own look that was started with a size in rows and
-          columns keeps them while it is snapped to its place, as every window opens; dragged free
-          it can come out a few rows shorter. Resize it by its edge.</li>
-        <li>Feng TUI's theme can give way to the desktop's colours: changing the
-          desktop's colours in Pictor while Feng TUI wears another theme (/theme) puts the
-          desktop's colours back in its window. Choose the theme again with /theme.</li>
         <li>Task Scheduler cuts long job names short in its list; select a job to see its full
           name.</li>
         <li>In the Antigravity seat, the lines that separate the turns are narrower than the pool,
