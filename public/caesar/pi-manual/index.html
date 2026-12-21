@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.1.6 for Raspberry Pi · Pizza Pi release</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.2.1 for Raspberry Pi · Pizza Pi release</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">The purpose of this guide is to help you put Caesar on your Raspberry Pi 5,
   become familiar with the desktop, and learn to direct the agent to perform tasks. If you are
@@ -208,7 +208,7 @@
         <li><b>Updates come from three places</b>: get.modulatio.ai, the Modulatio Labs mirror and
           Modulatio's own private network (2.16).</li>
         <li><b>Version numbers.</b> Caesar for Raspberry Pi numbers its own versions; this guide
-          is for 0.1.3. Where the guide says a thing came in a version such as 0.9.12, that is a
+          is for 0.2.1. Where the guide says a thing came in a version such as 0.9.12, that is a
           version of Caesar for PCs.</li>
       </ul>
     </div>
@@ -243,25 +243,25 @@
     <div class="col stack">
       <h2>1.4 Write the card image</h2>
       <p>Caesar for Raspberry Pi is distributed as a single file, named for its version:
-      <code>caesar-0.1.3-pi5.img.zst</code>, about 5 GB, with a <code>.sha256</code> checksum
+      <code>caesar-0.2.1-pi5.img.zst</code>, about 5 GB, with a <code>.sha256</code> checksum
       file beside it. It is a picture of a whole card, compressed with zstd. Download both from
       modulatio.ai/caesar, and check the file on Linux or macOS with:</p>
     </div>
-    <pre>sha256sum -c caesar-0.1.3-pi5.img.zst.sha256</pre>
+    <pre>sha256sum -c caesar-0.2.1-pi5.img.zst.sha256</pre>
     <div class="col stack" style="margin-top:1.2rem">
       <p>The image must be written whole, over the card. Copying the file onto a card, or
       unpacking it into the card's folders, does not work. Write it in either of these ways:</p>
       <ul class="plain">
         <li><b>With Raspberry Pi Imager.</b> Choose the Raspberry Pi 5 as the device. Under the
           operating system, choose <b>Use custom</b> and select
-          <code>caesar-0.1.3-pi5.img.zst</code>; Imager unpacks it itself. Choose the card or USB
+          <code>caesar-0.2.1-pi5.img.zst</code>; Imager unpacks it itself. Choose the card or USB
           drive as the storage, and write. If Imager offers to apply its own customisation
           settings, choose <b>No</b>: Caesar asks for its own at its first start.</li>
         <li><b>On Linux, with <code>dd</code>.</b> Replace <code>sdX</code> with the device name of
           the card or USB drive and verify it carefully, because this operation erases it:</li>
       </ul>
     </div>
-    <pre>zstd -dc caesar-0.1.3-pi5.img.zst | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+    <pre>zstd -dc caesar-0.2.1-pi5.img.zst | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync</pre>
     <div class="warn col"><b>Verify the device name.</b> <code>dd</code> writes to the specified
     device without confirmation, even if it is your system disk. Run <code>lsblk</code> first
     and confirm that the device name refers to the card or USB drive.</div>
@@ -330,6 +330,17 @@
       </li>
 
       <li>
+        <div class="head"><h3>Select a look</h3></div>
+        <div class="body">
+          <p>Asked when the computer is set up with a desktop. <b>First Citizen</b> is Caesar's
+          own look. <b>Candy</b> is a second look, with its own icons, windows, bars, sign-in
+          screen and start-up screen. A small picture of the marked look is shown beside the
+          choice. Everything stays where it is under either look, and the look can be changed
+          later in Pictor (2.8).</p>
+        </div>
+      </li>
+
+      <li>
         <div class="head"><h3>Create the administrator account</h3></div>
         <div class="body">
           <p>This account signs in to the system and has administrator rights. Enter the password
@@ -356,11 +367,12 @@
           <b>Setup complete</b>, select <b>Restart</b>.</p>
           <p>The next start takes the setup account away. Sign in with the account you made:</p>
           <figure>
-            <img src="fig/01-signin.png" alt="The Caesar sign-in screen: the sign-in box, titled Caesar Agent, with the user name demo, a password field, and Restart and Shut down buttons, beside a painting of Caesar enthroned">
+            <img src="fig/01-signin.png" alt="The Caesar sign-in screen: the date and the time at the top, the account's initial in a round mark with its name under it, the password box, and Restart and Shut Down at the foot, over a softened picture of the background">
             <figcaption>The sign-in screen. The user name is filled in; enter the password.</figcaption>
           </figure>
           <p><b>Restart</b> and <b>Shut down</b> are available on the sign-in screen, so the
-          computer can be restarted or shut down without signing in.</p>
+          computer can be restarted or shut down without signing in. Each takes two presses: the
+          first asks, the second does it.</p>
         </div>
       </li>
     </ol>
@@ -901,28 +913,74 @@
 
   <section>
     <div class="col stack">
-      <h2>2.8 Changing the colour scheme</h2>
-      <p>Select the brush shortcut on the bar. The colour scheme of the entire desktop changes
-      immediately, including the bar and its shortcuts, the status card, the windows and the conversation. Select it again
-      to apply the next scheme: amber, blue, Charm, the default, green and purple, in that order. No
-      save step is required. Charm is Charm's own palette, a dark violet with purple and pink, and
+      <h2>2.8 Themes and the Candy look</h2>
+      <p>Caesar has two looks. <b>First Citizen</b> is Caesar's own, in one of six themes.
+      <b>Candy</b> is a second look for the whole desktop. Both are chosen in <b>Pictor</b>:
+      select the brush shortcut on the bar, or open Pictor from Settings. Neither asks for a
+      password, and what is chosen applies to the whole computer, for every account.</p>
+      <h3>Themes</h3>
+      <p>Pictor's <b>Themes</b> tab has a button for each theme, drawn in that theme's own
+      colours: amber, blue, Charm, the default, green and purple. Select one. The colour scheme of
+      the entire desktop changes immediately, including the bar and its shortcuts, the status
+      card, the windows and the conversation. No save step is required. The theme in use is marked
+      <b>On</b>. Charm is Charm's own palette, a dark violet with purple and pink, and
       green matches the conversation's green scheme.</p>
       <figure>
         <img src="fig/21-colour.png" alt="The desktop in the amber scheme: the bar, the card's meters and the brush shortcut amber, the pool on the left and the status card at the top right">
         <figcaption>The desktop with the amber scheme</figcaption>
       </figure>
-      <p>The conversation follows the brush: it takes the desktop's scheme and changes with it. It
+      <p>The conversation follows the theme: it takes the desktop's scheme and changes with it. It
       can also keep a scheme of its own. Type <code>/theme</code> followed by one of
-      <code>desktop</code> (follow the brush again), <code>house</code>, <code>amber</code>, <code>green</code>, <code>cyan</code>,
+      <code>desktop</code> (follow the desktop's theme again), <code>house</code>, <code>amber</code>, <code>green</code>, <code>cyan</code>,
       <code>red</code> or <code>purple</code>. The scheme applies immediately, from the
-      next line onward, and is retained for later sessions. <code>house</code> is Charm's
+      next line onward, and is retained for later sessions. In a Feng TUI you start yourself, your
+      scheme and your ground (<code>/ground</code>) are kept in your own folder, for you alone; the
+      computer's own stay as they were. <code>house</code> is Charm's
       colours, a dark violet background with purple and pink accents. The others are one
-      colour each on black. On the computer's own text screen the conversation uses its eight
+      colour each on black, the same colours as the terminal's looks of those names. On the computer's own text screen the conversation uses its eight
       colours, and with <code>NO_COLOR</code> set it uses none.</p>
       <figure>
-        <img src="fig/29-feng-tui-theme.png" alt="The desktop after the brush moved to green: Feng-TUI follows it, the name, the question bar and the input frame turning green, with the brain shown while the model thinks">
-        <figcaption>With the brush on green, the conversation turns green with it</figcaption>
+        <img src="fig/48-pictor-themes.png" alt="Pictor's Themes tab: six tiles named Amber, Blue, Charm, Default, Green and Purple, each with a bar of its colour, and Charm marked On">
+        <figcaption>Pictor's Themes tab: the six themes of First Citizen, with the one in use marked On</figcaption>
       </figure>
+      <figure>
+        <img src="fig/29-feng-tui-theme.png" alt="The desktop after the theme was changed to green: Feng-TUI follows it, the name, the question bar and the input frame turning green, with the brain shown while the model thinks">
+        <figcaption>With the green theme on, the conversation turns green with it</figcaption>
+      </figure>
+      <h3>The Candy look</h3>
+      <p>Pictor's <b>Candy</b> tab holds the second look and everything that belongs to it.
+      <b>Switch to Candy</b> changes how the whole computer is drawn: its icons, its windows
+      (their close, minimize and maximize buttons become red, yellow and green dots at the left
+      of the title bar), the bars, the terminal, the notices, the lock screen, the sign-in screen
+      and the start-up screen. Everything stays where it is: the pool, the bar, the shortcuts and
+      the status card keep their places, and every program works as before. <b>Back to Caesar's
+      look</b> on the same tab returns to First Citizen in the theme it had. Choosing a theme on
+      the Themes tab does the same, in that theme.</p>
+      <figure>
+        <img src="fig/49-candy-light.png" alt="The desktop under Candy in Light: a pale bar across the top, the conversation on white at the left, a light status card with blue bars, a rounded shortcut bar with coloured icons, and Caesar on his throne in sunset colours as the background">
+        <figcaption>The Candy look in Light. Everything is where it was; only how it is drawn has changed</figcaption>
+      </figure>
+      <p>Candy's own choices are on the same tab:</p>
+      <ul>
+        <li><b>Appearance</b> — Light or Dark. Candy starts in Light.</li>
+        <li><b>Accent</b> — the colour of what is selected or switched on: blue, purple, pink,
+          red, orange, yellow, green or graphite. Candy starts in blue.</li>
+        <li><b>Candy's pictures</b> — its backgrounds: Caesar on his throne in two colourings, and
+          ten gradients. Select one to put it on every screen. A picture of your own is chosen on
+          the Screens tab, with <b>Browse</b> (2.21).</li>
+      </ul>
+      <figure>
+        <img src="fig/50-pictor-candy.png" alt="Pictor's Candy tab while Candy is on: the Back to Caesar's look button, Appearance with Light chosen beside Dark, eight accent colours with blue chosen, and Candy's twelve pictures with Throne sunset chosen">
+        <figcaption>Pictor's Candy tab: the look, its appearance, its accent and its pictures</figcaption>
+      </figure>
+      <figure>
+        <img src="fig/51-candy-dark.png" alt="The desktop under Candy in Dark: a dark bar across the top, the conversation on near black at the left, a dark status card with blue bars and a dark shortcut bar, over the same background">
+        <figcaption>The Candy look in Dark</figcaption>
+      </figure>
+      <p>These choices are kept while Candy is off, and drawn when it is switched on again. Each
+      look keeps its own background: switching looks puts back the picture that look last had.
+      The themes do not reach Candy, and Candy's choices do not change the themes. The look is
+      also asked for when the card sets itself up (1.5).</p>
     </div>
   </section>
 
@@ -933,13 +991,20 @@
       <b>Applications</b> in the left column. Installed programs are organized by category. A
       category with nothing in it is not shown.</p>
       <figure>
-        <img src="fig/22-apps.png" alt="The menu's categories on a new installation: Favorites, All Applications, Accessories, AI Harnesses, Games, Graphics, Internet, Sound &amp; Video, System Tools, LXQt Settings and Preferences">
+        <img src="fig/22-apps.png" alt="The menu with System Tools open, holding Caesar On a Stick, Conversations, Terminal and USB Drive Repair; the categories Favorites, All Applications, Accessories, AI Harnesses, Games, Graphics, Internet, Sound &amp; Video, System Tools, Desktop settings and Preferences; the gear for Settings below them">
         <figcaption>Click a category to open it</figcaption>
       </figure>
-      <p>The tools that manage the computer are all in <b>System Tools</b>. <b>Preferences</b> holds
-      personal settings: colour and name and character.</p>
+      <p>The tools that manage the computer are all in <b>Settings</b>: open it with the gear
+      shortcut on the bar, or the gear button at the bottom of the menu. Its <b>System Settings</b>
+      hold Accounts, AI providers, Audio Manager, Caesar Vision, Container Manager, Disk Manager,
+      Htop, Manage printing, Model Manager, Network, Pictor, Software and Task Scheduler; its
+      <b>Desktop settings</b> hold Appearance, Brightness, File Associations, Locale, Power
+      Management and Time zone, which the menu also lists under Desktop settings. <b>System
+      Tools</b> holds four: Caesar On a Stick, Conversations, Terminal and USB Drive Repair.
+      <b>Preferences</b> holds personal settings: accessibility, email links, and name and
+      character.</p>
       <figure>
-        <img src="fig/24-preferences.png" alt="The Preferences category holding Color scheme and Name and character">
+        <img src="fig/24-preferences.png" alt="The Preferences category of the menu holding Accessibility, Email links and Name and character, beside the status card on the laurel and moon background">
         <figcaption>Preferences</figcaption>
       </figure>
       <p>Each settings tool performs a single function and can change only a fixed set of
@@ -955,8 +1020,8 @@
           <tr><td>The network</td><td><b>Network</b></td><td class="need">No</td></tr>
           <tr><td>User accounts</td><td><b>Accounts</b></td><td class="need">Listing: no. Creating or changing an account: yes. It cannot modify the root account</td></tr>
           <tr><td>Displays: arrangement, resolution, scale, turn, background and the main screen</td><td><b>Pictor</b></td><td class="need">No</td></tr>
-          <tr><td>The time zone the whole computer keeps, and every clock with it (Caesar's services and the pool start again after a countdown on the status card, so they keep it too)</td><td><b>Time zone</b>, also in LXQt Settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
-          <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in LXQt Settings</td><td class="need">No</td></tr>
+          <tr><td>The time zone the whole computer keeps, and every clock with it (Caesar's services and the pool start again after a countdown on the status card, so they keep it too)</td><td><b>Time zone</b>, also in Desktop settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
+          <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in Desktop settings</td><td class="need">No</td></tr>
           <tr><td>All other settings</td><td>A terminal and <code>sudo</code></td><td class="need">Yes, your password</td></tr>
         </tbody>
       </table>
@@ -1017,7 +1082,7 @@
       access to models: a hosted service reached with an API key or a sign-in, this computer's own
       model server, or an endpoint of your own. The <b>agent harness</b> is the program that runs
       the agent (2.11). The <b>model</b> is the one it uses. All three are set in the
-      <b>AI providers</b> window, opened from System Tools, the sliders shortcut on the bar, or
+      <b>AI providers</b> window, opened from Settings, the sliders shortcut on the bar, or
       <b>Set up AI…</b> in Model Manager. Its pages are listed on the left: <b>Providers</b>,
       <b>Secrets manager</b> (2.23), <b>Harnesses</b> (2.11) and <b>Laws</b>, with
       <b>Start wizard</b> below them.</p>
@@ -1229,7 +1294,7 @@
   <section>
     <div class="col stack">
       <h2>2.12 Accounts</h2>
-      <p>Open <b>Accounts</b> from System Tools. You can create a user account, set a password, and
+      <p>Open <b>Accounts</b> from Settings. You can create a user account, set a password, and
       select the groups a user belongs to. Each group includes a plain-language description of the
       access it grants.</p>
       <figure>
@@ -1261,12 +1326,12 @@
   <section>
     <div class="col stack">
       <h2>2.14 Installing software</h2>
-      <p>The software store is the <b>Software</b> window, in <b>System Tools</b> alongside the
-      terminal and the other system tools. Its second tab, <b>Caesar Update</b>, updates the
+      <p>The software store is the <b>Software</b> window, in <b>Settings</b> with the other
+      tools that manage the computer. Its second tab, <b>Caesar Update</b>, updates the
       operating system; see 2.16.</p>
       <figure>
-        <img src="fig/23-system-tools.png" alt="The System Tools category holding Accounts, AI providers, Audio Manager, Caesar On a Stick, Container Manager, Conversations, Disk Manager, Htop, Manage printing, Model Manager, Network, Pictor, Software, Task Scheduler and Terminal">
-        <figcaption>System Tools. Open <b>Software</b>.</figcaption>
+        <img src="fig/23-system-tools.png" alt="The Settings window: Desktop settings (Appearance, Brightness, File Associations, Locale, Power Management, Time zone) and System Settings (Accounts, AI providers, Audio Manager, Caesar Vision, Container Manager, Disk Manager, Htop, Manage printing, Model Manager, Network, Pictor, Software, Task Scheduler)">
+        <figcaption>Settings. Open <b>Software</b>.</figcaption>
       </figure>
       <p>Enter a search term and press <b>Enter</b>. Installed programs are listed on the
       right.</p>
@@ -1411,7 +1476,7 @@ reboot -f</code></pre>
       installed with, so where an update comes from does not change what is trusted.</p>
       <p><b>Version numbers.</b> Caesar for Raspberry Pi began at 0.1.1, and each update takes
       the next number: 0.1.2, 0.1.3 and so on. A new card image is not a new version: an image is
-      named for the update it was made from, as <code>caesar-0.1.3-pi5.img.zst</code> is, and a
+      named for the update it was made from, as <code>caesar-0.2.1-pi5.img.zst</code> is, and a
       Pi started from it is at that update. The version is written in
       <code>/etc/os-release</code>, in the setup window's title, and on the <b>Installed
       version</b> line of Caesar Update, followed there by the package the update came in, named
@@ -1470,7 +1535,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.17 Disks and RAID</h2>
-      <p>Open <b>Disk Manager</b> from System Tools. Its pages are listed on the left:</p>
+      <p>Open <b>Disk Manager</b> from Settings. Its pages are listed on the left:</p>
       <ul class="plain">
         <li><b>Overview</b> — one verdict for every drive, storage pool and volume, then the data
           volume, the drives and the system's own pools at a glance.</li>
@@ -1544,7 +1609,7 @@ reboot -f</code></pre>
       microphone muted. If a program does not follow, the notice names it. You can also ask
       Caesar to use your headset, or integrated sound. The microphone button beside it mutes
       and unmutes the microphone in use; a headset is offered only while one is plugged in.</p>
-      <p>Open <b>Audio Manager</b> from System Tools, or from the <b>Mixer</b> button in the
+      <p>Open <b>Audio Manager</b> from Settings, or from the <b>Mixer</b> button in the
       panel's volume control. Its first page, <b>Sound</b>, has a card for every device that can
       play: <b>Headset</b>, <b>Integrated</b>, <b>Monitor</b> for speakers in a screen connected by
       HDMI or DisplayPort, and any other speakers. One press of a card moves both the sound and the
@@ -1691,7 +1756,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.21 Screens and backgrounds</h2>
-      <p>Open <b>Pictor</b> from System Tools (search for <b>Screens</b> finds it too). Each
+      <p>Open <b>Pictor</b> with the brush shortcut on the bar, or from Settings (search for <b>Screens</b> finds it too). Each
       connected screen is drawn as a box showing its background. Drag the boxes to arrange the
       screens; a box dropped near another's edge snaps onto it. Click a box to change that screen:
       switch it on or off, and set its resolution, refresh rate, scale (50% to 300%), orientation
@@ -1700,6 +1765,10 @@ reboot -f</code></pre>
       press Enter; if you do nothing for 15 seconds, the screens go back to how they were. A kept
       layout returns after a restart, and when a monitor is unplugged and plugged in again, even
       into another socket. A change of background or of the main screen needs no countdown.</p>
+      <p><b>Window buttons</b> puts the minimize, maximize and close buttons on the right or the left
+      of every window's title bar, at once and with no countdown. Each look keeps its own choice:
+      Caesar's look has them on the right, and Candy on the left, until you change it while that
+      look is on.</p>
       <p><b>Choosing a resolution.</b> The pool keeps the left 40% of the main screen, and every
       window opens in the patio, the other 60% (the side and the share can be changed in
       Accessibility, on its Pool tab). A bar that keeps a strip on the left or right edge
@@ -1739,7 +1808,8 @@ reboot -f</code></pre>
       screen, each getting its own copy of the pair.</p>
       <p>Pictor is the only place the background is changed. <b>Change background</b> in the
       desktop's menu opens it. It offers Caesar's backgrounds, the one Caesar came with among them,
-      and any picture in your Pictures folder. The <b>Background</b> list shows each picture small
+      and any picture you put in the <b>Backgrounds</b> folder inside your Pictures folder; a picture
+      kept anywhere else is chosen with <b>Browse</b>. The <b>Background</b> list shows each picture small
       beside its name, with a scroll bar at its right; the up and down arrow keys move a mark
       through it one picture at a time, and Enter chooses the marked one. With the list closed,
       the arrows step straight to the next picture.</p>
@@ -1920,7 +1990,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.24 Containers</h2>
-      <p>Open <b>Container Manager</b> from System Tools to run programs in containers. Its pages
+      <p>Open <b>Container Manager</b> from Settings to run programs in containers. Its pages
       are listed on the left:</p>
       <figure>
         <img src="fig/39-containers.png" alt="The Container Manager's Overview on a new computer: needs attention, because no container engine is installed, and Set up the engine with where it will keep its data and the Set up here button">
@@ -1956,7 +2026,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.25 Local models</h2>
-      <p>Open <b>Model Manager</b> from System Tools to run AI models on this computer. On
+      <p>Open <b>Model Manager</b> from Settings to run AI models on this computer. On
       the Pi a model runs on the processor: the runtime <code>cpu</code> is chosen from the start, and
       there is no NVIDIA runtime. Its five pages are listed on the left; <b>Set up AI…</b> below them opens the
       AI providers wizard, where <i>This computer</i> is chosen as the provider (2.10):</p>
@@ -2017,7 +2087,7 @@ reboot -f</code></pre>
   <section>
     <div class="col stack">
       <h2>2.26 Scheduled jobs</h2>
-      <p>Open <b>Task Scheduler</b> from System Tools. It lists every scheduled job, yours first
+      <p>Open <b>Task Scheduler</b> from Settings. It lists every scheduled job, yours first
       and then the system's, with the account it runs as under its name, when it runs next, and
       how its last run went. Choose a job to see what it runs and its recent runs, with what each
       printed.</p>
@@ -2147,7 +2217,7 @@ reboot -f</code></pre>
         <img src="fig/43-vision.png" alt="The Caesar Vision window: Pictures and Live tabs, Caesar Vision is off with On and Off buttons, a search box for names, what was seen, people and memories, the Newest first and All lists, 0 pictures, and Choose a picture on the right">
         <figcaption>The Vision window on a computer with no pictures yet</figcaption>
       </figure>
-      <p>Open <b>Caesar Vision</b> from System Tools. <b>Pictures</b> lists every picture held,
+      <p>Open <b>Caesar Vision</b> from Settings. <b>Pictures</b> lists every picture held,
       <b>Newest first</b>, <b>Oldest first</b> or <b>By name</b>, and shows <b>All</b>,
       <b>Recent</b>, <b>Kept</b> or <b>People</b>, with a search across names, what was seen, people
       and memories. Choose a picture to see it: <b>Keep, with a memory</b> keeps it, and
@@ -2227,6 +2297,22 @@ reboot -f</code></pre>
       <code>search_files</code> to read, <code>write_file</code> and <code>edit_file</code> to
       change files, <code>run_shell</code> to run commands, and <code>skills</code> and
       <code>skill</code> for its skills.</p>
+      <p><b>MCP servers.</b> It also uses the tools of MCP servers you give it: programs
+      that offer tools to an AI harness, in the same form Claude Code, Codex and the others read. They
+      are named in <code>~/.config/feng-tui/mcp.json</code>, as
+      <code>{"mcpServers": {"NAME": {"command": "PROGRAM", "args": [...], "env": {...}}}}</code> for a
+      program, or <code>{"url": "https://..."}</code> for one kept at an address, so an entry can be
+      copied from another harness's settings as it is. <code>/mcp</code> lists them, whether each is
+      running and its tools; <code>/mcp add NAME COMMAND ARGS</code> or <code>/mcp add NAME URL</code>
+      names one, <code>/mcp remove NAME</code> takes one away, and <code>/mcp restart</code> starts
+      them again. Each runs as you, started with the conversation, without the providers' keys. Its
+      tools are offered as <code>NAME_TOOL</code>, and each is asked about before it is first used,
+      showing what it is given: once, for this conversation, always, or deny, and <code>/rp</code>
+      takes these back too. The first time, the file is written with the computer's secrets helper
+      in it, <code>caesar-secrets</code>, when your account may reach it (see the secrets helper
+      for harnesses of your own): with it, the conversation can list the secrets you have shared
+      with it and make a web request with one without the model ever seeing the secret. From
+      then on the file is yours, and nothing is written over it.</p>
       <p><b>Its skills.</b> It keeps skills of its own: written practices it reads before a kind
       of work, corrects when one proves wrong, and adds to as it learns, in
       <code>~/feng-tui/skills</code>, one file each. The first time it starts, the folder is filled
@@ -2921,6 +3007,8 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           runs past the right edge of the screen. An X11 program drawn smaller can leave a strip of
           the patio empty below it, as the X11 display system cannot be told a window taller than
           the screen. Maximize it, or choose a wider resolution for the main screen.</li>
+        <li><b>Under the Candy look the menus have square corners.</b> Windows, the panel, the
+          shortcut bar and notices are round; the menus that open from them are not yet.</li>
         <li>Task Scheduler cuts long job names short in its list; select a job to see its full
           name.</li>
         <li>In the Antigravity seat, the lines that separate the turns are narrower than the pool,
