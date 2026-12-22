@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.3</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.4</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -730,8 +730,7 @@
           <tr><td>/clear</td><td>Start a new conversation</td></tr>
           <tr><td>/compact</td><td>Replace the conversation so far with a short summary written by the AI assistant, and continue</td></tr>
           <tr><td>/tools</td><td>Show the actions of the last answer in full, as Ctrl + O does</td></tr>
-          <tr><td>/theme</td><td>Apply another colour scheme to the conversation immediately</td></tr>
-          <tr><td>/ground</td><td>Set the background: <code>/ground black</code> puts solid black under any theme, <code>/ground theme</code> uses each theme's background. The choice is saved.</td></tr>
+          <tr><td>/theme</td><td>Choose the conversation's colours and background: <code>/theme desktop</code> follows the desktop's look, and each other name is a fixed scheme. The change applies immediately and is saved.</td></tr>
           <tr><td>/restart</td><td>Restart the AI assistant</td></tr>
         </tbody>
       </table>
@@ -864,8 +863,7 @@
           by anything other than an update, the pool does not start and shows a message; 2.35
           explains how to restore it.</li>
         <li><b>An AI app's files, opened by you.</b> The AI assistant cannot change the pool's
-          files or the permission service's. An AI app's files (its settings, hooks and plugins)
-          are yours. When the AI assistant needs to change one, it asks you: a separate window
+          files or the permission service's. An AI app's files (its settings and plugins) are yours, though its own hooks and plugins do not run in the pool (2.11). When the AI assistant needs to change one, it asks you: a separate window
           opens that names the AI app and asks for your password. The password is checked by the
           system and never given to the AI assistant. Once you enter it, the AI assistant can
           change that AI app's files for as long as you choose in the window (15 minutes, 3 hours,
@@ -1121,14 +1119,17 @@
         <img src="fig/21-colour.png" alt="The desktop in the amber scheme: the bar, the card's meters and the brush shortcut amber, the pool on the left and the status card at the top right">
         <figcaption>The desktop with the amber scheme</figcaption>
       </figure>
-      <p>The conversation follows the theme: it takes the desktop's scheme and changes with it. It
-      can also use a separate scheme. Type <code>/theme</code> followed by one of
-      <code>desktop</code> (follow the desktop's theme again), <code>house</code>, <code>amber</code>, <code>green</code>, <code>cyan</code>,
+      <p>The conversation's colours and background are chosen with one command, <code>/theme</code>.
+      <code>/theme desktop</code> follows the desktop's look and changes with it, under Candy and
+      under Caesar's own themes: a light look gives a light background with dark text. This is how
+      the conversation starts. To keep a fixed scheme instead, type <code>/theme</code> followed by
+      one of <code>charm</code>, <code>amber</code>, <code>green</code>, <code>cyan</code>,
       <code>red</code> or <code>purple</code>. The scheme applies immediately, from the
       next line onward, and is remembered for later sessions. In a Feng TUI you start yourself, your
-      scheme and your background (<code>/ground</code>) are saved in your folder, for you alone; the
-      computer's settings stay as they were. <code>house</code> is Charm's
-      colours, a dark violet background with purple and pink accents. The others are one
+      scheme is saved in your folder, for you alone; the
+      computer's settings stay as they were. <code>charm</code> is Charm's
+      colours, a dark violet background with purple and pink accents. To put any of them on a white, gray or black background, use
+      <b>Conversation</b> in Pictor. The others are one
       colour each on black, the same colours as the terminal's looks of those names. On the computer's text screen the conversation uses eight
       colours, and with <code>NO_COLOR</code> set it uses none.</p>
       <figure>
@@ -1472,13 +1473,17 @@
       is resumed; the originals are left where they were. The AI app's program stays where it was
       installed. A sign-in page the AI app opens, and a picture you paste into the pool, reach
       your screen and your clipboard through the permission service.</p>
-      <p>In the pool, OpenCode loads only the Caesar AOS plug-in and tool server, and Claude Code
-      keeps no separate memory folder. To give the AI assistant a tool or a hook from another
-      developer, add it as an add-on (2.36): it then works with whichever AI app is in the pool. A
-      hook or plug-in you add yourself to Claude Code, Codex, Grok Build or Antigravity under the
-      <code>caesar-seat</code> account is part of that AI app and runs as it does. You can set an AI
-      app's settings as you like: a Caesar AOS update changes only the setup Caesar AOS provides
-      for the AI app, and nothing you set in the AI app itself. An AI app you start yourself, in
+      <p>In the pool, Claude Code keeps no separate memory folder, and OpenCode loads only the Caesar
+      AOS plug-in and tool server. <b>In the pool, every AI app runs only the Caesar AOS hooks.</b>
+      A hook or plug-in you add to the AI app itself does not run there. This protects you: a web
+      page or a file the AI assistant reads could otherwise trick it into adding a hook of its own.
+      To add a hook, or a tool from another developer, use <b>AI providers</b>, then
+      <b>Add-ons</b> (2.36). It then works with whichever AI app is in the pool, and an update does
+      not overwrite it. If Caesar AOS finds a hook or plug-in in the AI app itself, it deletes
+      nothing: the pool names it once as it starts, and the AI assistant tells you. Antigravity's
+      are moved to <code>.gemini/config/not-run-in-the-pool</code> in the <code>caesar-seat</code>
+      home; the other AI apps' stay where they are. You can set an AI app's other settings as you
+      like: a Caesar AOS update changes only the setup Caesar AOS provides for the AI app. An AI app you start yourself, in
       your account (2.33), is not changed by any of this.</p>
       <p>Each AI app has a separate choice of provider and model; one without a choice uses the
       computer's default, Feng TUI's. An AI app is offered only what it can use: Claude Code needs
@@ -2183,6 +2188,11 @@ reboot -f</code></pre>
       of every window's title bar, at once and with no countdown. Each look has a separate setting:
       the standard look has them on the right, and Candy on the left, until you change it while
       that look is on.</p>
+      <p><b>Conversation</b> chooses what Feng TUI's conversation is drawn on:
+      <b>The theme's own</b>, <b>White</b>, <b>Gray</b> or <b>Black</b>. It works with any
+      <code>/theme</code>, changes immediately, and needs no password. The theme's colours are
+      kept and made lighter or darker to stay readable: a light green on black becomes a deeper
+      green on white.</p>
       <p><b>Choosing a resolution.</b> The pool takes the left 40% of the main screen, and every
       window opens in the patio, the other 60% (the side and the share can be changed in
       Accessibility, on its Pool tab). A bar that keeps a strip on the left or right edge
@@ -2547,7 +2557,9 @@ reboot -f</code></pre>
       runs and shows <b>No record</b>; <b>Not run yet</b> means the job has never run. From 0.9.20
       such a job is also not treated as a Caesar AOS job by the permission service (2.5): run as
       root, it cannot read a secret or the AI assistant's memory. Create the job in this window and
-      it can.</p>
+      it can. A job the AI assistant made can once you allow it, with
+      <code>sudo caesar-privileges allow job NAME</code>. If the command of a job is changed
+      outside this window, the job counts as new until you allow it again.</p>
       <figure>
         <img src="fig/38-tasks.png" alt="The Task Scheduler window: the computer's system jobs, sys-daily with the jobs that run with it, sys-weekly, and the hourly ones, each with the account it runs as under its name, its next run and how its last run went; beside the list, the place a chosen job is shown; Create and Refresh at the top">
         <figcaption>Task Scheduler on a new computer: the system jobs</figcaption>
@@ -3097,9 +3109,10 @@ reboot -f</code></pre>
       permission service closes at that restart. <a href="#held-together">2.37</a> shows the
       kernel's check, the keys, the permission service and the hub together, with a layout and two
       flow charts.</p>
-      <p>The seal is narrow. Your AI app's settings, hooks, plugins and MCP servers are yours to
-      change as before: a change to them never disables the AI assistant, and it is recorded and
-      reported to the AI assistant at its next start. The AI app's program (Claude Code, Codex and
+      <p>The seal is narrow. Your AI app's settings and MCP servers are yours to
+      change as before. Hooks and plugins added to the AI app itself do not run in the pool; add
+      hooks as add-ons (2.36). A change to any of these files never disables the AI assistant, and
+      it is recorded and reported to the AI assistant at its next start. The AI app's program (Claude Code, Codex and
       the others) is checked as well: changed by anything but its <b>Update</b> button in <b>AI
       providers</b>, it disables the AI assistant, and that same button reinstalls the developer's
       program.</p>
@@ -3204,7 +3217,9 @@ sudo caesar-kernel pool restore local</code></pre>
       <p>From 0.9.32 you can give the AI assistant tools from other developers: a tool server
       (what many AI programs call an MCP server), or a hook that is notified of the AI assistant's
       actions. An add-on is attached to the permission service, not to one AI app, so whichever AI
-      app is in the pool has it. Open <b>AI providers</b> and select <b>Add-ons</b>, or ask the AI
+      app is in the pool has it. This is the only place to add a hook for the pool: hooks added to
+      an AI app itself do not run there (2.11). Add-ons are kept apart from the signed Caesar AOS
+      files, so an update does not overwrite them. Open <b>AI providers</b> and select <b>Add-ons</b>, or ask the AI
       assistant to add one.</p>
       <h3>Three kinds</h3>
       <ul class="plain">
@@ -3217,11 +3232,15 @@ sudo caesar-kernel pool restore local</code></pre>
           if any. The program must already be installed and owned by root; Caesar AOS does not
           download it.</li>
         <li><b>A hook.</b> A program on this computer that is notified of each message you send,
-          of each AI assistant action before it runs, or of each action once it has run, as you
-          choose. Notified before an action, it may stop that action and give a reason; the AI
+          of certain AI assistant actions before they run, or of each use of a Caesar AOS tool once
+          it has run, as you choose. The actions it is notified of beforehand are running a command,
+          writing a file, and using an add-on's tool; it is not notified beforehand of others, such
+          as reading a file or searching the web. Notified before an action, it may stop that action
+          and give a reason; the AI
           assistant is told, and the stop is in the log under the hook's name. Otherwise it may
-          send the AI assistant a message. It has two seconds to respond and is skipped when it is
-          late.</li>
+          send the AI assistant a message. It has two seconds to respond. When it is late it is skipped and the action goes ahead, so do not rely on a hook as your only protection. A hook does not see
+          what happens inside the AI app itself: Antigravity starting a sub-agent, for example. What
+          the sub-agent then does on the computer goes through the permission service.</li>
       </ul>
       <h3>What you are asked, and when</h3>
       <p>Before any part of an add-on runs, a Caesar AOS window names it and lists, in numbered
@@ -3287,8 +3306,8 @@ caesar-do caesar-kernel addons off NAME</code></pre>
       restart.</p>
     </div>
     <figure class="diagram">
-      <img class="wide-only" src="fig/45-layout.svg" alt="A layout diagram. Modulatio, which is not on your computer, signs each update's image. The kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. The pool, the permission service and the hub start only from the image and run as root. Inside the pool, an AI app from another developer runs as the account caesar-seat without privilege, and reaches the permission service only through the Caesar AOS tool server. Three lines run from the pool to the permission service: the pool's public half, from the pool's startup process; the AI app's public half, signed by the pool's key; and tool calls, each signed with the AI app's key. Caesar AOS programs that hold no key send one unsigned request to the hub, which hands it on to the permission service signed by the hub's key. The permission service starts each add-on itself; an add-on has a separate account, no privilege and no key. If a check fails, no Caesar AOS component starts, and the desktop and your files work as before.">
-      <img class="narrow-only" src="fig/45-layout-narrow.svg" alt="A layout diagram in three parts. Part 1, what the kernel checks: Modulatio signs each update's image; the kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. Part 2, the AI assistant's way to the permission service: the pool's start hands the permission service the pool's public half; the AI app's public half is handed over signed by the pool's key; an AI app from another developer runs as the account caesar-seat without privilege, and its tool calls reach the permission service through the Caesar AOS tool server, each signed with the AI app's key. Part 3, Caesar AOS programs and add-ons: a program that holds no key sends one unsigned request to the hub, which hands it on signed by the hub's key; the permission service starts each add-on itself, as a separate account with no privilege and no key.">
+      <img class="wide-only" src="fig/45-layout.svg" alt="A layout diagram. Modulatio, which is not on your computer, signs each update's image. The kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. The pool, the permission service and the hub start only from the image and run as root. Inside the pool, an AI app from another developer runs as the account caesar-seat without privilege, and reaches the permission service only through the Caesar AOS tool server. Three lines run from the pool to the permission service: the pool's public half, from the pool's startup process; the AI app's public half, signed by the pool's key; and tool calls, each signed with the AI app's key. Caesar AOS programs that hold no key send one unsigned request to the hub, which hands it on to the permission service signed by the hub's key. The permission service starts each add-on itself; an add-on has a separate account, no privilege and no key; the permission service keeps what you added, and no update changes it. The AI app runs only the Caesar AOS hooks. If a check fails, no Caesar AOS component starts, and the desktop and your files work as before.">
+      <img class="narrow-only" src="fig/45-layout-narrow.svg" alt="A layout diagram in three parts. Part 1, what the kernel checks: Modulatio signs each update's image; the kernel holds Modulatio's certificate, opens the image only with a good signature, checks every block as it is read, and keeps the private half of every key. Part 2, the AI assistant's way to the permission service: the pool's start hands the permission service the pool's public half; the AI app's public half is handed over signed by the pool's key; an AI app from another developer runs as the account caesar-seat without privilege, and its tool calls reach the permission service through the Caesar AOS tool server, each signed with the AI app's key. Part 3, Caesar AOS programs and add-ons: a program that holds no key sends one unsigned request to the hub, which hands it on signed by the hub's key; the permission service starts each add-on itself, as a separate account with no privilege and no key; the permission service keeps what you added, and no update changes it. The AI app runs only the Caesar AOS hooks.">
       <figcaption>The layout: who starts what, who holds which key, and what reaches the permission service.
         A yellow line carries a key's public half; a green line carries a request that a key
         signed.</figcaption>
@@ -3387,8 +3406,7 @@ caesar-do caesar-kernel addons off NAME</code></pre>
       accepted only from a program in that group that runs as <code>caesar-seat</code>. The
       console's is accepted only from the first console, and the hub's only from the hub's
       service. A call for one of the AI assistant's tools is accepted only from the Caesar AOS
-      tool server, the program each AI app's launcher gives its AI app. A hook or a tool server
-      that belongs to the AI app goes through it.</p>
+      tool server, the program each AI app's launcher gives its AI app. The Caesar AOS hooks are the only ones an AI app runs in the pool.</p>
       <p><b>The AI app in the pool.</b> An AI app from another developer (Claude Code, Codex, Grok
       Build, OpenCode, Antigravity) is started as the account <code>caesar-seat</code>, which has
       no password, no shell to sign in with and no other group. It cannot gain privileges:
@@ -3436,7 +3454,7 @@ caesar-do caesar-kernel addons off NAME</code></pre>
         <figcaption>A. From power-on to the AI assistant running in the pool</figcaption>
       </figure>
       <figure>
-        <img src="fig/47-flow-call.svg" alt="A flow chart in two parts. First, the AI assistant asks for a tool. 1: the Caesar AOS tool server signs the call with the AI app's key: the tool, its arguments, the time, and a number used once. The permission service asks three questions, and a no to any of them is a refusal recorded with the program that asked: does a key the permission service holds verify the signature; was it signed in the last 30 seconds, with a number not used before; is it from where that key lives, and through the Caesar AOS tool server? 2: the permission service judges the act by its rules, as 2.5 says. 3: it runs the act with the computer's authority, records what was decided and why, and answers. Second, a Caesar AOS program that holds no key asks something of the permission service. A: it sends its one request to the hub, which accepts requests from root's programs only. B: the hub signs it with the hub's key and the number of the process that asked, and hands it on to the permission service. The permission service asks two questions, and a no to either is a refusal that is recorded: is it on the hub's short list, signed by the hub's key, from the hub itself; and may that process ask this, as determined by the permission service itself? Then it is answered, and recorded as asked by that program, through the hub.">
+        <img src="fig/47-flow-call.svg" alt="A flow chart in two parts. First, the AI assistant asks for a tool. 1: the Caesar AOS tool server signs the call with the AI app's key: the tool, its arguments, the time, and a number used once. The permission service asks three questions, and a no to any of them is a refusal recorded with the program that asked: does a key the permission service holds verify the signature; was it signed in the last 30 seconds, with a number not used before; is it from where that key lives, and through the Caesar AOS tool server? 2: before a command, a file write or an add-on's tool, a hook you added as an add-on is told, and may stop it; the permission service then judges the act by its rules, as 2.5 says. 3: it runs the act with the computer's authority, records what was decided and why, and answers; a hook set to be told afterwards is told then. Second, a Caesar AOS program that holds no key asks something of the permission service. A: it sends its one request to the hub, which accepts requests from root's programs only. B: the hub signs it with the hub's key and the number of the process that asked, and hands it on to the permission service. The permission service asks two questions, and a no to either is a refusal that is recorded: is it on the hub's short list, signed by the hub's key, from the hub itself; and may that process ask this, as determined by the permission service itself? Then it is answered, and recorded as asked by that program, through the hub.">
         <figcaption>B. A call at the permission service, and a request through the hub</figcaption>
       </figure>
     </div>
@@ -3464,6 +3482,26 @@ caesar-do caesar-kernel addons off NAME</code></pre>
           From that restart on it responds to nothing that no key signed. The computer also removed
           the lists and saved files of the versions before 0.9.32, which the old certificate had signed (2.35).</li>
       </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="col stack">
+      <h2>2.38 System Services: what may run as administrator</h2>
+      <p>Open <b>System Services</b> from Settings and enter your password. The window lists the
+      services running now and, on its other tab, the programs that run as administrator. An
+      allowed one can do so without asking for your password. Caesar AOS comes with the ones it
+      needs already allowed, such as printing, Bluetooth, the network and containers.</p>
+      <p>Allow or remove a service or program with the button beside it. To allow a program that
+      is not listed, type its full path under <b>Applications</b> and choose <b>Add program</b>. Only
+      add a program you trust: it can change anything on the computer.
+      <b>Return to default</b> puts the list back as Caesar AOS ships it.</p>
+      <p>Only you can change this list, with your password. The AI assistant cannot. A few
+      services cannot be removed, because the password window needs them.</p>
+      <p>Whatever an allowed program starts is allowed with it.</p>
+      <p>In this update the computer only records a program that runs as administrator without
+      being allowed. It does not stop it. Containers and virtual machines are never affected.</p>
+      <p>From a terminal, <code>sudo caesar-privileges show</code> prints the same list.</p>
     </div>
   </section>
 </div>

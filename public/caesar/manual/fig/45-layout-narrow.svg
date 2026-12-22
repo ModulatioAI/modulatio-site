@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1884" width="440" height="1884" role="img" aria-labelledby="t d" font-family="Inter,'DejaVu Sans','Noto Sans','Liberation Sans',Arial,Helvetica,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 1901" width="440" height="1901" role="img" aria-labelledby="t d" font-family="Inter,'DejaVu Sans','Noto Sans','Liberation Sans',Arial,Helvetica,sans-serif">
 <title id="t">The layout of the pool, the door and the hub in Caesar 0.9.32, in three parts</title>
-<desc id="d">Part 1, what the kernel checks: Modulatio signs each update&#x27;s image; the kernel, which holds Modulatio&#x27;s certificate, opens the image only with a good signature and checks every block as it is read. Part 2, the agent&#x27;s way to the door: the pool&#x27;s start hands the door the public half of the pool&#x27;s key; the seat&#x27;s key is handed over signed by the pool&#x27;s key; the harness of another maker runs as the account caesar-seat without privilege, and its calls reach the door through Caesar&#x27;s tool server, each signed with the seat&#x27;s key. Part 3, Caesar&#x27;s own programs and add-ons: a program that holds no key sends one request to the hub, which hands it on signed with the hub&#x27;s key; the door starts each add-on itself, as an account of its own with no privilege and no key.</desc>
+<desc id="d">Part 1, what the kernel checks: Modulatio signs each update&#x27;s image; the kernel, which holds Modulatio&#x27;s certificate, opens the image only with a good signature and checks every block as it is read. Part 2, the agent&#x27;s way to the door: the pool&#x27;s start hands the door the public half of the pool&#x27;s key; the seat&#x27;s key is handed over signed by the pool&#x27;s key; the harness of another maker runs as the account caesar-seat without privilege, and its calls reach the door through Caesar&#x27;s tool server, each signed with the seat&#x27;s key. Part 3, Caesar&#x27;s own programs and add-ons: a program that holds no key sends one request to the hub, which hands it on signed with the hub&#x27;s key; the door starts each add-on itself, as an account of its own with no privilege and no key; the door keeps what was added, and no update changes it. The harness of another maker runs Caesar&#x27;s hooks alone.</desc>
 <defs><marker id="ec" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00e4ff"/></marker><marker id="sc" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#00e4ff"/></marker><marker id="ey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffeb00"/></marker><marker id="sy" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ffeb00"/></marker><marker id="eg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5ce08a"/></marker><marker id="sg" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#5ce08a"/></marker><marker id="er" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b"/></marker><marker id="sr" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#ff6b6b"/></marker><marker id="ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b79cff"/></marker><marker id="sv" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#b79cff"/></marker><marker id="en" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8a8ea0"/></marker><marker id="sn" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#8a8ea0"/></marker><marker id="ei" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e4e6ec"/></marker><marker id="si" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#e4e6ec"/></marker></defs>
-<rect width="440" height="1884" fill="#0e1118"/>
+<rect width="440" height="1901" fill="#0e1118"/>
 <text x="20" y="28" font-size="12" fill="#00e4ff" font-weight="700" letter-spacing="1">1 · WHAT THE KERNEL CHECKS</text>
 <line x1="20" y1="36" x2="420" y2="36" stroke="#2a3042" stroke-width="1"/>
 <rect x="20" y="50" width="400" height="84" rx="7" fill="#131620" stroke="#e4e6ec" stroke-width="1.5"/>
@@ -50,7 +50,7 @@
 <rect x="44" y="742" width="352" height="74" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
 <text x="56" y="764.8" font-size="13.5" fill="#e4e6ec" font-weight="700">THE SEAT: another maker&#x27;s harness</text>
 <text x="56" y="784.9499999999999" font-size="13" fill="#a3a8ba">Claude Code · Codex · Grok Build · OpenCode ·</text>
-<text x="56" y="801.8499999999999" font-size="13" fill="#a3a8ba">Antigravity</text>
+<text x="56" y="801.8499999999999" font-size="13" fill="#a3a8ba">Antigravity. Runs Caesar&#x27;s hooks alone (2.36).</text>
 <polyline points="220,816 220,830" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#ev)"/>
 <rect x="44" y="830" width="352" height="78" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
 <text x="56" y="852.8" font-size="13.5" fill="#e4e6ec" font-weight="700">CAESAR&#x27;S TOOL SERVER</text>
@@ -108,15 +108,16 @@
 <polyline points="220,1636 220,1690" fill="none" stroke="#8a8ea0" stroke-width="2" stroke-linejoin="round" marker-end="url(#en)"/>
 <rect x="229" y="1656" width="188" height="19" fill="#0e1118"/>
 <text x="232" y="1668.0" font-size="12.5" fill="#a3a8ba">starts it, calls its tools</text>
-<rect x="12" y="1690" width="416" height="124" rx="10" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect x="12" y="1690" width="416" height="141" rx="10" fill="none" stroke="#b79cff" stroke-width="1.6" stroke-dasharray="7 5"/>
 <rect x="26" y="1682" width="166" height="16" fill="#0e1118"/>
 <text x="33" y="1694" font-size="10.5" fill="#b79cff" font-weight="700" letter-spacing="0.6">NO PRIVILEGE · NO KEY</text>
-<rect x="20" y="1704" width="400" height="100" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
+<rect x="20" y="1704" width="400" height="117" rx="7" fill="#131620" stroke="#b79cff" stroke-width="1.5"/>
 <text x="32" y="1726.8" font-size="13.5" fill="#e4e6ec" font-weight="700">ADD-ONS</text>
 <text x="32" y="1746.95" font-size="13" fill="#a3a8ba">Tool servers and hooks of another maker. An</text>
 <text x="32" y="1763.8500000000001" font-size="13" fill="#a3a8ba">account each, held by the firewall to the sites</text>
-<text x="32" y="1780.75" font-size="13" fill="#a3a8ba">you allowed.</text>
-<text x="20" y="1838.0" font-size="11.5" fill="#a3a8ba">Cyan: checked by the kernel, or started only from the image.</text>
-<text x="20" y="1853.0" font-size="11.5" fill="#a3a8ba">Violet: runs without privilege. Yellow: a key&#x27;s public half.</text>
-<text x="20" y="1868.0" font-size="11.5" fill="#a3a8ba">Green: a request a key signed. Grey: anything else.</text>
+<text x="32" y="1780.75" font-size="13" fill="#a3a8ba">you allowed. The door keeps them, and no</text>
+<text x="32" y="1797.65" font-size="13" fill="#a3a8ba">update changes them.</text>
+<text x="20" y="1855" font-size="11.5" fill="#a3a8ba">Cyan: checked by the kernel, or started only from the image.</text>
+<text x="20" y="1870" font-size="11.5" fill="#a3a8ba">Violet: runs without privilege. Yellow: a key&#x27;s public half.</text>
+<text x="20" y="1885" font-size="11.5" fill="#a3a8ba">Green: a request a key signed. Grey: anything else.</text>
 </svg>
