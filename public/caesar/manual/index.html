@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.4</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.5</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -946,7 +946,7 @@
       project's folder, a build tree). Changing that file requires your password. Anywhere else,
       the permission service opens a password window. It lists, one line each and in plain words,
       what the AI assistant asks to do (connect to a named site over the network, change files in
-      a system folder, install a named update, run a command without the usual restrictions, with
+      a system folder, update an AI app, run a command without the usual restrictions, with
       the command itself beneath it), and gives the AI assistant's reason. It waits ten minutes
       for your answer, then closes as declined. The window asks how long to remember your
       password: 15 minutes, 3 hours, or until the computer restarts, counted from the AI
@@ -1108,6 +1108,9 @@
       themes. <b>Candy</b> is an alternative look for the whole desktop. Both are chosen in
       <b>Pictor</b>: select the brush shortcut on the bar, or open Pictor from Settings. Neither
       asks for a password, and what is chosen applies to the whole computer, for every account.</p>
+      <p>Choosing a look or a theme replaces the theme, icons, style and colours you saved in
+      Appearance Configuration. Your fonts are kept. To use icons of your own with a look, choose
+      the look first and the icons after it. An update leaves them as they are.</p>
       <h3>Themes</h3>
       <p>Pictor's <b>Themes</b> tab has a button for each theme, drawn in that theme's
       colours: amber, blue, Charm, the default, green and purple. Select one. The colour scheme of
@@ -1258,8 +1261,8 @@
       the root account can access. Stored keys are never displayed in the AI assistant's
       conversation; their names can be listed by anyone, and reading or using one asks for your
       password.</p>
-      <p>The desktop's startup and window settings are written from Caesar AOS templates, and an
-      update writes them again. Additions for this computer belong in
+      <p>The desktop's startup and window settings are written from Caesar AOS templates, and are
+      written again after an update or a return to a restore point that changes the templates. Additions for this computer belong in
       <code>/etc/caesar/labwc/autostart</code>, run after the desktop's startup, and
       <code>/etc/caesar/labwc/rc.xml</code>, a window settings file of the same format whose key
       bindings are added to the desktop's and whose other settings come after it. Updates never
@@ -1280,8 +1283,8 @@
       the program that runs the AI assistant (2.11). The <b>model</b> is the one it uses. All
       three are set in the <b>AI providers</b> window, opened from Settings, the sliders shortcut
       on the bar, or <b>Set up AI…</b> in Model Manager. Its pages are listed on the left:
-      <b>Providers</b>, <b>Secrets manager</b> (2.24), <b>AI apps</b> (2.11), <b>Add-ons</b> (2.36)
-      and <b>Laws</b>, with <b>Start wizard</b> below them.</p>
+      <b>Providers</b>, <b>Secrets manager</b> (2.24), <b>AI apps</b> (2.11), <b>Add-ons</b> (2.36),
+      <b>Rollover</b> and <b>Laws</b>, with <b>Start wizard</b> below them.</p>
       <p>A model can only work with what it is sent. With a hosted provider, everything the AI
       assistant reads while it works is sent to that provider: your words, the commands it runs
       and what they print, and the files it opens. That applies to every hosted service and every
@@ -1357,6 +1360,26 @@
       empty, the AI assistant follows no Laws at all. A computer already in use when they arrived,
       with no Laws written by its owner, uses them as shipped, and each person is told so once when
       they next sign in.</p>
+      <h3>Rollover: being asked before a conversation gets too long</h3>
+      <p>When a conversation gets very long, an AI app shortens it by itself, and details can be lost.
+      <b>Rollover</b> asks you first, so you can start a new conversation instead. It is off until you
+      open the <b>Rollover</b> page and tick <b>Ask me before a conversation gets too long</b>. It works
+      with every AI app.</p>
+      <p>At the size you set, 350,000 tokens unless you change it, a window opens with three choices:</p>
+      <ul class="plain">
+        <li><b>Roll over now</b> starts a new conversation. If a reply is being written, it finishes
+        first. The old conversation stays in the Conversations list. Workers that are still running
+        are stopped, and the window warns you about them.</li>
+        <li><b>Snooze</b> asks again after 25,000 more tokens.</li>
+        <li><b>Dismiss</b> does not ask again in this conversation. The AI app then handles its length
+        by itself.</li>
+      </ul>
+      <p>With your next message at that size, the AI assistant is also told to save its notes to its
+      memory, and the new conversation is told to read them. On the same page you can change each size,
+      turn the notes or the warning about workers off, and set a different size for one AI app. If an
+      AI app reports a lower limit of its own, Caesar AOS asks at 90% of that limit. An AI app's size is
+      known after its first reply. Select <b>Save</b> to keep your changes.</p>
+      <p>Rollover was designed by Chris Saunders and Cecilia (his Caesar).</p>
       <h3>Setting up a provider by hand</h3>
       <p>The <b>Providers</b> page lists the providers set up on this computer, with
       <b>Keys</b>, <b>Sign in again</b> and <b>Remove</b> beside each, and below them
@@ -1854,7 +1877,11 @@ reboot -f</code></pre>
       kernel is removed at the next update that brings a kernel, when the kernel then running is
       kept in its place.</p>
       <p>You can also ask the AI assistant to update the system, which performs the same
-      operation; allow it to complete its checks first. Practices the AI assistant has revised are
+      operation; allow it to complete its checks first. The exception is a computer on 0.10.4:
+      install the next update yourself, from <b>Software</b> or a terminal, and keep that window open
+      until the computer restarts. There, an update the AI
+      assistant starts can stop before it installs anything, and the AI assistant then stays off
+      until you restart the computer. Practices the AI assistant has revised are
       preserved: the changes an update brings to the same practice are merged into its version,
       and where both changed the same lines, the AI assistant's version stays and a note tells it
       what to merge.</p>
@@ -2578,7 +2605,9 @@ reboot -f</code></pre>
       After a day, only the newest of each hour is kept. On a drive more than four fifths full,
       the oldest go first, but only when restore points are what fill it. When your files fill it,
       the job records that and removes nothing. It never removes a restore point an update made
-      (2.15), or one you made yourself under a name you chose.</p>
+      (2.15), including those on a system preserved when you restored an earlier one, until you remove
+      that system. It never removes one you made yourself under a name you chose. If the list of
+      updates' restore points cannot be read, the job removes nothing and is reported as failed.</p>
       <p>A line that puts an account in front of its command, as other schedulers' tables are
       written, can never run here: this scheduler does not accept an account there, and runs that
       word as the command. Such a job is shown on the status card and in Task Scheduler as one that
@@ -3487,21 +3516,44 @@ caesar-do caesar-kernel addons off NAME</code></pre>
 
   <section>
     <div class="col stack">
-      <h2>2.38 System Services: what may run as administrator</h2>
+      <h2>2.38 System Services: what may run as root</h2>
       <p>Open <b>System Services</b> from Settings and enter your password. The window lists the
-      services running now and, on its other tab, the programs that run as administrator. An
-      allowed one can do so without asking for your password. Caesar AOS comes with the ones it
-      needs already allowed, such as printing, Bluetooth, the network and containers.</p>
+      services, the software you installed that needs to run as root, and the programs that run as
+      administrator. An allowed one can do so without asking for your password. Caesar AOS comes
+      with the ones it needs already allowed, such as printing, Bluetooth, the network and
+      containers.</p>
+      <h3>When you install software that needs root</h3>
+      <p>Some software needs to run as root, which means it can change anything on the computer.
+      When you install software like this, a window opens. It names the software and asks whether to
+      add it and its services to the allowed list. It also shows the package, where it came from,
+      and each service, scheduled job and program that would run as root.</p>
+      <ul>
+        <li><b>Add</b>, with your password: the software works from then on, also after a restart
+        and after its updates.</li>
+        <li><b>Don't add</b>, or closing the window: the software stays installed but cannot run as
+        root, so it may not work. You are not asked again. To change your mind, open <b>System
+        Services</b>, choose <b>Installed software</b> and select <b>Always allow</b>.</li>
+      </ul>
+      <p>If nobody is signed in at the screen, the software waits without root and the window opens
+      later. The same window opens whoever installs the software: you, the Software app or the AI
+      assistant. When you uninstall software, it is removed from the list.</p>
+      <p>Software that was already on the computer before this update was added to the list for you.
+      It is marked <b>Installed before</b>, and you can remove it.</p>
+      <h3>Change the list</h3>
       <p>Allow or remove a service or program with the button beside it. To allow a program that
       is not listed, type its full path under <b>Applications</b> and choose <b>Add program</b>. Only
-      add a program you trust: it can change anything on the computer.
-      <b>Return to default</b> puts the list back as Caesar AOS ships it.</p>
+      add a program you trust: it can change anything on the computer. System Services warns you first if
+      the program runs other files, as Python does, or if the file can be changed without an
+      administrator password.
+      <b>Return to default</b> puts the list back as Caesar AOS ships it, so software you installed
+      cannot run as root until you allow it again. A service or installed software that you remove
+      stops being able to run as root right away.</p>
       <p>Only you can change this list, with your password. The AI assistant cannot. A few
       services cannot be removed, because the password window needs them.</p>
       <p>Whatever an allowed program starts is allowed with it.</p>
-      <p>In this update the computer only records a program that runs as administrator without
-      being allowed. It does not stop it. Containers and virtual machines are never affected.</p>
-      <p>From a terminal, <code>sudo caesar-privileges show</code> prints the same list.</p>
+      <p>Containers and virtual machines are never affected.</p>
+      <p>From a terminal, <code>sudo caesar-privileges show</code> prints the same list, and
+      <code>sudo caesar-privileges allow package NAME</code> adds installed software to it.</p>
     </div>
   </section>
 </div>
