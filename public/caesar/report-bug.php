@@ -178,4 +178,4 @@ if (preg_match('/\[(CB-\d{4,})\]/i', $title, $named)) {
 }
 answer(200, $feature
     ? "Thank you. Your request was sent. A reply with its number is on its way to $email."
-    : "Thank you. Your report was sent. A reply with its number is on its way to $email.");
+    : "Thank you. Your report was sent. A reply is on its way to $email.");

@@ -202,6 +202,10 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 <section class="caesar-section" id="report-a-bug">
 	<p class="caesar-kicker">REPORT A BUG</p>
 	<h2 class="caesar-heading">Something went wrong? Tell us.</h2>
+	<p class="caesar-lede">
+		We look at reports only from computers that are fully up to date. Please install the current update first
+		(Software, Caesar Update, Check for updates), then report what still happens.
+	</p>
 	<form class="caesar-bugform" method="post" action="/caesar/report-bug.php" enctype="multipart/form-data">
 		<input type="hidden" name="kind" value="bug" />
 		<label>Your email, so we can answer you <input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
@@ -210,7 +214,7 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<label><span>What you expected to happen</span> <textarea name="expected" rows="3" maxlength="3000"></textarea></label>
 		<label><span>Steps that make it happen again</span> <textarea name="steps" rows="4" maxlength="6000"></textarea></label>
 		<label>The computer (make and model, graphics card) <input type="text" name="computer" maxlength="400" /></label>
-		<label>Caesar's version <input type="text" name="version" value="0.10.6" maxlength="12" /></label>
+		<label>Caesar's version, as Software, Caesar Update shows it <input type="text" name="version" required maxlength="12" /></label>
 		<label>Files, if they help: screenshots, logs or text, or a zip of them (up to 3 files, 10 MB each) <input type="file" name="files[]" multiple accept=".png,.jpg,.jpeg,.webp,.gif,.txt,.log,.json,.conf,.md,.zip,.gz,.tgz,.xz,.zst,.pdf" /></label>
 		<label class="caesar-bugform__check"><input type="checkbox" name="private" value="yes" /> Keep this report private: do not show it on Discord</label>
 		<label class="caesar-bugform__trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
@@ -218,7 +222,8 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 		<p class="caesar-bugform__said" role="status" aria-live="polite"></p>
 	</form>
 	<p class="caesar-bugform__note">
-		Every report gets a reply with its own number, and we may write to you with questions about it.
+		Every report from an up-to-date computer gets a reply with its own number, and we may write to you with questions about it.
+		A report that names an older version gets a reply asking you to update first, and is not filed.
 		Your address is used for this report only.
 	</p>
 	<p class="caesar-bugform__note">
