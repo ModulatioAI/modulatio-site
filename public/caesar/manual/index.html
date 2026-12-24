@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.6</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.7</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -1373,15 +1373,16 @@
       with every AI app.</p>
       <p>At the size you set, 350,000 tokens unless you change it, a window opens with three choices:</p>
       <ul class="plain">
-        <li><b>Roll over now</b> starts a new conversation. If a reply is being written, it finishes
-        first. The old conversation stays in the Conversations list. Workers that are still running
-        are stopped, and the window warns you about them.</li>
+        <li><b>Roll over now</b> starts a new conversation at once. A reply that
+        is being written is stopped, and so are workers that are still running; the window warns you
+        about them. The old conversation stays in the Conversations list.</li>
         <li><b>Snooze</b> asks again after 25,000 more tokens.</li>
         <li><b>Dismiss</b> does not ask again in this conversation. The AI app then handles its length
         by itself.</li>
       </ul>
       <p>With your next message at that size, the AI assistant is also told to save its notes to its
-      memory, and the new conversation is told to read them. On the same page you can change each size,
+      memory, and the new conversation is told to read them. <b>Roll over now</b> does not wait for
+      that reply, so let it finish before you select it. On the same page you can change each size,
       turn the notes or the warning about workers off, and set a different size for one AI app. If an
       AI app reports a lower limit of its own, Caesar AOS asks at 90% of that limit. An AI app's size is
       known after its first reply. Select <b>Save</b> to keep your changes.</p>
@@ -1808,6 +1809,22 @@ reboot -f</code></pre>
         panic, where the computer has one. Installation media read a report and leave it where it
         is. A partition keeps the newest eight reports, each at most 1 MB. A startup that fails
         before the kernel runs (the firmware never reaches it) leaves no report.</p></div></li>
+      <li><div class="head"><h3>If shutting down or restarting is slow, or hangs</h3></div>
+        <div class="body"><p>As the computer shuts down or restarts, Caesar AOS writes each step and
+        the time it began to <code>/var/log/caesar-crash/going-down</code>: stopping the services, with
+        what was reported of each one, then writing to the drives, then unmounting. Each line is on
+        the drive before its step runs, so a shutdown that hangs still leaves the step it stopped
+        at.</p>
+        <p>At the next startup one line is added to <code>/var/log/caesar/restarts</code>. It says
+        how long the shutdown took to reach its last step, the slowest step and service when one took
+        five seconds or more, any service that would not stop and was ended by force, and, after a
+        restart, how long it was until the computer started again. If the shutdown never reached its
+        last step, the line says which step it stopped at: the computer was switched off or lost
+        power while it shut down. The steps themselves are kept as
+        <code>/var/log/caesar-crash/going-down.last</code> until the next shutdown is read. You can ask
+        the AI assistant why the last restart was slow, or read the two files yourself.</p>
+        <p>The last step, unmounting, cannot record its own end, because the drives are read-only
+        by then. A hang inside it shows as a long time until the computer started again.</p></div></li>
       <li><div class="head"><h3>The parachute</h3></div>
         <div class="body"><p>The parachute is a set of emergency tools stored in a separate area
         of the disk, so that a damaged system cannot affect them. Every tool in that folder is
@@ -1862,9 +1879,8 @@ reboot -f</code></pre>
       Caesar AOS code ends in a restart of the computer, so that every part of Caesar AOS starts on
       the new code together. Caesar AOS is unavailable from the installation until the computer
       restarts: the pool's panel shows <b>An update is being installed</b>, and the status card
-      counts down to the restart, once the AI assistant has finished any reply it is writing and
-      no scheduled job is running. While a job runs, the status card names it and the computer
-      waits for it, for two hours at most. Choose <b>Restart later</b> to restart it yourself from
+      counts down to the restart, once no scheduled job is running. While a job runs, the status
+      card names it and the computer waits for it, for two hours at most. Choose <b>Restart later</b> to restart it yourself from
       the menu when you are ready; your other programs keep running until then, and the status
       card reminds you until you restart. Sign in again when the sign-in screen appears. With
       <b>Restart after applying updates</b> cleared, the update is installed and takes effect at
@@ -2374,6 +2390,11 @@ reboot -f</code></pre>
       and the battery, and, where a management controller answers, its power supplies and its
       event log. Anything worse than at the last reading, such as a memory error or a power supply
       without power, is shown on the card as a warning until the AI assistant has dealt with it.</p>
+      <p>On an Apple computer, from update 0.10.7, Caesar drives the fans by the processor's
+      heat: at 60 °C and below they turn at their lowest speed, at 85 °C and above at their highest,
+      and in between they follow the hottest reading. A speed rises at once and falls after ten
+      seconds of cooler readings. The service is <b>caesar-fans</b> in System Services; stopped, it
+      hands the fans back to the computer's own controller. It runs on an Apple computer only.</p>
       <p>While a window's close, maximise and minimise buttons are where the card is, as a
       maximised window's are, the card moves aside so it never covers them; the bar stays, and its
       dot still shows the overall status. Select the dot to bring the card back meanwhile. While a camera is
