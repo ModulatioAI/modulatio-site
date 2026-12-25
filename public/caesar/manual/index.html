@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.7</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.8</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -919,8 +919,8 @@
       rule, and tests it against those cases and against the last 30 days of its activity record,
       which lists every past action the rule would change. A rule is kept only if it fixes a case
       and breaks none. Learned rules are stored per computer, in
-      <code>/var/lib/caesar/door/learned.rules</code>, and each change is recorded with its reason
-      and a restore point.</p>
+      <code>/var/lib/caesar/door/learned.rules</code>, which only root can read (read it with
+      <code>sudo</code>), and each change is recorded with its reason and a restore point.</p>
       <p>A learned rule can approve an action that would otherwise be asked about, and can tighten
       anything. It can loosen a refused action only by naming the refusal, only for a narrower
       case, and only under the conditions written at the top of the policy list
@@ -1273,7 +1273,12 @@
       <code>/etc/caesar/labwc/rc.xml</code>, a window settings file of the same format whose key
       bindings are added to the desktop's and whose other settings come after it. Updates never
       write there. A change made by hand to the written files is set aside when they are next
-      written, and the AI assistant is told where. A settings file for this computer under
+      written, and the AI assistant is told where. From update 0.10.8, the programs the desktop's
+      own startup begins end when you sign out, and when the desktop stops for any other reason,
+      so a new sign-in starts one set of them. What you add in
+      <code>/etc/caesar/labwc/autostart</code> is not ended: it is started again at each
+      sign-in, so a program there that keeps running should check whether it already runs. A
+      settings file for this computer under
       <code>/etc</code> that an update carries for the first time is left as it was: the update's
       copy is placed beside it, its name ending <code>.new-</code> and the update's version, and
       the AI assistant is told to compare the two.</p>
@@ -2443,7 +2448,8 @@ reboot -f</code></pre>
       <p>A secret is opened only through the permission service (2.5): for the AI assistant in the
       pool, for the AI assistant on the first console of a computer without a desktop, or for a
       Caesar AOS service. No other program can open one, including root, and each refusal is
-      recorded. The secrets manager does not store a password that an account on this computer
+      recorded. The first time a Caesar AOS service uses a secret or a provider key it has not
+      used before, the AI assistant is told so it can check why. The service still gets it. The secrets manager does not store a password that an account on this computer
       signs in with, which is also that account's sudo password: Caesar AOS never stores a
       person's password. The one exception is Model Manager, which may read the Hugging Face token
       when you started it with sudo and entered your password.</p>
@@ -3286,22 +3292,37 @@ sudo caesar-kernel pool restore local</code></pre>
       <ul class="plain">
         <li><b>A tool server hosted at an address.</b> Its developer runs it; nothing of theirs
           runs on your computer. You give its address, which begins <code>https://</code>. Caesar
-          AOS calls it through a small helper program. In this version it must be a server that
-          requires no sign-in.</li>
+          AOS calls it through a small helper program. If the server requires a sign-in, select
+          <b>It signs in with a token</b> when you add it (from update 0.10.8). After your password, a second Caesar
+          AOS window asks for the token, which the server's developer gives you. The token is
+          saved in the Secrets manager (2.24) under the name <code>addon-NAME-token</code>, where
+          you can see that it is held and remove it. Caesar AOS sends it only to that address,
+          which must begin <code>https://</code>, and the AI assistant never sees it. If the
+          server refuses the token, the add-on is not added; if the server refuses it later, the
+          add-on is switched off and the Add-ons page says why. Removing the add-on removes its
+          token; switching it off keeps it. Signing in through a browser is not available in
+          this version. Caesar AOS never gives an add-on the sign-in of an AI app.</li>
         <li><b>A tool server that is a program on this computer.</b> You give the command that
           starts it, beginning with the full path of its program, and the sites it must reach,
-          if any. The program must already be installed and owned by root; Caesar AOS does not
-          download it.</li>
+          if any. The program is either already installed and owned by root, or downloaded for
+          you from the npm registry, as described below.</li>
         <li><b>A hook.</b> A program on this computer that is notified of each message you send,
-          of certain AI assistant actions before they run, or of each use of a Caesar AOS tool once
-          it has run, as you choose. The actions it is notified of beforehand are running a command,
+          of certain AI assistant actions before they run, of each use of a Caesar AOS tool once
+          it has run, or, from update 0.10.8, of each time the AI assistant starts and stops, as you choose. The actions it is notified of beforehand are running a command,
           writing a file, and using an add-on's tool; it is not notified beforehand of others, such
           as reading a file or searching the web. Notified before an action, it may stop that action
           and give a reason; the AI
           assistant is told, and the stop is in the log under the hook's name. Otherwise it may
           send the AI assistant a message. It has two seconds to respond. When it is late it is skipped and the action goes ahead, so do not rely on a hook as your only protection. A hook does not see
           what happens inside the AI app itself: Antigravity starting a sub-agent, for example. What
-          the sub-agent then does on the computer goes through the permission service.</li>
+          the sub-agent then does on the computer goes through the permission service.
+          A start is each time the pool starts the AI app: when you sign in, and after a restart,
+          an update, a rollover, or choosing another AI app or conversation. A conversation begun
+          with a command of the AI app's own, without restarting the pool, is not a start. A hook
+          notified of a start or a stop is told only which AI app it is and where it runs. It cannot stop or delay
+          either one, and a message it sends reaches the AI assistant with your next message. A
+          stop is noticed when the pool ends, however it ended. It is not reported when the
+          computer is switched off, or when the permission service itself stops first.</li>
       </ul>
       <h3>What you are asked, and when</h3>
       <p>Before any part of an add-on runs, a Caesar AOS window names it and lists, in numbered
@@ -3312,6 +3333,28 @@ sudo caesar-kernel pool restore local</code></pre>
       <p>If an add-on later tries to connect anywhere you did not allow, the firewall refuses it,
       and the same window appears, naming the add-on and what it tried. Choose yes and its next
       attempt goes through; choose no and you are not asked about that site again.</p>
+      <h3>A program downloaded for you</h3>
+      <p>From update 0.10.8, an add-on's program does not have to be installed already. Ask the AI assistant to add
+      it from the npm registry, and give the package's name and one exact version, such as
+      <code>1.4.2</code>. A range of versions, or "latest", is not accepted. The password window
+      then has one more numbered line: the program will be downloaded from
+      <code>registry.npmjs.org</code>, with the package and its version, and any install steps
+      the package includes run under the add-on's separate account. After you allow it, the
+      download runs under that account, never as root, for at most four minutes, and during that
+      time it can connect only to the registry. The result is copied to a folder owned by root,
+      which the add-on can read but not change, and is recorded like any other add-on's program.
+      From then on the add-on runs from that copy, and it cannot connect to the registry unless
+      you listed the registry among its sites. If the download fails or takes too long, nothing
+      is added, and you are told why.</p>
+      <p>The registry shares its addresses with other sites, so during a download a package's
+      install steps could reach those sites as well. The version you give fixes the package
+      itself; the packages it depends on are chosen by npm at the time of the download. A
+      downloaded program is updated only when you ask: give the AI assistant the new version, or
+      use the terminal command below. You are asked for your password only if the update names a
+      site the add-on did not have. Nothing is downloaded on a schedule. The Add-ons page shows
+      where a program was downloaded from; in this version you cannot add or update a downloaded
+      program from that page.</p>
+      <pre><code>caesar-do caesar-kernel addons update NAME VERSION</code></pre>
       <h3>What an add-on can and cannot do</h3>
       <ul class="plain">
         <li>Each runs in a separate account, with no privileges and no key to the permission
@@ -3329,6 +3372,46 @@ sudo caesar-kernel pool restore local</code></pre>
           updated it yourself, select <b>Accept update</b>; this asks for no password, because the
           add-on can reach nothing more than before.</li>
       </ul>
+      <h3>Plugins</h3>
+      <p>From update 0.10.8. A plugin is several of these from one developer under one name: tool servers, hooks and
+      skills that are meant to be used together. You add it as one. One Caesar AOS window lists, in
+      numbered lines, what every part will be able to do, each line beginning with the part's
+      name, and you allow all of it with your password, once. From then on the Add-ons page shows
+      the plugin as one entry with its parts under it, and <b>Switch off</b>, <b>Remove</b> and
+      <b>Accept update</b> act on the whole plugin.</p>
+      <ul class="plain">
+        <li><b>Its parts share one account.</b> A plugin has one separate account and one folder
+          for all of its parts, not one for each. Its parts can read and change each other's
+          files, and every part can connect to any site you allowed for the plugin. The plugin as
+          a whole still cannot read your files, Caesar AOS files, or another add-on's. The first
+          line in the window says so.</li>
+        <li><b>Its hooks run at the permission service</b>, as every hook does, so they work with
+          whichever AI app is in the pool. No part of a plugin is loaded into an AI app.</li>
+        <li><b>What cannot be carried.</b> A plugin written for one AI app may hold parts that
+          work only inside that app: code the app loads into itself, commands of the app's own,
+          or assistants the app starts inside itself. Caesar AOS cannot run those. A plugin that
+          lists such a part is not added, and you are told which part and why. No part is left
+          out without telling you.</li>
+        <li><b>Its skills wait for your approval.</b> A skill is a written procedure that the AI
+          assistant follows (2.13). The window names each skill a plugin brings, but allowing the
+          plugin does not put a skill to use. It is set aside until you approve it separately:
+          ask the AI assistant to show it to you, read it, and approve it in the password window
+          that follows. Switching a plugin off does not withdraw a skill you approved; removing
+          the plugin does, unless the skill was changed afterwards.</li>
+        <li><b>Its tools</b> are offered under the plugin's name, as an add-on's are
+          (<code>tidy_search</code>). Where two parts have a tool of the same name, the part's
+          name is added (<code>tidy_files_search</code>).</li>
+      </ul>
+      <p>A plugin is described in one file in Caesar AOS's own format: its name, a line saying
+      what it is, and its parts. Each part has a name and a kind: <code>server</code>,
+      <code>hook</code> or <code>skill</code>. Plugins in another AI app's format are not read.
+      Ask the AI assistant to add the plugin, or add it from a terminal; either way the password
+      window appears before anything of it runs.</p>
+      <pre><code>{"name": "tidy", "what": "Keeps a project folder tidy.", "parts": [
+  {"name": "files", "kind": "server", "command": ["/opt/tidy/server"], "sites": ["api.example.com"]},
+  {"name": "guard", "kind": "hook", "command": ["/opt/tidy/guard"], "hooks": ["before", "after"]},
+  {"name": "howto", "kind": "skill", "file": "/opt/tidy/howto.md"}]}</code></pre>
+      <pre><code>caesar-do caesar-kernel addons add &lt; tidy.json</code></pre>
       <h3>Managing them</h3>
       <p>The Add-ons page lists each one with what it is, what it may connect to, its tools, and
       who added it. <b>Switch off</b> stops offering it without removing it; <b>Remove</b>
