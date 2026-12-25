@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.8</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.9</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -2566,7 +2566,10 @@ reboot -f</code></pre>
           recognition loads: <b>At sign-in</b>, so speech is recognised immediately (about 1.7 GB
           of memory stays in use), or <b>When first used</b>. <b>Unload now</b> frees that memory
           until it is next used. <b>Models in use</b> uses a speech model file already on disk
-          instead, which is tested once and not used if it does not load.</li>
+          instead, which is tested once and not used if it does not load. A downloaded file is
+          checked against the one Caesar AOS expects and refused when it differs. When a publisher
+          replaces a file, an update names the new one, and a computer that already holds the
+          earlier file keeps it (from update 0.10.9).</li>
       </ul>
       <figure>
         <img src="fig/38-speech.png" alt="Model Manager's Speech page: the Speech models tab, beside Choices and Models in use, listing Parakeet TDT 0.6B v3, Kyutai PocketTTS and the voices Vera and Bill Boerst with the size of each, saying 1008 MB is still to download, with the Download button">
