@@ -165,7 +165,7 @@
       program and operate it yourself. On Caesar AOS, you can describe a task in plain language;
       the AI assistant performs the task and displays each action it takes.</p>
       <figure>
-        <img src="fig/40-feng-tui.png" alt="Feng-TUI in use: the AI assistant starting up with its six tools folded into one line, its short report, then a health check requested and a small figure throwing a ball beside the command running now">
+        <img src="fig/40-feng-tui.png" alt="Feng-TUI in use: the AI assistant starting up with its three tools folded into one line, its short report, then a health check requested and a small figure beside the command running now, with the seconds it has run">
         <figcaption>The AI assistant shows the tools it used, folded into one line, followed by the answer.</figcaption>
       </figure>
       <p>The remainder of this guide builds on this concept.</p>
@@ -1018,13 +1018,13 @@
       <p>Select the house shortcut on the bar to open your home folder. The folder layout is
       standard Linux: documents, pictures and downloads are in their usual locations.</p>
       <figure>
-        <img src="fig/18-your-files.png" alt="The file window showing the contents of a home folder, with Documents, Downloads, Music, Pictures and others">
+        <img src="fig/18-your-files.png" alt="The file window showing a home folder: Desktop, Documents, Downloads, Music, Pictures, Public, Templates and Videos, with Places and Devices at the left">
         <figcaption>Your home folder</figcaption>
       </figure>
       <p>The folder button next to it opens the root of the file system. All system files can be
       viewed from there.</p>
       <figure>
-        <img src="fig/19-the-machine.png" alt="The file window showing the root of the filesystem: bin, boot, dev, etc, home, lib, mnt, nix, opt and others">
+        <img src="fig/19-the-machine.png" alt="The file window showing the root of the file system: bin, boot, dev, etc, home, lib, media, mnt, nix, opt and others">
         <figcaption>The root of the file system</figcaption>
       </figure>
       <p><b>A copy of your home folder.</b> Your settings, your sign-ins and your game saves are in
@@ -1140,7 +1140,7 @@
         <figcaption>Pictor's Themes tab: the six themes of First Citizen, with the one in use marked On</figcaption>
       </figure>
       <figure>
-        <img src="fig/29-feng-tui-theme.png" alt="The desktop after the theme was changed to green: Feng-TUI follows it, the name, the question bar and the input frame turning green, with the brain shown while the model thinks">
+        <img src="fig/29-feng-tui-theme.png" alt="The desktop after the theme was changed to green: the bar and the status card's meters are green and Feng-TUI follows it, the question bar and the input frame turning green, with the brain shown while the model thinks">
         <figcaption>With the green theme on, the conversation turns green with it</figcaption>
       </figure>
       <h3>The Candy look</h3>
@@ -1397,7 +1397,7 @@
       <b>Keys</b>, <b>Sign in again</b> and <b>Remove</b> beside each, and below them
       <b>Add a provider</b>:</p>
       <figure>
-        <img src="fig/17-providers.png" alt="The Providers page of AI providers: a custom endpoint named Home server set up with its key saved, with the buttons Keys and Remove, and below it Add a provider with its list">
+        <img src="fig/17-providers.png" alt="The Providers page of AI providers: a custom endpoint named Home server set up with its key saved, with the buttons Keys and Remove, and below it Add a provider with its list; at the left, the pages Providers, Secrets manager, AI apps, Add-ons, Rollover and Laws">
         <figcaption>The providers set up on this computer</figcaption>
       </figure>
       <ul class="plain">
@@ -1468,7 +1468,7 @@
       Antigravity are downloaded the first time they are chosen. Open the <b>AI apps</b> page of
       AI providers:</p>
       <figure>
-        <img src="fig/20-harnesses.png" alt="The AI apps page of AI providers: each AI app with the model it uses, the one in use marked, and the buttons Use this app, Change model, Update and Sign out, with Restart the pool at the top">
+        <img src="fig/20-harnesses.png" alt="The AI apps page of AI providers: Antigravity, Claude Code, Codex, Feng TUI and Grok Build, each with its version and the model it uses, Feng TUI marked In use, and the buttons Use this app, Change model and Update, with Restart the pool at the top; at the left, the pages Providers, Secrets manager, AI apps, Add-ons, Rollover and Laws">
         <figcaption>The AI apps, the one in use and the model each uses</figcaption>
       </figure>
       <ul class="plain">
@@ -1591,7 +1591,7 @@
       select the groups a user belongs to. Each group includes a plain-language description of the
       access it grants.</p>
       <figure>
-        <img src="fig/26-accounts.png" alt="The Accounts window listing the account demo and its groups; beside it boxes for a new account's name and password with Create and Set password, and checkboxes describing each group: administrator access, sound devices, display and graphics devices, and keyboards and mice, with Save groups">
+        <img src="fig/26-accounts.png" alt="The Accounts window listing the account tester and its groups; beside it boxes for a new account's name and password with Create and Set password, and checkboxes describing each group: administrator access, sound devices, display and graphics devices, and keyboards and mice, with Save groups">
         <figcaption>Each group is described, not only named</figcaption>
       </figure>
       <div class="note"><b>The AI assistant's account is not listed.</b> The AI assistant is not a
@@ -1607,7 +1607,7 @@
       files in
       <code>/var/lib/caesar/skills</code>.</p>
       <figure>
-        <img src="fig/27-skills.png" alt="The skills folder holding twenty-four plain markdown files with names such as code-nerd.md, medicine.md, runbook.md and pointing-and-typing.md, and a folder named evals">
+        <img src="fig/27-skills.png" alt="The skills folder holding forty-two plain markdown files with names such as code-nerd.md, medicine.md, mastermind.md and naming-an-act.md, and a folder named evals">
         <figcaption>The skills folder. Caesar AOS ships with forty-one skills, each a plain text file you can open and read</figcaption>
       </figure>
       <p>You can read and edit skills, and add your own. No programming is required; skills are
@@ -1927,7 +1927,7 @@ reboot -f</code></pre>
       placed beside it. Use these functions to move the AI assistant to new hardware: export
       before you reinstall, and import afterwards.</p>
       <figure>
-        <img src="fig/28-caesar-update.png" alt="The Software window's Caesar Update tab: the installed version, a table of restore points, and buttons to check for updates and apply them with a Restart after applying updates switch, return to a restore point, and export or import the AI assistant data">
+        <img src="fig/28-caesar-update.png" alt="The Software window's Caesar Update tab: the installed version, 0.10.8, a table of restore points with the version each returns to, and buttons to check for updates and apply them with a Restart after applying updates switch, restore the selected point, and export the AI assistant data">
         <figcaption>Caesar Update: check for and apply updates, return to a restore point, and export or import AI assistant data</figcaption>
       </figure>
       <p><code>caesar-kernel packages</code> displays the complete log: every update, every package
@@ -1950,7 +1950,7 @@ reboot -f</code></pre>
           each stretch of free space, as a bar and as a list.</li>
       </ul>
       <figure>
-        <img src="fig/30-disks.png" alt="The Disk Manager's Overview, with Overview, Storage, HDD/SSD and Partitions at the left: Healthy, every storage pool and volume working as it should, one drive not reporting its health; below it Storage, with no data volume yet, Drives, with one drive, and System, with the memory pool and the system pool online">
+        <img src="fig/30-disks.png" alt="The Disk Manager's Overview, with Overview, Storage, HDD/SSD and Partitions at the left and USB Drive Repair and Refresh at the top: Healthy, every storage pool and volume working as it should, one drive not reporting its health; below it Storage, with no data volume yet, Drives, with one drive, and System, with the memory pool and the system pool online">
         <figcaption>Disk Manager on a computer with no data volume yet</figcaption>
       </figure>
       <p><b>Create pool</b>, on the Storage page, makes a data volume in three steps: choose two or
@@ -2056,7 +2056,7 @@ reboot -f</code></pre>
       It starts on any computer that can start from USB, with a separate AI assistant, memory and
       account, and leaves the computer's drives untouched unless you choose to use them.</p>
       <figure>
-        <img src="fig/33-cos.png" alt="The Caesar On a Stick window at its Review step: the drive, computer name, account, how it is unlocked, the startup entries, the starting record and the installation medium, and below them a red box saying all data on the drive will be erased, with a box to type ERASE and the Create button">
+        <img src="fig/33-cos.png" alt="The Caesar On a Stick window at its Review step: the drive, computer name, account, how it is unlocked, the startup entries, the imported assistant data and the installation medium, and below them a red box saying all data on the drive will be permanently erased, with a box to type ERASE and the Create button">
         <figcaption>Caesar On a Stick: the choices reviewed before the drive is erased</figcaption>
       </figure>
       <p>To make one, open <b>Caesar On a Stick</b> from System Tools, or start the computer from
@@ -2301,7 +2301,7 @@ reboot -f</code></pre>
       through it one picture at a time, and Enter chooses the marked one. With the list closed,
       the arrows step straight to the next picture.</p>
       <figure>
-        <img src="fig/36-screens.png" alt="Pictor: the screens drawn as boxes with their backgrounds, the main screen marked, and below them the chosen screen's resolution, refresh rate, scale, orientation, adaptive sync, main screen and background, with Identify, Reset and Apply">
+        <img src="fig/36-screens.png" alt="Pictor's Screens tab, beside Monitor Affinity, Themes and Candy: the screen drawn as a box with its background and marked as the main screen, and below it the chosen screen's resolution, refresh rate, scale, orientation, adaptive sync, the side of the window buttons, the conversation's background, main screen and background, with Identify, Reset and Apply">
         <figcaption>Pictor: arrangement, resolution, scale and background for each screen</figcaption>
       </figure>
       <p>The <b>Monitor Affinity</b> tab chooses the screen each program opens on. Programs open
@@ -2411,7 +2411,7 @@ reboot -f</code></pre>
       type. It works from inside any window, including a game or a remote desktop that captures
       every other key, and it frees the mouse from a game that holds it.</p>
       <figure>
-        <img src="fig/37-desktop-card.png" alt="The status card at the top right after signing in, saying Everything is working, with processor, memory, network, the system pools and the memory count, beside the bar of shortcuts down the right edge">
+        <img src="fig/37-desktop-card.png" alt="The status card at the top right after signing in, saying Everything is working, with processor, memory, network, the system pools, the version and the memory count, and Talk to Caesar below, beside the bar of shortcuts down the right edge">
         <figcaption>The status card after signing in</figcaption>
       </figure>
       <p><b>Notifications.</b> A notification is shown for a few seconds and then disappears. Each
@@ -2507,7 +2507,7 @@ reboot -f</code></pre>
       <p>Open <b>Container Manager</b> from Settings to run programs in containers. Its pages
       are listed on the left:</p>
       <figure>
-        <img src="fig/39-containers.png" alt="The Container Manager's Overview on a new computer: needs attention, because no container engine is installed, and Set up the engine with where it will store its data and the Set up here button">
+        <img src="fig/39-containers.png" alt="The Container Manager's Overview on a new computer: needs attention, because no container engine is installed, Set up the engine with where it will store its data and the Set up here button, and Private web search with Set it up">
         <figcaption>Container Manager before the engine is set up</figcaption>
       </figure>
       <ul class="plain">
@@ -2569,7 +2569,7 @@ reboot -f</code></pre>
           instead, which is tested once and not used if it does not load.</li>
       </ul>
       <figure>
-        <img src="fig/38-speech.png" alt="Model Manager's Speech page: the Speech models tab listing Parakeet TDT 0.6B v3, Kyutai PocketTTS and the voices Vera and Bill Boerst, each on this computer with a Remove button">
+        <img src="fig/38-speech.png" alt="Model Manager's Speech page: the Speech models tab, beside Choices and Models in use, listing Parakeet TDT 0.6B v3, Kyutai PocketTTS and the voices Vera and Bill Boerst with the size of each, saying 1008 MB is still to download, with the Download button">
         <figcaption>The AI assistant's speech models</figcaption>
       </figure>
       <p>A model that supports images and video says so under its name, <b>Images and video</b>:
@@ -2626,7 +2626,7 @@ reboot -f</code></pre>
       <code>sudo caesar-privileges allow job NAME</code>. If the command of a job is changed
       outside this window, the job counts as new until you allow it again.</p>
       <figure>
-        <img src="fig/38-tasks.png" alt="The Task Scheduler window: the computer's system jobs, sys-daily with the jobs that run with it, sys-weekly, and the hourly ones, each with the account it runs as under its name, its next run and how its last run went; beside the list, the place a chosen job is shown; Create and Refresh at the top">
+        <img src="fig/38-tasks.png" alt="The Task Scheduler window: the computer's system jobs, sys-daily with the jobs that run with it and sys-weekly, each with the account it runs as under its name, its next run and how its last run went; beside the list, the place a chosen job is shown; Create and Refresh at the top">
         <figcaption>Task Scheduler on a new computer: the system jobs</figcaption>
       </figure>
       <p><b>Create</b> a job by giving it a name (lower-case letters, digits and dashes), the
