@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.9</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.10</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -2557,8 +2557,12 @@ reboot -f</code></pre>
           uses, its context length and its sampling defaults. Changed settings take effect when the
           model is started again.</li>
         <li><b>Server</b> — the model server's state and log, its port, and who it serves:
-          <b>This computer</b>, the <b>Home network</b>, <b>Tailscale</b>, or <b>Both</b>. Other
-          programs must send the server's key, which is shown hidden.</li>
+          <b>This computer</b>, the <b>Home network</b>, <b>Tailscale</b>, or <b>Both</b>. The
+          server asks for no password unless you set one: select <b>On</b> beside <b>Require a
+          password</b>, type the password and select <b>Set</b>. Every program that uses the
+          server must then send it, and Caesar AOS programs and the AI apps on this computer are
+          given it for you. <b>Show</b> shows the password in use. With it off, anyone who can
+          reach the server on the networks you opened it to can use the model.</li>
         <li><b>Speech</b> — the AI assistant's speech recognition and voice. <b>Speech models</b>
           downloads them from their publisher (about 1 GB) and shows what is on this computer;
           <b>Choices</b> picks the voice (each can be played first), whether answers are spoken only
@@ -2584,11 +2588,16 @@ reboot -f</code></pre>
       the web, through Private web search where it is set up (2.25) and DuckDuckGo where not; each
       search is recorded, with what was asked. The setting takes
       effect when the server is started again.</p>
-      <p>The model server serves only this computer, and requires no key from its programs: an
-      AI app or a tool here can use the local model directly. On a computer shared with accounts
-      that should not use it, put <code>KEY_REQUIRED=yes</code> in the same file: every
-      client must then present the server's key, which Caesar AOS programs are given. It
-      takes effect when the server is started again.</p>
+      <p>The model server serves only this computer, and requires no password from its
+      programs: an AI app or a tool here can use the local model directly. It requires none
+      when you open it to your home network or Tailscale either. To require one, on a computer
+      shared with accounts that should not use the model or on a network you do not trust, set
+      a password under <b>Require a password</b> in the <b>Server</b> page. The password is the
+      one you type: none is made for you. Every client must then send it, as
+      <code>Authorization: Bearer</code> followed by the password, and the server is started
+      again so that it asks at once. Turning it off takes effect when the server is started
+      again. A server that was set to require a key by an earlier update keeps that key until
+      you set a password.</p>
       <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
       well, so loading it does not push running programs out to swap. When the computer starts,
