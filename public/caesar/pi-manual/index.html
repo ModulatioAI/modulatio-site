@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.2.2 for Raspberry Pi · Pizza Pi release</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.2.3 for Raspberry Pi · Pizza Pi release</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you put Caesar AOS on your Raspberry Pi 5, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -208,7 +208,7 @@
         <li><b>Updates come from three places</b>: get.modulatio.ai, the Modulatio Labs mirror and
           Modulatio's own private network (2.16).</li>
         <li><b>Version numbers.</b> Caesar for Raspberry Pi numbers its own versions; this guide
-          is for 0.2.2. Where the guide says a thing came in a version such as 0.9.12, that is a
+          is for 0.2.3. Where the guide says a thing came in a version such as 0.9.12, that is a
           version of Caesar for PCs.</li>
       </ul>
     </div>
@@ -586,7 +586,7 @@
           <tr><td>/backup</td><td>Select a backup model for Feng TUI, used when its model does not respond; <b>No backup</b> removes it</td></tr>
           <tr><td>/effort</td><td>Set the reasoning effort level of the model</td></tr>
           <tr><td>/clear</td><td>Start a new conversation</td></tr>
-          <tr><td>/compact</td><td>Replace the conversation so far with a short summary written by the AI assistant, and continue</td></tr>
+          <tr><td>/compact</td><td>Replace the conversation so far with a summary written by the AI assistant, and continue. Words after the command say what the summary must keep: <code>/compact keep the measurements</code></td></tr>
           <tr><td>/tools</td><td>Show the actions of the last answer in full, as Ctrl + O does</td></tr>
           <tr><td>/theme</td><td>Choose the conversation's colours and background: <code>/theme desktop</code> follows the desktop's look, and each other name is a fixed scheme. The change applies immediately and is saved.</td></tr>
           <tr><td>/restart</td><td>Restart the AI assistant</td></tr>
@@ -1367,7 +1367,11 @@
           conversation: it begins a new conversation whose first message says which conversation
           it continues and holds the last part of it (about the last fifty messages of a long
           one), and it can read the rest. That part of the conversation is sent to the new AI
-          app's provider. Choosing a conversation from Conversations instead resumes that
+          app's provider. From update 0.2.3 the new AI app does not check the computer first,
+          as it does after a restart: it says in a line or two that it has taken the
+          conversation over and where it stood, names anything that is wrong (a service that is
+          down, an action waiting on your answer, a reply that ended in an error), and waits for
+          you. Choosing a conversation from Conversations instead resumes that
           conversation, with nothing carried over.</li>
       </ul>
       <p><b>Where an AI app in the pool runs and stores its files.</b> An AI app from another
@@ -1402,16 +1406,39 @@
       choice of its own then starts with its default sign-in. Feng TUI's ChatGPT and xAI sign-ins, and
       every API key, are stored in the system's key store, which only the permission service
       opens (2.23).</p>
+      <p><b>What Feng TUI keeps of a conversation.</b> From update 0.2.3, Feng TUI keeps the
+      whole conversation in view: everything said, every action it took and what each action
+      returned. Before that update it kept the last six exchanges, in words only, so a
+      measurement or a file it had read was lost after a few more questions. When the
+      conversation nears the amount the model can hold, Feng TUI replaces it with a summary the
+      AI assistant writes, says so in the conversation, and continues the work, in the middle of
+      an answer if need be. Where the model's size is not known, it does this when the provider
+      refuses a request as too long. A detail the summary left out must be given again.
+      <code>/compact</code> does the same when you choose. A conversation continued after a
+      restart is kept whole in the same way. The conversation as kept is saved in
+      <code>~/.local/state/caesar/carried</code> of the account Feng TUI runs in, readable by that
+      account only, for the 30 most recent conversations.</p>
+      <p><b>A plan you can see.</b> From update 0.2.3, for a task of several steps Feng TUI may
+      keep a short plan and show it in the conversation each time it changes: the steps done, the
+      one under way, and those still to come. When a conversation is replaced by a summary, your
+      most recent messages are kept word for word beside the summary, and so is the plan.</p>
+      <p><b>Changing part of a file.</b> From update 0.2.3, every AI app in the pool can change
+      one part of a file and leave the rest as it was, with the tool <code>edit_file</code>. Before,
+      it had to write the whole file again or run a command. A change made this way is checked,
+      recorded and can be undone exactly as a whole write of the same file is, and a hook that is
+      told of file changes is told of it.</p>
       <p><b>How many steps Feng TUI takes in one answer.</b> Each action it takes, such as running
-      a command or reading a file, is a step, and one answer may take at most 48.
-      Three steps before that limit it is told so, and asked to use
-      them to save what is done and to say what was done, what is left and how to continue; ask it
-      to continue from there. A different number for this computer alone is a customization of
-      this computer, not a change to Caesar AOS: ask the AI assistant to make it, or run
+      a command or reading a file, is a step. From update 0.2.3 there is no limit: an answer
+      takes as many steps as the work needs, and ends when the AI assistant has finished or when
+      you press Esc. Before that update one answer took at most 48 steps. An answer that repeats
+      itself is still stopped. A limit for this computer alone is a customization of this
+      computer, not a change to Caesar AOS: ask the AI assistant to set it, or run
       <code>echo '{"steps": 64}' | sudo caesar-config keep</code>. Changing it from a settings
-      window asks for your password. Never change the number in the Caesar AOS code: that code is
-      sealed, and a changed file there disables the AI assistant in the pool (2.33). An
-      answer that fails part-way, such as one whose action got no response in
+      window asks for your password. With a limit set, three steps before it the AI assistant is
+      told so, and asked to use them to save what is done and to say what was done, what is left
+      and how to continue; ask it to continue from there. Never change the number in the Caesar
+      AOS code: that code is sealed, and a changed file there disables the AI assistant in the
+      pool (2.33). An answer that fails part-way, such as one whose action got no response in
       time, is marked in the conversation as unfinished, so the AI assistant's next answer does
       not treat its work as done.</p>
       <p><b>Antigravity</b> is Google's AI app. It works only through a Google sign-in, so
@@ -1558,6 +1585,12 @@
       continue. The approval is recorded under your account in
       <code>/var/log/caesar/packages</code>, and the program's name is added to
       <code>/etc/caesar/unfree</code>, so later installs of the same program do not ask again.</p>
+      <p><b>Programs the store builds on your computer.</b> Most store programs are downloaded
+      ready to use. A few, mostly programs that are not open source, are built on your computer
+      instead. When you ask the AI assistant to install one of these, it asks for your password
+      first, in the password window, because the build needs more access than the AI assistant's
+      commands normally have. Programs that are downloaded ready to use are installed without a
+      password, as before. Installing from the Software window does not change.</p>
       <p><b>Graphics for store programs.</b> Programs from the store use the store's Mesa
       graphics driver, which draws with the Pi's own graphics. It is installed with the first
       program and kept current with <b>Update all</b>.</p>
@@ -1903,8 +1936,11 @@ reboot -f</code></pre>
       computer; nothing is sent elsewhere. The words go into the pool for you to read and send.</p>
       <p>For a conversation without keys, press <b>Super+Shift+Space</b>, or select <b>Talk to
       Caesar</b> on the status card: the microphone stays open, and each thing you say is sent
-      as soon as you pause. The card shows <b>Listening</b> while it is open. Press the key or the
-      button again to close it; it also closes automatically after three minutes with nothing
+      as soon as you pause. The card shows <b>Microphone on</b> while it is open, and
+      <b>Hearing you</b> while it hears your voice. It adjusts to the room and the microphone
+      by itself within a few seconds. Press the key or the button again to close it; if you
+      close it in the middle of a sentence, what you said up to then is still sent. It also
+      closes automatically after three minutes with nothing
       said, counted from when the AI assistant stops speaking. Nothing is heard while the AI
       assistant is speaking. The pool handles the listening, so nothing is typed and your keyboard
       stays in the window you are working in. The open microphone needs the pool: while the pool
@@ -2130,7 +2166,7 @@ reboot -f</code></pre>
       watched or shown live, the card says <b>Watching:</b> and names it, and the dot has a small
       square at its corner (2.28).</p>
       <p><b>Talk to Caesar</b> on the card opens the microphone for a spoken conversation, and
-      closes it again (2.20); while any microphone is open the card shows <b>Listening</b>, and
+      closes it again (2.20); while any microphone is open the card shows <b>Microphone on</b>, and
       the bar's dot has a ring around it. <b>Super+T</b> puts the cursor in the pool, ready to
       type. It works from inside any window, including a game or a remote desktop that captures
       every other key, and it frees the mouse from a game that holds it.</p>
@@ -2282,8 +2318,12 @@ reboot -f</code></pre>
           uses, its context length and its sampling defaults. Changed settings take effect when the
           model is started again.</li>
         <li><b>Server</b> — the model server's state and log, its port, and who it serves:
-          <b>This computer</b>, the <b>Home network</b>, <b>Tailscale</b>, or <b>Both</b>. Other
-          programs must send the server's key, which is shown hidden.</li>
+          <b>This computer</b>, the <b>Home network</b>, <b>Tailscale</b>, or <b>Both</b>. The
+          server asks for no password unless you set one: select <b>On</b> beside <b>Require a
+          password</b>, type the password and select <b>Set</b>. Every program that uses the
+          server must then send it, and Caesar AOS programs and the AI apps on this computer are
+          given it for you. <b>Show</b> shows the password in use. With it off, anyone who can
+          reach the server on the networks you opened it to can use the model.</li>
         <li><b>Speech</b> — the AI assistant's speech recognition and voice. <b>Speech models</b>
           downloads them from their publisher (about 1 GB) and shows what is on this computer;
           <b>Choices</b> picks the voice (each can be played first), whether answers are spoken
@@ -2311,11 +2351,16 @@ reboot -f</code></pre>
       the web, through Private web search where it is set up (2.24) and DuckDuckGo where not; each
       search is recorded, with what was asked. The setting takes
       effect when the server is started again.</p>
-      <p>The model server serves only this computer, and requires no key from its programs: an
-      AI app or a tool here can use the local model directly. On a computer shared with accounts
-      that should not use it, put <code>KEY_REQUIRED=yes</code> in the same file: every
-      client must then present the server's key, which Caesar AOS programs are given. It
-      takes effect when the server is started again.</p>
+      <p>The model server serves only this computer, and requires no password from its programs: an
+      AI app or a tool here can use the local model directly. It requires none when you open it
+      to your home network or Tailscale either. To require one, on a computer shared with
+      accounts that should not use the model or on a network you do not trust, turn
+      <b>Require a password</b> on in the <b>Server</b> page and set a password there. The
+      password is the one you type: none is made for you. Every client must then send it, as
+      <code>Authorization: Bearer</code> followed by the password, and the server is started
+      again so that it asks at once. Turning it off takes effect when the server is started
+      again. A server that was set to require a key by an earlier update keeps that key until
+      you set a password.</p>
       <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
       well, so loading it does not push running programs out to swap. When the computer starts,
@@ -2550,7 +2595,22 @@ reboot -f</code></pre>
       <p>It has eight tools, all acting as you: <code>read_file</code>, <code>list_dir</code> and
       <code>search_files</code> to read, <code>write_file</code> and <code>edit_file</code> to
       change files, <code>run_shell</code> to run commands, and <code>skills</code>
-      and <code>skill</code> for its skills.</p>
+      and <code>skill</code> for its skills. From update 0.2.3, <code>read_file</code> reads a
+      long file in parts, in order; <code>edit_file</code> still finds the text it is to replace
+      when its copy differs from the file only in the spaces at a line's end or in the
+      indentation, changes every occurrence when asked, and names the nearest lines of the file
+      when it finds nothing; and <code>run_shell</code> reports how long the command took.</p>
+      <p><b>Your instructions for a folder.</b> From update 0.2.3, a file named
+      <code>AGENTS.md</code> in a folder holds your instructions for work in that folder and the
+      folders below it. The one in <code>~/feng-tui</code> is given to the model when a
+      conversation starts. One in a deeper folder is given the first time it reads or changes
+      something there. At most 32 KiB of them in all are given. What you say in the conversation
+      comes before them, and a deeper folder's come before a shallower one's. Codex and other AI
+      apps read a file of the same name.</p>
+      <p><b>How it works on a task.</b> From update 0.2.3 it is told to carry a task through and
+      to check its work by running it before it answers; to make the smallest change that does
+      what was asked; never to undo a change it did not make; and to say in its last message what
+      it checked and what it did not.</p>
       <p><b>MCP servers.</b> It also uses the tools of MCP servers you give it: programs
       that offer tools to an AI app, in the same format Claude Code, Codex and the others read. They
       are named in <code>~/.config/feng-tui/mcp.json</code>, as
@@ -2833,7 +2893,11 @@ sudo caesar-kernel pool restore local</code></pre>
         <li><b>A tool server that is a program on this computer.</b> You give the command that
           starts it, beginning with the full path of its program, and the sites it must reach,
           if any. The program is either already installed and owned by root, or downloaded for
-          you from the npm registry, as described below.</li>
+          you from the npm registry, as described below. From update 0.2.3 a program can sign
+          in with a token too: select <b>It signs in with a token</b>. The token is saved in the
+          Secrets manager under <code>addon-NAME-token</code>, and Caesar AOS gives it to the
+          program as its first line of input each time the program starts. It is not written in
+          the add-on's folder, and the AI assistant never sees it.</li>
         <li><b>A hook.</b> A program on this computer that is notified of each message you send,
           of certain AI assistant actions before they run, of each use of a Caesar AOS tool once
           it has run, or of each time the AI assistant starts and stops, as you choose. The
@@ -2885,6 +2949,116 @@ sudo caesar-kernel pool restore local</code></pre>
       where a program was downloaded from; in this version you cannot add or update a downloaded
       program from that page.</p>
       <pre><code>caesar-do caesar-kernel addons update NAME VERSION</code></pre>
+      <h3>A chat program: messages from other people</h3>
+      <p>From update 0.2.3 an add-on can connect the AI assistant to a chat service, so that
+      other people can write to it and get an answer. Such an add-on is a program on this
+      computer. When you add it, select <b>It keeps running and passes on messages that other
+      people send</b>. The window that asks for your password then also says that it will keep
+      running the whole time this computer is on, and pass the AI assistant messages that other
+      people send it.</p>
+      <ul class="plain">
+        <li><b>Who answers.</b> A separate Caesar AOS program answers these messages, not the AI
+          app in the pool, so your own conversation is not interrupted. It uses the model chosen
+          for Feng TUI in AI providers, and that model must be reached with an API key. Chat
+          never uses a sign-in. If the model is reached by signing in, chat is not started and
+          the AI assistant is sent a note saying why. Each message answered is a request to the
+          model, which your provider may charge for.</li>
+        <li><b>How the answer is sent.</b> The AI assistant answers with the add-on's own tools,
+          and Caesar AOS runs them under the add-on's account.</li>
+        <li><b>What it can do for people in chat.</b> It can read its memory and its skills,
+          write a memory, and use the tools of the add-on that carried the message. It cannot
+          run a command, read or write a file, lift restrictions or read a secret, whatever a
+          message says. If a message leads it to try, nothing runs, and the attempt is in the
+          log under the name <code>chat</code>.</li>
+        <li><b>Other add-ons' tools.</b> People in chat get another add-on's tools only if you
+          selected <b>Other people who message the AI assistant in chat may use its tools</b>
+          when you added that add-on. To change the choice, remove the add-on and add it
+          again.</li>
+        <li><b>Memories.</b> A memory written from chat begins with a line saying the date, the
+          add-on it came through and who said it. It is never pinned and never replaces a memory
+          the AI assistant already has.</li>
+        <li><b>Nothing is lost on a restart.</b> A message that arrives while the chat program is
+          stopped is kept, and answered in the order it came once the program runs again. Up to
+          500 messages wait this way. Caesar AOS takes at most 30 messages a minute from one
+          add-on, and a message longer than 8,000 characters is cut there. A message the chat
+          program stopped on three times is dropped. The log says when any of these
+          happened.</li>
+        <li><b>Reading what was said.</b> Each place messages come from, such as a channel or a
+          direct conversation, is kept as a conversation of its own. The Conversations window
+          lists them under <b>Chat</b>, with each person's words under the name they wrote as.
+          You can read and export them. They cannot be resumed in the pool.</li>
+      </ul>
+      <p>Before you add a chat program, consider what it opens:</p>
+      <ul class="plain">
+        <li>People in chat can ask the AI assistant what it remembers, and anything in its
+          memory may be told to them.</li>
+        <li>Who wrote a message is what the add-on reports. Caesar AOS cannot check it.</li>
+        <li>Anyone who may write to the bot can cause it to use the tools you shared with chat.
+          Share only tools you would let those people use. Who may write to the bot, and what
+          it may do in the chat service, is set in that service's own settings for the bot.</li>
+        <li>A memory written from chat holds what another person said. It is marked, and the AI
+          assistant reads it later like any other memory.</li>
+      </ul>
+      <h3>Working this computer from your own direct message</h3>
+      <p>From update 0.2.3 you can work this computer while you are away from it, by writing
+      to the AI assistant in a direct message on a chat service. Your messages are typed to the
+      AI assistant in the pool as if you were at the keyboard, and it answers you in that
+      conversation. You set this up once, at this computer. After that, nothing needs this
+      computer's screen.</p>
+      <p>You need a chat add-on that reports each sender's account and whether a message was a
+      direct message, and an authenticator app on your phone.</p>
+      <p>To set it up:</p>
+      <ol>
+        <li>Open AI providers and select <b>Add-ons</b>. Fill in the chat add-on as a program,
+          and select <b>It keeps running and passes on messages that other people send</b>.</li>
+        <li>In <b>Your own account</b>, enter the ID of your account on that service. Use the ID
+          the service gives the account, which on most services is a number. Do not use the
+          name shown beside your messages, because another person can choose the same
+          name.</li>
+        <li>Select <b>Add</b> and enter your password. The window says that direct messages from
+          that account will work this computer.</li>
+        <li>The next window shows a setup key. In your authenticator app, choose to enter a
+          setup key, type the key, and choose time-based. Then enter the 6-digit code the app
+          shows. The key is shown only this once.</li>
+        <li>The last window asks for a PIN of 6 to 64 letters, digits or signs, with no spaces.
+          It cannot be your password.</li>
+      </ol>
+      <p>The key and the PIN are kept in Secrets. Removing the add-on removes both.</p>
+      <p>To use it:</p>
+      <ul class="plain">
+        <li><b>Open a session.</b> In your direct message with the bot, send the 6-digit code
+          your authenticator app shows. Caesar AOS answers that the remote session is open. It
+          stays open, also after a restart, until you close it.</li>
+        <li><b>Write.</b> Each message is typed to the AI assistant when it is not in the middle
+          of an answer. If the pool is not running, you are told that your message waits.</li>
+        <li><b>Approve a request for your password.</b> When the AI assistant needs your
+          password, the request is shown on this computer's screen and also sent to you in the
+          direct message. Send your PIN to approve it, or <code>no</code> to refuse. An approval
+          lasts until the AI assistant has been idle for 15 minutes. Only Caesar AOS reads your
+          next message after such a request. It is not typed to the AI assistant, not kept in a
+          conversation and not written to the log. Delete the message in the chat service
+          afterwards.</li>
+        <li><b>Wrong PINs and codes.</b> After five wrong PINs, no PIN is taken until you send a
+          code from your authenticator app. After five wrong codes, no code is taken for 15
+          minutes. Each code works once.</li>
+        <li><b>Change your PIN.</b> Send <code>/pin</code>, then a code from your authenticator
+          app, then the new PIN.</li>
+        <li><b>Close the session.</b> Send <code>/close</code>. A code opens it again. While it
+          is closed, your messages are answered as chat, like anyone's.</li>
+      </ul>
+      <p>Before you set this up, consider what it opens:</p>
+      <ul class="plain">
+        <li>While a session is open, anyone who can write from your account on that service can
+          work this computer as you do at its keyboard. Protect that account with the service's
+          own two-step sign-in.</li>
+        <li>Which account sent a message is what the add-on reports. Caesar AOS cannot check it.
+          Use an add-on you trust.</li>
+        <li>Your PIN passes through the chat service, and stays in the conversation there until
+          you delete it. In an open session, the PIN approves what your password approves at the
+          screen.</li>
+        <li>What you write in an open session is part of the AI app's conversation in the pool,
+          and the log records each message typed and each approval, with the add-on's name.</li>
+      </ul>
       <h3>What an add-on can and cannot do</h3>
       <ul class="plain">
         <li>Each runs in a separate account, with no privileges and no key to the permission
@@ -3371,7 +3545,7 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           AI assistant's tools (2.11). The pool explains why and starts a new conversation; the
           old one can still be read in Conversations.</li>
         <li><b>Claude Code may say "This session belongs to another account"</b> the first time
-          it starts after update 0.2.2. This happens on a Pi whose provider is a ChatGPT, xAI or
+          it starts after update 0.2.2 or a later one. This happens on a Pi whose provider is a ChatGPT, xAI or
           Nous Portal sign-in, when no provider was chosen for Claude Code itself. From 0.2.2 an
           AI app with no choice of its own uses the computer's shared sign-in (2.11), so Claude
           Code is asked to continue a conversation it began under its Claude sign-in. Choose
@@ -3379,8 +3553,6 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           on its Claude sign-in, exit, open AI Providers, select AI apps, and choose
           <b>Change model</b> for Claude Code. The Claude sign-in is not changed, and it is never
           given to another AI app.</li>
-        <li><b>The restart that ends update 0.2.2 can take 30 seconds longer than usual.</b> It
-          happens once. Later restarts are not affected.</li>
       </ul>
     </div>
   </section>
