@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.10</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.11</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -728,7 +728,7 @@
           <tr><td>/backup</td><td>Select a backup model for Feng TUI, used when its model does not respond; <b>No backup</b> removes it</td></tr>
           <tr><td>/effort</td><td>Set the reasoning effort level of the model</td></tr>
           <tr><td>/clear</td><td>Start a new conversation</td></tr>
-          <tr><td>/compact</td><td>Replace the conversation so far with a short summary written by the AI assistant, and continue</td></tr>
+          <tr><td>/compact</td><td>Replace the conversation so far with a summary written by the AI assistant, and continue. Words after the command say what the summary must keep: <code>/compact keep the measurements</code></td></tr>
           <tr><td>/tools</td><td>Show the actions of the last answer in full, as Ctrl + O does</td></tr>
           <tr><td>/theme</td><td>Choose the conversation's colours and background: <code>/theme desktop</code> follows the desktop's look, and each other name is a fixed scheme. The change applies immediately and is saved.</td></tr>
           <tr><td>/restart</td><td>Restart the AI assistant</td></tr>
@@ -1530,18 +1530,41 @@
       choice of its own then starts with its default sign-in. Feng TUI's ChatGPT and xAI sign-ins, and
       every API key, are stored in the system's key store, which only the permission service
       opens (2.24).</p>
+      <p><b>What Feng TUI keeps of a conversation.</b> From update 0.10.11, Feng TUI keeps the
+      whole conversation in view: everything said, every action it took and what each action
+      returned. Before that update it kept the last six exchanges, in words only, so a
+      measurement or a file it had read was lost after a few more questions. When the
+      conversation nears the amount the model can hold, Feng TUI replaces it with a summary the
+      AI assistant writes, says so in the conversation, and continues the work, in the middle of
+      an answer if need be. Where the model's size is not known, it does this when the provider
+      refuses a request as too long. A detail the summary left out must be given again.
+      <code>/compact</code> does the same when you choose. A conversation continued after a
+      restart is kept whole in the same way. The conversation as kept is saved in
+      <code>~/.local/state/caesar/carried</code> of the account Feng TUI runs in, readable by that
+      account only, for the 30 most recent conversations.</p>
+      <p><b>A plan you can see.</b> From update 0.10.11, for a task of several steps Feng TUI may
+      keep a short plan and show it in the conversation each time it changes: the steps done, the
+      one under way, and those still to come. When a conversation is replaced by a summary, your
+      most recent messages are kept word for word beside the summary, and so is the plan.</p>
+      <p><b>Changing part of a file.</b> From update 0.10.11, every AI app in the pool can change
+      one part of a file and leave the rest as it was, with the tool <code>edit_file</code>. Before,
+      it had to write the whole file again or run a command. A change made this way is checked,
+      recorded and can be undone exactly as a whole write of the same file is, and a hook that is
+      told of file changes is told of it.</p>
       <p><b>How many steps Feng TUI takes in one answer.</b> Each action it takes, such as running
-      a command or reading a file, is a step, and one answer may take at most 48 (24 before update
-      0.9.33). From update 0.9.31, three steps before that limit it is told so, and asked to use
-      them to save what is done and to say what was done, what is left and how to continue; ask it
-      to continue from there. A different number for this computer alone is a customization of
-      this computer, not a change to Caesar AOS: ask the AI assistant to make it, or run
-      <code>echo '{"steps": 64}' | sudo caesar-config keep</code>. Changing it from a settings
-      window asks for your password. Never change the number in the Caesar AOS code: that code is
-      sealed, and a changed file there disables the AI assistant in the pool (2.35). Also from
-      update 0.9.31, an answer that fails part-way, such as one whose action got no response in
-      time, is marked in the conversation as unfinished, so the AI assistant's next answer does
-      not treat its work as done.</p>
+      a command or reading a file, is a step. From update 0.10.11 there is no limit: an answer
+      takes as many steps as the work needs, and ends when the AI assistant has finished or when
+      you press Esc. Before that update one answer took at most 48 steps (24 before update
+      0.9.33). An answer that repeats itself is still stopped. A limit for this computer alone is
+      a customization of this computer, not a change to Caesar AOS: ask the AI assistant to set
+      it, or run <code>echo '{"steps": 64}' | sudo caesar-config keep</code>. Changing it from a
+      settings window asks for your password. With a limit set, three steps before it the AI
+      assistant is told so, and asked to use them to save what is done and to say what was done,
+      what is left and how to continue; ask it to continue from there. Never change the number in
+      the Caesar AOS code: that code is sealed, and a changed file there disables the AI assistant
+      in the pool (2.35). From update 0.9.31, an answer that fails part-way, such as one whose
+      action got no response in time, is marked in the conversation as unfinished, so the AI
+      assistant's next answer does not treat its work as done.</p>
       <p><b>Antigravity</b> is Google's AI app. It works only through a Google sign-in, so
       it uses your Google AI plan, and nothing from Caesar AOS is given to it. Choose
       <b>Google sign-in · Antigravity</b> in the wizard: it shows a Google page to open, and you
@@ -3017,7 +3040,22 @@ reboot -f</code></pre>
       <p>It has eight tools, all acting as you: <code>read_file</code>, <code>list_dir</code> and
       <code>search_files</code> to read, <code>write_file</code> and <code>edit_file</code> to
       change files, <code>run_shell</code> to run commands, and, from 0.9.18, <code>skills</code>
-      and <code>skill</code> for its skills.</p>
+      and <code>skill</code> for its skills. From update 0.10.11, <code>read_file</code> reads a
+      long file in parts, in order; <code>edit_file</code> still finds the text it is to replace
+      when its copy differs from the file only in the spaces at a line's end or in the
+      indentation, changes every occurrence when asked, and names the nearest lines of the file
+      when it finds nothing; and <code>run_shell</code> reports how long the command took.</p>
+      <p><b>Your instructions for a folder.</b> From update 0.10.11, a file named
+      <code>AGENTS.md</code> in a folder holds your instructions for work in that folder and the
+      folders below it. The one in <code>~/feng-tui</code> is given to the model when a
+      conversation starts. One in a deeper folder is given the first time it reads or changes
+      something there. At most 32 KiB of them in all are given. What you say in the conversation
+      comes before them, and a deeper folder's come before a shallower one's. Codex and other AI
+      apps read a file of the same name.</p>
+      <p><b>How it works on a task.</b> From update 0.10.11 it is told to carry a task through and
+      to check its work by running it before it answers; to make the smallest change that does
+      what was asked; never to undo a change it did not make; and to say in its last message what
+      it checked and what it did not.</p>
       <p><b>MCP servers.</b> From 0.10.2 it also uses the tools of MCP servers you give it: programs
       that offer tools to an AI app, in the same format Claude Code, Codex and the others read. They
       are named in <code>~/.config/feng-tui/mcp.json</code>, as
