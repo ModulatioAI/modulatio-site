@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.13</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.14</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -2025,7 +2025,8 @@ reboot -f</code></pre>
       and as critical at the limit. A drive that states no limit, as most hard drives do, is shown
       as warm from 45 °C and critical from 55 °C. Those two figures are the <code>-W</code> setting
       in <code>/etc/smartd.conf</code>, and the status card and the AI assistant's drive alerts
-      follow the same rule.</p>
+      follow the same rule. No drive is judged by less than those two figures: where a drive gives
+      a lower figure of its own, the setting's is used.</p>
       <figure>
         <img src="fig/30-disks.png" alt="The Disk Manager's Overview, with Overview, Storage, HDD/SSD and Partitions at the left and USB Drive Repair and Refresh at the top: Healthy, every storage pool and volume working as it should, one drive not reporting its health; below it Storage, with no data volume yet, Drives, with one drive, and System, with the memory pool and the system pool online">
         <figcaption>Disk Manager on a computer with no data volume yet</figcaption>
