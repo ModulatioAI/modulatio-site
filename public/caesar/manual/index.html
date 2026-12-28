@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.12</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.13</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -1224,17 +1224,26 @@
           <tr><td>Displays: arrangement, resolution, scale, rotation, background and the main screen</td><td><b>Pictor</b></td><td class="need">No</td></tr>
           <tr><td>The computer's time zone and every clock (system services and the pool restart after a countdown on the status card, so they show the new time too)</td><td><b>Time zone</b>, also in Desktop settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
           <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in Desktop settings</td><td class="need">No</td></tr>
+          <tr><td>The action a laptop takes when its battery is nearly empty: shut down, or no action</td><td><b>Battery</b>, in Desktop settings</td><td class="need">No</td></tr>
           <tr><td>All other settings</td><td>A terminal and <code>sudo</code></td><td class="need">Yes, your password</td></tr>
         </tbody>
       </table>
     </div>
     <div class="col stack" style="margin-top:1.2rem">
-      <p><b>Network</b> has four tabs. <b>Wi-Fi</b> connects to, disconnects from and forgets
+      <p><b>Network</b> has five tabs. <b>Wi-Fi</b> connects to, disconnects from and forgets
       wireless networks of every type: open, password-protected, work or school sign-in, and
       hidden networks entered by name. Where one network is sent on several bands, the faster
       5 GHz and 6 GHz bands are preferred to a louder 2.4 GHz signal. <b>Wired</b> shows each Ethernet port. Both tabs turn their
       connection type off and on, and both configure an address, automatic or static, with its
-      DNS servers. <b>Tailscale</b> provides the functions of the <code>tailscale</code> command:
+      DNS servers. <b>Bluetooth</b> turns the Bluetooth radio off and on, scans for devices nearby, and pairs,
+      connects, trusts and forgets a device. A device that asks for a PIN, a passkey or a
+      confirmation while it pairs is answered in the window. From update 0.10.13 a computer with a
+      Bluetooth radio has a Bluetooth button on the panel, beside the network button: bright while
+      Bluetooth is on, dim while it is off, and its tooltip says how many devices are connected. A
+      click opens Network on this tab. If you changed the panel's list of plugins before that
+      update, the button is not added to it: add a Custom Command plugin that runs
+      <code>caesar-wireless bluetooth</code>. Searching the menu for Bluetooth, Wi-Fi or
+      Tailscale finds Network. <b>Tailscale</b> provides the functions of the <code>tailscale</code> command:
       connecting, joining a tailnet, viewing the devices on it, and managing its settings and
       sharing. An administrator who signs in at the computer is made the tailnet's operator, who
       can do all of that without a password; another person signing in leaves the operator as it was. <b>Adapters</b> lists every network adapter, turns an adapter off or on, and
@@ -1247,7 +1256,23 @@
       switch between them.</p>
       <p><b>Power Management</b> sets what happens when the computer is left idle, such as
       turning the screens off, and what a laptop's closed lid, the sleep keys and a low battery (10%)
-      do. Every one of them does nothing until you choose otherwise. A screen turned off after an
+      do. Every one of them does nothing until you choose otherwise. One thing is not left to
+      that choice. From update 0.10.13 a laptop whose battery is nearly empty (2%) shuts itself
+      down cleanly, so it does not run until the battery cuts out. It does so twenty seconds after
+      the battery first reads that low, and only if it still does. To change it, open
+      <b>Battery</b> in Desktop settings. It shows the battery's charge and what the computer
+      does when the battery is nearly empty, and offers two actions: <b>Shut down the
+      computer</b> and <b>Take no action</b>. An administrator changes the setting without a
+      password. With <b>Take no action</b> the computer runs until the battery is exhausted, and
+      unsaved work is lost. The choice is kept as <code>/etc/UPower/UPower.conf.d/30-caesar-chosen.conf</code>; a
+      file of your own in that folder whose name sorts after it and that sets
+      <code>CriticalPowerAction</code> decides instead, and the window then says what the computer
+      will do. After a shutdown at an empty battery, the line in
+      <code>/var/log/caesar/restarts</code> says <code>shut down: the battery was nearly
+      empty</code>. From the same update the status card says when
+      a laptop is running on its battery, with the percentage, and stops saying so when the
+      charger is back. At 5% the card turns red and warns that the computer will shut down soon.
+      A screen turned off after an
       idle time comes back at the first touch of the mouse or keyboard. If a screen stays black
       after that, with only the pointer moving, press <b>Super+Escape</b>: it turns every screen on
       again and starts again whatever the desktop shows that had stopped (the desktop's files and
@@ -1710,6 +1735,12 @@
       continue. The approval is recorded under your account in
       <code>/var/log/caesar/packages</code>, and the program's name is added to
       <code>/etc/caesar/unfree</code>, so later installs of the same program do not ask again.</p>
+      <p><b>Programs the store builds on your computer.</b> Most store programs are downloaded
+      ready to use. A few, mostly programs that are not open source, are built on your computer
+      instead. When you ask the AI assistant to install one of these, it asks for your password
+      first, in the password window, because the build needs more access than the AI assistant's
+      commands normally have. Programs that are downloaded ready to use are installed without a
+      password, as before. Installing from the Software window does not change.</p>
       <p><b>Community programs.</b> The Caesar AOS community repository is maintained and
       operated by the community. The <b>Community</b> tab lists the programs that people wrote
       for Caesar AOS and shared in it. Each is read by a reviewer before
@@ -1917,6 +1948,19 @@ reboot -f</code></pre>
       card reminds you until you restart. Sign in again when the sign-in screen appears. With
       <b>Restart after applying updates</b> cleared, the update is installed and takes effect at
       the next restart you make; until then the Caesar AOS window keeps running as it was.</p>
+      <p><b>Updating over a remote connection.</b> An update that has begun to install continues
+      to its end if the window or the remote connection it was started from closes. From update
+      0.10.13 this also holds for an update started over SSH by an account that is signed in
+      nowhere else on the computer: the installation completes and the computer restarts after
+      the countdown. Before 0.10.13, closing that connection ended the update or its countdown,
+      and the computer had to be restarted by hand.</p>
+      <p><b>If an update fails.</b> An update that fails during installation does not restart the
+      computer, and the pool returns on the installed version. From update 0.10.13 the status card
+      then displays a warning stating that the update could not be installed, the reason where it
+      is known, and the version Caesar AOS remains on. The AI assistant receives the same note,
+      and the failure is recorded in the log. Run the update again; the warning is cleared when
+      an update is installed. If the update fails twice for the same reason, report it
+      (2.32).</p>
       <p>An update that brings a new kernel installs only once a snapshot of every storage pool has
       been taken to return to. When none can be taken, nothing is installed; the reason is
       written in the update log (<code>caesar-kernel packages</code>) and the AI assistant is told.
@@ -1976,6 +2020,12 @@ reboot -f</code></pre>
         <li><b>Partitions</b> — one drive at a time: its partition table, and each partition and
           each stretch of free space, as a bar and as a list.</li>
       </ul>
+      <p>From update 0.10.13 a drive's temperature is judged by the limit the drive states for
+      itself, as most SSDs do: the drive is shown as running warm from ten degrees below that limit
+      and as critical at the limit. A drive that states no limit, as most hard drives do, is shown
+      as warm from 45 °C and critical from 55 °C. Those two figures are the <code>-W</code> setting
+      in <code>/etc/smartd.conf</code>, and the status card and the AI assistant's drive alerts
+      follow the same rule.</p>
       <figure>
         <img src="fig/30-disks.png" alt="The Disk Manager's Overview, with Overview, Storage, HDD/SSD and Partitions at the left and USB Drive Repair and Refresh at the top: Healthy, every storage pool and volume working as it should, one drive not reporting its health; below it Storage, with no data volume yet, Drives, with one drive, and System, with the memory pool and the system pool online">
         <figcaption>Disk Manager on a computer with no data volume yet</figcaption>
@@ -2194,8 +2244,11 @@ reboot -f</code></pre>
       computer; nothing is sent elsewhere. The words go into the pool for you to read and send.</p>
       <p>For a conversation without keys, press <b>Super+Shift+Space</b>, or select <b>Talk to
       Caesar</b> on the status card: the microphone stays open, and each thing you say is sent
-      as soon as you pause. The card shows <b>Listening</b> while it is open. Press the key or the
-      button again to close it; it also closes automatically after three minutes with nothing
+      as soon as you pause. The card shows <b>Microphone on</b> while it is open, and
+      <b>Hearing you</b> while it hears your voice. It adjusts to the room and the microphone
+      by itself within a few seconds. Press the key or the button again to close it; if you
+      close it in the middle of a sentence, what you said up to then is still sent. It also
+      closes automatically after three minutes with nothing
       said, counted from when the AI assistant stops speaking. Nothing is heard while the AI
       assistant is speaking. From 0.9.20 the pool handles the listening, so nothing is typed and
       your keyboard stays in the window you are working in. The open microphone needs the pool:
@@ -2416,7 +2469,7 @@ reboot -f</code></pre>
       0.9.31 AMD's and Intel's, with what their drivers report), network traffic, the free space
       on each data volume and system pool, the number of memories the AI assistant has, and the
       notes waiting for it. The dot shows the overall status; when something needs attention, the
-      card lists it, such as a failed scheduled job or a degraded array, and anything worse than
+      card lists it, such as a failed scheduled job, a degraded array or a drive running warm, and anything worse than
       before opens the card automatically. Select <b>×</b> beside an item to dismiss it.</p>
       <p>Every hour the <b>hardware-check</b> job reads the memory's error counts, the mains power
       and the battery, and, where a management controller answers, its power supplies and its
@@ -2433,7 +2486,7 @@ reboot -f</code></pre>
       watched or shown live, the card says <b>Watching:</b> and names it, and the dot has a small
       square at its corner (2.30).</p>
       <p><b>Talk to Caesar</b> on the card opens the microphone for a spoken conversation, and
-      closes it again (2.21); while any microphone is open the card shows <b>Listening</b>, and
+      closes it again (2.21); while any microphone is open the card shows <b>Microphone on</b>, and
       the bar's dot has a ring around it. <b>Super+T</b> puts the cursor in the pool, ready to
       type. It works from inside any window, including a game or a remote desktop that captures
       every other key, and it frees the mouse from a game that holds it.</p>
@@ -3359,7 +3412,11 @@ sudo caesar-kernel pool restore local</code></pre>
         <li><b>A tool server that is a program on this computer.</b> You give the command that
           starts it, beginning with the full path of its program, and the sites it must reach,
           if any. The program is either already installed and owned by root, or downloaded for
-          you from the npm registry, as described below.</li>
+          you from the npm registry, as described below. From update 0.10.13 a program can sign
+          in with a token too: select <b>It signs in with a token</b>. The token is saved in the
+          Secrets manager under <code>addon-NAME-token</code>, and Caesar AOS gives it to the
+          program as its first line of input each time the program starts. It is not written in
+          the add-on's folder, and the AI assistant never sees it.</li>
         <li><b>A hook.</b> A program on this computer that is notified of each message you send,
           of certain AI assistant actions before they run, of each use of a Caesar AOS tool once
           it has run, or, from update 0.10.8, of each time the AI assistant starts and stops, as you choose. The actions it is notified of beforehand are running a command,
@@ -3409,6 +3466,116 @@ sudo caesar-kernel pool restore local</code></pre>
       where a program was downloaded from; in this version you cannot add or update a downloaded
       program from that page.</p>
       <pre><code>caesar-do caesar-kernel addons update NAME VERSION</code></pre>
+      <h3>A chat program: messages from other people</h3>
+      <p>From update 0.10.13 an add-on can connect the AI assistant to a chat service, so that
+      other people can write to it and get an answer. Such an add-on is a program on this
+      computer. When you add it, select <b>It keeps running and passes on messages that other
+      people send</b>. The window that asks for your password then also says that it will keep
+      running the whole time this computer is on, and pass the AI assistant messages that other
+      people send it.</p>
+      <ul class="plain">
+        <li><b>Who answers.</b> A separate Caesar AOS program answers these messages, not the AI
+          app in the pool, so your own conversation is not interrupted. It uses the model chosen
+          for Feng TUI in AI providers, and that model must be reached with an API key. Chat
+          never uses a sign-in. If the model is reached by signing in, chat is not started and
+          the AI assistant is sent a note saying why. Each message answered is a request to the
+          model, which your provider may charge for.</li>
+        <li><b>How the answer is sent.</b> The AI assistant answers with the add-on's own tools,
+          and Caesar AOS runs them under the add-on's account.</li>
+        <li><b>What it can do for people in chat.</b> It can read its memory and its skills,
+          write a memory, and use the tools of the add-on that carried the message. It cannot
+          run a command, read or write a file, lift restrictions or read a secret, whatever a
+          message says. If a message leads it to try, nothing runs, and the attempt is in the
+          log under the name <code>chat</code>.</li>
+        <li><b>Other add-ons' tools.</b> People in chat get another add-on's tools only if you
+          selected <b>Other people who message the AI assistant in chat may use its tools</b>
+          when you added that add-on. To change the choice, remove the add-on and add it
+          again.</li>
+        <li><b>Memories.</b> A memory written from chat begins with a line saying the date, the
+          add-on it came through and who said it. It is never pinned and never replaces a memory
+          the AI assistant already has.</li>
+        <li><b>Nothing is lost on a restart.</b> A message that arrives while the chat program is
+          stopped is kept, and answered in the order it came once the program runs again. Up to
+          500 messages wait this way. Caesar AOS takes at most 30 messages a minute from one
+          add-on, and a message longer than 8,000 characters is cut there. A message the chat
+          program stopped on three times is dropped. The log says when any of these
+          happened.</li>
+        <li><b>Reading what was said.</b> Each place messages come from, such as a channel or a
+          direct conversation, is kept as a conversation of its own. The Conversations window
+          lists them under <b>Chat</b>, with each person's words under the name they wrote as.
+          You can read and export them. They cannot be resumed in the pool.</li>
+      </ul>
+      <p>Before you add a chat program, consider what it opens:</p>
+      <ul class="plain">
+        <li>People in chat can ask the AI assistant what it remembers, and anything in its
+          memory may be told to them.</li>
+        <li>Who wrote a message is what the add-on reports. Caesar AOS cannot check it.</li>
+        <li>Anyone who may write to the bot can cause it to use the tools you shared with chat.
+          Share only tools you would let those people use. Who may write to the bot, and what
+          it may do in the chat service, is set in that service's own settings for the bot.</li>
+        <li>A memory written from chat holds what another person said. It is marked, and the AI
+          assistant reads it later like any other memory.</li>
+      </ul>
+      <h3>Working this computer from your own direct message</h3>
+      <p>From update 0.10.13 you can work this computer while you are away from it, by writing
+      to the AI assistant in a direct message on a chat service. Your messages are typed to the
+      AI assistant in the pool as if you were at the keyboard, and it answers you in that
+      conversation. You set this up once, at this computer. After that, nothing needs this
+      computer's screen.</p>
+      <p>You need a chat add-on that reports each sender's account and whether a message was a
+      direct message, and an authenticator app on your phone.</p>
+      <p>To set it up:</p>
+      <ol>
+        <li>Open AI providers and select <b>Add-ons</b>. Fill in the chat add-on as a program,
+          and select <b>It keeps running and passes on messages that other people send</b>.</li>
+        <li>In <b>Your own account</b>, enter the ID of your account on that service. Use the ID
+          the service gives the account, which on most services is a number. Do not use the
+          name shown beside your messages, because another person can choose the same
+          name.</li>
+        <li>Select <b>Add</b> and enter your password. The window says that direct messages from
+          that account will work this computer.</li>
+        <li>The next window shows a setup key. In your authenticator app, choose to enter a
+          setup key, type the key, and choose time-based. Then enter the 6-digit code the app
+          shows. The key is shown only this once.</li>
+        <li>The last window asks for a PIN of 6 to 64 letters, digits or signs, with no spaces.
+          It cannot be your password.</li>
+      </ol>
+      <p>The key and the PIN are kept in Secrets. Removing the add-on removes both.</p>
+      <p>To use it:</p>
+      <ul class="plain">
+        <li><b>Open a session.</b> In your direct message with the bot, send the 6-digit code
+          your authenticator app shows. Caesar AOS answers that the remote session is open. It
+          stays open, also after a restart, until you close it.</li>
+        <li><b>Write.</b> Each message is typed to the AI assistant when it is not in the middle
+          of an answer. If the pool is not running, you are told that your message waits.</li>
+        <li><b>Approve a request for your password.</b> When the AI assistant needs your
+          password, the request is shown on this computer's screen and also sent to you in the
+          direct message. Send your PIN to approve it, or <code>no</code> to refuse. An approval
+          lasts until the AI assistant has been idle for 15 minutes. Only Caesar AOS reads your
+          next message after such a request. It is not typed to the AI assistant, not kept in a
+          conversation and not written to the log. Delete the message in the chat service
+          afterwards.</li>
+        <li><b>Wrong PINs and codes.</b> After five wrong PINs, no PIN is taken until you send a
+          code from your authenticator app. After five wrong codes, no code is taken for 15
+          minutes. Each code works once.</li>
+        <li><b>Change your PIN.</b> Send <code>/pin</code>, then a code from your authenticator
+          app, then the new PIN.</li>
+        <li><b>Close the session.</b> Send <code>/close</code>. A code opens it again. While it
+          is closed, your messages are answered as chat, like anyone's.</li>
+      </ul>
+      <p>Before you set this up, consider what it opens:</p>
+      <ul class="plain">
+        <li>While a session is open, anyone who can write from your account on that service can
+          work this computer as you do at its keyboard. Protect that account with the service's
+          own two-step sign-in.</li>
+        <li>Which account sent a message is what the add-on reports. Caesar AOS cannot check it.
+          Use an add-on you trust.</li>
+        <li>Your PIN passes through the chat service, and stays in the conversation there until
+          you delete it. In an open session, the PIN approves what your password approves at the
+          screen.</li>
+        <li>What you write in an open session is part of the AI app's conversation in the pool,
+          and the log records each message typed and each approval, with the add-on's name.</li>
+      </ul>
       <h3>What an add-on can and cannot do</h3>
       <ul class="plain">
         <li>Each runs in a separate account, with no privileges and no key to the permission
