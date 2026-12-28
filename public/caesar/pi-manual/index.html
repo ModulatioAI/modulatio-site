@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.2.4 for Raspberry Pi · Pizza Pi release</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.2.5 for Raspberry Pi · Pizza Pi release</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you put Caesar AOS on your Raspberry Pi 5, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -208,7 +208,7 @@
         <li><b>Updates come from three places</b>: get.modulatio.ai, the Modulatio Labs mirror and
           Modulatio's own private network (2.16).</li>
         <li><b>Version numbers.</b> Caesar for Raspberry Pi numbers its own versions; this guide
-          is for 0.2.4. Where the guide says a thing came in a version such as 0.9.12, that is a
+          is for 0.2.5. Where the guide says a thing came in a version such as 0.9.12, that is a
           version of Caesar for PCs.</li>
       </ul>
     </div>
@@ -1094,17 +1094,26 @@
           <tr><td>Displays: arrangement, resolution, scale, rotation, background and the main screen</td><td><b>Pictor</b></td><td class="need">No</td></tr>
           <tr><td>The computer's time zone and every clock (system services and the pool restart after a countdown on the status card, so they show the new time too)</td><td><b>Time zone</b>, also in Desktop settings; the Time zone row in <b>Locale</b>; or right-click the clock on the bar and choose <b>Set the time zone…</b></td><td class="need">No</td></tr>
           <tr><td>Power: a dark screen when idle, the lid, the sleep keys and a low battery</td><td><b>Power Management</b>, in Desktop settings</td><td class="need">No</td></tr>
+          <tr><td>The action a laptop takes when its battery is nearly empty: shut down, or no action</td><td><b>Battery</b>, in Desktop settings</td><td class="need">No</td></tr>
           <tr><td>All other settings</td><td>A terminal and <code>sudo</code></td><td class="need">Yes, your password</td></tr>
         </tbody>
       </table>
     </div>
     <div class="col stack" style="margin-top:1.2rem">
-      <p><b>Network</b> has four tabs. <b>Wi-Fi</b> connects to, disconnects from and forgets
+      <p><b>Network</b> has five tabs. <b>Wi-Fi</b> connects to, disconnects from and forgets
       wireless networks of every type: open, password-protected, work or school sign-in, and
       hidden networks entered by name. Where one network is sent on several bands, the faster
       5 GHz and 6 GHz bands are preferred to a louder 2.4 GHz signal. <b>Wired</b> shows each Ethernet port. Both tabs turn their
       connection type off and on, and both configure an address, automatic or static, with its
-      DNS servers. <b>Tailscale</b> provides the functions of the <code>tailscale</code> command:
+      DNS servers. <b>Bluetooth</b> turns the Bluetooth radio off and on, scans for devices nearby, and pairs,
+      connects, trusts and forgets a device. A device that asks for a PIN, a passkey or a
+      confirmation while it pairs is answered in the window. From update 0.2.5 a computer with a
+      Bluetooth radio has a Bluetooth button on the panel, beside the network button: bright while
+      Bluetooth is on, dim while it is off, and its tooltip says how many devices are connected. A
+      click opens Network on this tab. If you changed the panel's list of plugins before that
+      update, the button is not added to it: add a Custom Command plugin that runs
+      <code>caesar-wireless bluetooth</code>. Searching the menu for Bluetooth, Wi-Fi or
+      Tailscale finds Network. <b>Tailscale</b> provides the functions of the <code>tailscale</code> command:
       connecting, joining a tailnet, viewing the devices on it, and managing its settings and
       sharing. An administrator who signs in at the computer is made the tailnet's operator, who
       can do all of that without a password; another person signing in leaves the operator as it was. <b>Adapters</b> lists every network adapter, turns an adapter off or on, and
@@ -1117,7 +1126,23 @@
       switch between them.</p>
       <p><b>Power Management</b> sets what happens when the computer is left idle, such as
       turning the screens off, and what a laptop's closed lid, the sleep keys and a low battery (10%)
-      do. Every one of them does nothing until you choose otherwise. A screen turned off after an
+      do. Every one of them does nothing until you choose otherwise. One thing is not left to
+      that choice. From update 0.2.5 a computer whose battery is nearly empty (2%) shuts itself
+      down cleanly, so it does not run until the battery cuts out. It does so twenty seconds after
+      the battery first reads that low, and only if it still does. To change it, open
+      <b>Battery</b> in Desktop settings. It shows the battery's charge and what the computer
+      does when the battery is nearly empty, and offers two actions: <b>Shut down the
+      computer</b> and <b>Take no action</b>. An administrator changes the setting without a
+      password. With <b>Take no action</b> the computer runs until the battery is exhausted, and
+      unsaved work is lost. The choice is kept as <code>/etc/UPower/UPower.conf.d/30-caesar-chosen.conf</code>; a
+      file of your own in that folder whose name sorts after it and that sets
+      <code>CriticalPowerAction</code> decides instead, and the window then says what the computer
+      will do. After a shutdown at an empty battery, the line in
+      <code>/var/log/caesar/restarts</code> says <code>shut down: the battery was nearly
+      empty</code>. From the same update the status card says when
+      a computer is running on its battery, with the percentage, and stops saying so when the
+      charger is back. At 5% the card turns red and warns that the computer will shut down soon.
+      A screen turned off after an
       idle time comes back at the first touch of the mouse or keyboard. If a screen stays black
       after that, with only the pointer moving, press <b>Super+Escape</b>: it turns every screen on
       again and starts again whatever the desktop shows that had stopped (the desktop's files and
@@ -1742,6 +1767,19 @@ reboot -f</code></pre>
       running until then. Sign in again when the sign-in screen appears. With <b>Restart after
       applying updates</b> cleared, there is no countdown: the update is installed, Caesar stays
       off, and it starts on the new code at the next restart you make.</p>
+      <p><b>Updating over a remote connection.</b> An update that has begun to install continues
+      to its end if the window or the remote connection it was started from closes. From update
+      0.2.5 this also holds for an update started over SSH by an account that is signed in
+      nowhere else on the computer: the installation completes and the computer restarts after
+      the countdown. Before 0.2.5, closing that connection ended the update or its countdown,
+      and the computer had to be restarted by hand.</p>
+      <p><b>If an update fails.</b> An update that fails during installation does not restart the
+      computer, and the pool returns on the installed version. From update 0.2.5 the status card
+      then displays a warning stating that the update could not be installed, the reason where it
+      is known, and the version Caesar AOS remains on. The AI assistant receives the same note,
+      and the failure is recorded in the log. Run the update again; the warning is cleared when
+      an update is installed. If the update fails twice for the same reason, report it
+      (2.30).</p>
       <p>An update that brings a new kernel installs only once a snapshot of every storage pool has
       been taken to return to. When none can be taken, nothing is installed; the reason is
       written in the update log (<code>caesar-kernel packages</code>) and the AI assistant is told.
@@ -1787,6 +1825,13 @@ reboot -f</code></pre>
         <li><b>Partitions</b> — one drive at a time: its partition table, and each partition and
           each stretch of free space, as a bar and as a list.</li>
       </ul>
+      <p>From update 0.2.5 a drive's temperature is judged by the limit the drive states for
+      itself, as most SSDs do: the drive is shown as running warm from ten degrees below that limit
+      and as critical at the limit. A drive that states no limit, as most hard drives do, is shown
+      as warm from 45 °C and critical from 55 °C. Those two figures are the <code>-W</code> setting
+      in <code>/etc/smartd.conf</code>, and the status card and the AI assistant's drive alerts
+      follow the same rule. No drive is judged by less than those two figures: where a drive gives
+      a lower figure of its own, the setting's is used.</p>
       <figure>
         <img src="fig/30-disks.png" alt="The Disk Manager's Overview, with Overview, Storage, HDD/SSD and Partitions at the left and USB Drive Repair and Refresh at the top: Healthy, every storage pool and volume working as it should, one drive not reporting its health; below it Storage, with no data volume yet, Drives, with one drive, and System, with the memory pool and the system pool online">
         <figcaption>Disk Manager on a computer with no data volume yet</figcaption>
