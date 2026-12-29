@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.14</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.15</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -1344,16 +1344,17 @@
         <li><div class="head"><h3>Provider</h3></div>
           <div class="body"><p>Subscriptions are listed first. A Claude subscription is used only
           through Claude Code, and a Google sign-in only through Antigravity. A ChatGPT, xAI or Nous
-          Portal sign-in is stored once by the computer, and every other AI app can use it: Feng
-          TUI, Claude Code, Codex, Grok Build and OpenCode. Each reaches it through the Caesar AOS
+          Portal sign-in is stored once by the computer, and every AI app can use it: Feng
+          TUI, Claude Code, Codex, Grok Build, OpenCode and Antigravity. Each reaches it through the Caesar AOS
           relay on this computer, which accepts only a key the computer creates, so no AI app is
           given the sign-in itself. Then providers
           used with an API key, then this computer and servers on your network, marked
           <i>not running</i> when they do not respond. A provider that still needs a key asks for it
           here; one that needs a sign-in shows the page to open and the code to enter.</p></div></li>
         <li><div class="head"><h3>AI app</h3></div>
-          <div class="body"><p>Only the AI apps that can use the chosen provider are listed. A
-          sign-in stored by one AI app offers only that AI app. An AI app not yet installed on this
+          <div class="body"><p>Every AI app works with every provider, so all of them are
+          listed. There are two exceptions: a Claude subscription offers only Claude Code, and a
+          Google sign-in offers only Antigravity. An AI app not yet installed on this
           computer is downloaded when the wizard finishes; an AI app that has a separate sign-in
           signs in here, showing its page and code.</p></div></li>
         <li><div class="head"><h3>Model</h3></div>
@@ -1440,6 +1441,10 @@
           again. The ChatGPT, xAI and Nous Portal sign-ins are renewed while nothing uses them. One
           the provider will no longer renew is shown as <i>Expired · sign in again</i> rather than
           as ready.</li>
+        <li><b>Models on this computer</b>: the models being served on this computer now, each
+          with the name of its server. The Caesar AOS model server, Ollama and LM Studio are
+          checked, and so is every custom endpoint whose address is this computer, whichever
+          program serves it. <b>Check again</b> repeats the check.</li>
         <li><b>Custom endpoint</b>: a name, the base URL, whether it is OpenAI- or
           Anthropic-compatible, and its key if it needs one. A name that a provider in the list
           already has is refused, since the two would share one key: choose that provider instead,
@@ -1550,9 +1555,15 @@
       like: a Caesar AOS update changes only the setup Caesar AOS provides for the AI app. An AI app you start yourself, in
       your account (2.33), is not changed by any of this.</p>
       <p>Each AI app has a separate choice of provider and model; one without a choice uses the
-      computer's default, Feng TUI's. An AI app is offered only what it can use: Claude Code needs
-      an Anthropic-compatible service, Codex needs a service that supports OpenAI's Responses
-      format, and Feng TUI, Grok Build and OpenCode accept either. A sign-in an AI app stores for
+      computer's default, Feng TUI's. Every AI app works with every provider. Feng TUI, Grok Build
+      and OpenCode send requests in whichever format the provider accepts. Claude Code sends only
+      Anthropic's format, Codex only OpenAI's Responses format and Antigravity only Google's.
+      When the chosen provider does not accept that format, the Caesar AOS relay on this computer
+      translates each request and each answer, tool use included. The AI app is then given the
+      relay's address and a key the computer creates, and the provider's own key stays with
+      Caesar AOS. Caesar AOS asks the provider which formats it accepts each time the AI app
+      starts, and uses the relay only where it is needed. A model's reasoning text is not
+      carried through the translation. A sign-in an AI app stores for
       itself (Claude Code's, Codex's, Grok Build's, OpenCode's) stays in that AI app's folder and
       is used only by it; a Claude subscription is never offered to any other AI app. A Google
       Cloud key file chosen for Vertex AI is not given to another AI app either: an AI app with no
@@ -1594,15 +1605,22 @@
       in the pool (2.35). From update 0.9.31, an answer that fails part-way, such as one whose
       action got no response in time, is marked in the conversation as unfinished, so the AI
       assistant's next answer does not treat its work as done.</p>
-      <p><b>Antigravity</b> is Google's AI app. It works only through a Google sign-in, so
-      it uses your Google AI plan, and nothing from Caesar AOS is given to it. Choose
-      <b>Google sign-in · Antigravity</b> in the wizard: it shows a Google page to open, and you
-      enter the code that page gives you in the box. The sign-in stays in Antigravity's folder and
-      is used only by Antigravity. Caesar AOS never reads it and never offers it to Feng TUI or
-      another AI app, because Google suspends accounts whose sign-in is used outside Google's
-      programs. Antigravity is limited to the Caesar AOS tools like every other AI app, and it never
-      spends paid AI credits beyond your plan. The first time it starts, it asks you to choose a
-      colour scheme; choose one and press Enter.</p>
+      <p><b>Antigravity</b> is Google's AI app. It works through a Google sign-in, which uses
+      your Google AI plan, or through any other provider you choose for it. For the Google
+      sign-in, choose <b>Google sign-in · Antigravity</b> in the wizard: it shows a Google page to
+      open, and you enter the code that page gives you in the box. The sign-in stays in
+      Antigravity's folder and is used only by Antigravity. Caesar AOS never reads it and never
+      offers it to Feng TUI or another AI app, because Google suspends accounts whose sign-in is
+      used outside Google's programs. Antigravity is limited to the Caesar AOS tools like every
+      other AI app, and it never spends paid AI credits beyond your plan. The first time it
+      starts, it asks you to choose a colour scheme; choose one and press Enter.</p>
+      <p>With another provider chosen for it (an API key, a ChatGPT, xAI or Nous Portal sign-in,
+      or a model on this computer), Antigravity is started in its API-key mode and pointed at the
+      Caesar AOS relay on this computer. It is given a key the computer creates, and the model you
+      chose. Your Google sign-in is not used for those conversations and is not asked for.
+      Antigravity's smaller requests of its own, such as a conversation's title, go to the same
+      address, so the chosen model answers those as well. To return to your Google plan, choose
+      <b>Google sign-in · Antigravity</b> again.</p>
       <p>Antigravity sends the whole conversation again at every turn, and compacts it itself, as
       Claude Code does: when the conversation nears the model's working limit (92% of it),
       Antigravity summarises the earlier part and continues in the same conversation, keeping the
