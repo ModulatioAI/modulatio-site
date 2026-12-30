@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.15</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.16</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -3519,6 +3519,15 @@ sudo caesar-kernel pool restore local</code></pre>
           add-on, and a message longer than 8,000 characters is cut there. A message the chat
           program stopped on three times is dropped. The log says when any of these
           happened.</li>
+        <li><b>Pictures and voice messages.</b> From update 0.10.16 a chat program can pass on one
+          picture and one voice message with a message. The picture is shown to the model, which
+          must be one that can see pictures; a model that cannot is told that a picture came,
+          and says so in its answer. A voice message is turned into words on this computer, and
+          the model reads the words. Caesar AOS takes a picture of 3.5 MB at most (PNG, JPEG, GIF
+          or WebP) and a voice message of two minutes at most, and keeps at most 64 MB of them
+          waiting. What it does not take is named in the message, and the log says why. Both
+          are removed from this computer once the message is answered. A chat program has to
+          pass them on: one written before this update carries words only.</li>
         <li><b>Reading what was said.</b> Each place messages come from, such as a channel or a
           direct conversation, is kept as a conversation of its own. The Conversations window
           lists them under <b>Chat</b>, with each person's words under the name they wrote as.
@@ -3534,6 +3543,103 @@ sudo caesar-kernel pool restore local</code></pre>
           it may do in the chat service, is set in that service's own settings for the bot.</li>
         <li>A memory written from chat holds what another person said. It is marked, and the AI
           assistant reads it later like any other memory.</li>
+      </ul>
+      <h3>Telegram, Discord and Mattermost: the chat programs that come with Caesar AOS</h3>
+      <p>From update 0.10.16 Caesar AOS comes with three chat programs, for Telegram, Discord and
+      Mattermost. Each connects the AI assistant to a bot that you made in that service. Neither
+      runs until you add it as an add-on, and everything said above about a chat program applies
+      to it.</p>
+      <p>You need a bot of your own and its token: from BotFather in Telegram, or from the
+      Discord developer portal, where the bot's <b>Message Content Intent</b> must be switched
+      on. For Mattermost, an administrator of your server makes a bot account there and gives you
+      its access token. One token is used by one program at a time, so first stop any other program that uses
+      the same token.</p>
+      <p>To add one:</p>
+      <ol>
+        <li>Open AI providers and select <b>Add-ons</b>, and fill in a program on this
+          computer.</li>
+        <li>As the command, give the program and who may speak. For example:
+          <br><code>/usr/lib/caesar/gateways/telegram --users 123456789 --chats -1001234567890 --home 123456789</code>
+          <br><code>/usr/lib/caesar/gateways/discord --users 111111111111111111 --free 222222222222222222 --home 333333333333333333</code>
+          <br><code>/usr/lib/caesar/gateways/mattermost --server https://chat.example.com --users ID,ID --free ID --home ID</code></li>
+        <li>As the sites, give <code>api.telegram.org</code> for Telegram. For Discord give
+          <code>discord.com</code>, <code>gateway.discord.gg</code> and
+          <code>cdn.discordapp.com</code>. The third is where Discord keeps pictures and voice
+          messages; without it the program carries words only. For Mattermost give your server's own name, as
+          in <code>chat.example.com</code>.</li>
+        <li>Select <b>It signs in with a token</b> and <b>It keeps running and passes on messages
+          that other people send</b>.</li>
+        <li>Select <b>Add</b> and enter your password. A second window then asks for the bot's
+          token. It looks like the password window, so read its title before you type.</li>
+      </ol>
+      <p>You can also ask the AI assistant to add one. It is never shown the token.</p>
+      <p>Who may speak is set by the command:</p>
+      <ul class="plain">
+        <li><code>--users ID,ID</code>: the accounts that may speak. <code>--anyone</code>: any
+          account may speak. With neither, nobody may.</li>
+        <li><code>--chats ID,ID</code> (Telegram): the groups it listens in.</li>
+        <li><code>--mention</code> (Telegram): in a group, only a message that names the bot or
+          replies to it is passed on. In a Discord server this is always so.</li>
+        <li><code>--free ID,ID</code> (Discord and Mattermost): channels where every message is
+          passed on. In Discord a thread or a forum post is free when its channel is.</li>
+        <li><code>--server URL</code> (Mattermost): your server's address, as people open it. In
+          Mattermost an ID is 26 letters and digits.</li>
+        <li><code>--home ID</code>: the chat or the channel that the AI assistant means by
+          "home".</li>
+      </ul>
+      <p>Who may speak is part of what you allowed with your password. To change it, remove the
+      add-on and add it again.</p>
+      <ul class="plain">
+        <li><b>Which messages are passed on.</b> In Telegram: a private message, and a message
+          in a group you named. In Discord: a direct message, and in a server a message that
+          names the bot or the bot's own role, replies to the bot, or is in a free channel. In Mattermost: a direct message, and in a channel or a group
+          conversation a message that names the bot, is written in a thread the bot began, or is
+          in a free channel; a reaction put on one of the bot's own messages is passed on as a
+          line saying so. In
+          each case the sender must be one who may speak. Messages from other bots are never
+          passed on.</li>
+        <li><b>What the AI assistant can do there.</b> In Telegram it can send words to a chat,
+          a topic or home. In Discord it can send words to a channel, a direct conversation or
+          home, read the last messages of a channel, delete a message, look up an account and
+          the server's roles, and give or take a role. In Mattermost it can send words to a channel, a
+          thread or a direct conversation, with emoji written by their names and a picture or a
+          GIF shown from its address; read the last messages of a place with their reactions; and
+          put a reaction on a message or take it off. While it is answering in Mattermost, people
+          there see it typing. A message it sends can name a
+          person; it never names everyone, a whole channel or a role. In Telegram it can also put a
+          reaction on a message and send a GIF by its address on the web. In Discord it can put a
+          reaction on a message, and a GIF's address in its words is shown as that GIF. In all
+          three, people see it typing while it answers, a reaction on one of its own messages is
+          passed on to it, and it writes emoji in its words. It has no way to search for a GIF. A
+          GIF sent to it in Telegram is shown to it as one picture of four moments of it; one chosen from Discord's
+          or Mattermost's own GIF list arrives as a link. What the bot is allowed to do is set in
+          the service, by the permissions you gave the bot there. The program adds no limit of
+          its own: if the bot may delete messages or give roles in your Discord server, a
+          person who talks to it can ask it to.</li>
+        <li><b>Pictures and voice messages.</b> A message carries its words and one picture or
+          one voice message, within the limits given above. In Discord and Mattermost the first picture of a
+          message is carried. A voice message in Mattermost is not carried yet. Anything else, such as a video, a document, a sticker or a second
+          picture, is named in the message and left where it is.</li>
+        <li><b>Messages sent while it was not running.</b> Telegram keeps messages for a bot
+          that is not running for about a day, and they are answered when the program starts
+          again. Discord keeps nothing. After each connection the program asks the places it
+          has heard from, 50 at most, for their last 100 messages and passes on those that are
+          new. A message that named the bot in a place it had never heard from, written while
+          it was away, is not found. Mattermost keeps everything: after each connection the
+          program asks the free channels and the places it has heard from for what was written
+          since, with the same exception.</li>
+        <li><b>Answers.</b> Answers are plain text, sent when they are complete.</li>
+        <li><b>If it does not answer.</b> A program that cannot sign in keeps running and keeps
+          trying. It writes the time and the reason, never the token, in
+          <code>/var/lib/caesar/lowered/caesar-addon-NAME/telegram.not-listening</code>,
+          <code>discord.not-listening</code> or <code>mattermost.not-listening</code>, where NAME is the add-on's name, and removes the
+          file when it listens again. Ask the AI assistant to read it. The usual reasons: the
+          token that was kept is not the bot's token (Telegram answers "Unauthorized" or "Not
+          Found", Discord closes the connection with 4004), so remove the add-on and add it
+          again; the bot's Message Content Intent is switched off (Discord closes with 4014);
+          or another program is using the same token (Telegram answers "Conflict").</li>
+        <li><b>An update of Caesar AOS updates them.</b> You are not asked again, because the
+          command, the sites and who may speak stay as you allowed them.</li>
       </ul>
       <h3>Working this computer from your own direct message</h3>
       <p>From update 0.10.13 you can work this computer while you are away from it, by writing
@@ -3566,7 +3672,9 @@ sudo caesar-kernel pool restore local</code></pre>
           your authenticator app shows. Caesar AOS answers that the remote session is open. It
           stays open, also after a restart, until you close it.</li>
         <li><b>Write.</b> Each message is typed to the AI assistant when it is not in the middle
-          of an answer. If the pool is not running, you are told that your message waits.</li>
+          of an answer. If the pool is not running, you are told that your message waits. A
+          picture or a voice message sent with it is not passed on: the message says that one
+          came.</li>
         <li><b>Approve a request for your password.</b> When the AI assistant needs your
           password, the request is shown on this computer's screen and also sent to you in the
           direct message. Send your PIN to approve it, or <code>no</code> to refuse. An approval
