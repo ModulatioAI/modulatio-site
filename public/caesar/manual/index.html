@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.17</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.18</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -2362,6 +2362,14 @@ reboot -f</code></pre>
       <code>/theme</code>, changes immediately, and needs no password. The theme's colours are
       kept and made lighter or darker to stay readable: a light green on black becomes a deeper
       green on white.</p>
+      <p><b>Graphics card</b> is shown on a computer that has screens connected to two or more
+      graphics cards (from update 0.10.18). It chooses the card that draws your desktop. Each card
+      is listed with the screens connected to it. <b>Automatic</b> uses the first card the computer
+      reports, which is what every account starts with. The choice is kept for your account only,
+      needs no password, and takes effect at your next sign-in. The sign-in screen is not changed
+      by it. A line that sets <code>WLR_DRM_DEVICES</code> in
+      <code>/etc/xdg/labwc/environment</code> applies to every account and is used in place of
+      this choice; Pictor then shows the list greyed out and says so.</p>
       <p><b>Choosing a resolution.</b> The pool takes the left 40% of the main screen, and every
       window opens in the patio, the other 60% (the side and the share can be changed in
       Accessibility, on its Pool tab). A bar that keeps a strip on the left or right edge
@@ -2708,7 +2716,8 @@ reboot -f</code></pre>
       again so that it asks at once. Turning it off takes effect when the server is started
       again. A server that was set to require a key by an earlier update keeps that key until
       you set a password.</p>
-      <p>The model server is llama.cpp 1.1.1, which runs Qwen 4 as well as Nemotron 3.5. A model on the graphics cards that is larger than
+      <p>The model server is llama.cpp build b13844 (from update 0.10.18; it reports itself as 1.2.0),
+      which runs Muse Glimmer 1.5 with its picture reader as well as Qwen 4 and Nemotron 3.5. A model on the graphics cards that is larger than
       half the computer's memory is read straight from the drive rather than kept in memory as
       well, so loading it does not push running programs out to swap. When the computer starts,
       the server waits before reading its model in: for every other service to be running, for the
