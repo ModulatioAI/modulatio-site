@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.10.16</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.10.17</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you install Caesar AOS on your computer, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -560,8 +560,13 @@
     <div class="note col"><b>When a window asks for your password.</b> From update 0.9.0, a
     program running in your account acts as root only through the AI assistant, which checks
     each action and records it, or through a window that asks for <em>your</em> password. The
-    window says what the password is needed for. The password is remembered for fifteen minutes
-    by the program that asked, and by no other. Everyday actions need no password: the theme,
+    window says what the password is needed for. Your password is remembered for fifteen minutes, counted from the
+    last action it covered, whether you gave it in a window or to <code>sudo</code> in a terminal.
+    In that time <code>sudo</code> and the settings windows do not ask again. A window that the
+    AI assistant's actions open still appears and says what it is for, but has no password
+    box: you press its button with the pointer. A token and a code from your authenticator app are always asked
+    for. Locking the screen, signing out and restarting each end the fifteen minutes. During
+    them any program running in your account can use <code>sudo</code> without asking you. Everyday actions need no password: the theme,
     displays, the time zone, networks, sound, removable drives, your scheduled jobs and
     conversations, and choosing an installed model. Accounts, drives, updates, the store, stored
     keys, root's password, AI providers and the AI assistant's settings need your password. The
@@ -1204,7 +1209,13 @@
       Management and Time zone, which the menu also lists under Desktop settings. <b>System
       Tools</b> holds four: Caesar On a Stick, Conversations, Terminal and USB Drive Repair.
       <b>Preferences</b> holds personal settings: accessibility, email links, and name and
-      character.</p>
+      character. <b>Name and
+      character</b> asks the AI assistant's name, then opens two texts in the text editor, each in a
+      separate tab: its personality, which sets how it speaks, and its self-description, which it
+      recorded when you first met. Save and close the editor to apply your changes; they take
+      effect in the next conversation. From update 0.10.17 you can also ask the AI assistant to change
+      its self-description: a window shows you the new text, and it replaces the current text
+      only if you approve it there.</p>
       <figure>
         <img src="fig/24-preferences.png" alt="The Preferences category of the menu holding Accessibility, Email links and Name and character, beside the status card on the laurel and moon background">
         <figcaption>Preferences</figcaption>
@@ -3572,6 +3583,17 @@ sudo caesar-kernel pool restore local</code></pre>
         <li>Select <b>Add</b> and enter your password. A second window then asks for the bot's
           token. It looks like the password window, so read its title before you type.</li>
       </ol>
+      <p>From update 0.10.17, adding the Telegram or the Discord program also sets up your own direct
+      message to work this computer, as the section on working this computer from a direct message
+      describes. This happens when the command says which account is yours: for Telegram, the
+      <code>--home</code> chat when it is your own direct message and that account may speak;
+      otherwise the only account in <code>--users</code>. The password window then says that direct
+      messages from that account will work this computer, and one more window asks for the code
+      from your authenticator app. Messages in a group, and direct messages from any
+      other account, remain ordinary chat. To add the program for chat only, enter <code>no</code> in
+      <b>Your own account</b>. If the command names several accounts and no home of your own, the
+      program is added for chat only; enter your account's ID in <b>Your own account</b> to choose
+      it.</p>
       <p>You can also ask the AI assistant to add one. It is never shown the token.</p>
       <p>Who may speak is set by the command:</p>
       <ul class="plain">
@@ -3610,7 +3632,11 @@ sudo caesar-kernel pool restore local</code></pre>
           reaction on a message and send a GIF by its address on the web. In Discord it can put a
           reaction on a message, and a GIF's address in its words is shown as that GIF. In all
           three, people see it typing while it answers, a reaction on one of its own messages is
-          passed on to it, and it writes emoji in its words. It has no way to search for a GIF. A
+          passed on to it, and it writes emoji in its words. In Telegram, an answer appears
+          while it is being written: the first words arrive as a message, and that message fills
+          in until the answer is complete. If an answer is not finished, the message says so. An
+          answer from the AI app in an open remote session arrives complete, in one message. It
+          has no way to search for a GIF. A
           GIF sent to it in Telegram is shown to it as one picture of four moments of it; one chosen from Discord's
           or Mattermost's own GIF list arrives as a link. What the bot is allowed to do is set in
           the service, by the permissions you gave the bot there. The program adds no limit of
@@ -3624,11 +3650,16 @@ sudo caesar-kernel pool restore local</code></pre>
           that is not running for about a day, and they are answered when the program starts
           again. Discord keeps nothing. After each connection the program asks the places it
           has heard from, 50 at most, for their last 100 messages and passes on those that are
-          new. A message that named the bot in a place it had never heard from, written while
-          it was away, is not found. Mattermost keeps everything: after each connection the
-          program asks the free channels and the places it has heard from for what was written
-          since, with the same exception.</li>
-        <li><b>Answers.</b> Answers are plain text, sent when they are complete.</li>
+          new. It also checks every channel and open thread in the bot's servers that has new
+          messages since the program last saw one, reads the last 100 messages there, and
+          passes on those that name the bot. A channel the bot is not allowed to read is
+          skipped. Mattermost keeps everything: after each connection the program asks the
+          free channels and the places it has heard from for what was written since. It also
+          checks every other channel and conversation the bot is in that has new messages
+          since the program last saw one, and passes on those that name the bot or are
+          written to it directly.</li>
+        <li><b>Answers.</b> Answers are plain text. In Telegram an answer appears while it is
+          being written. In Discord and Mattermost it is sent when it is complete.</li>
         <li><b>If it does not answer.</b> A program that cannot sign in keeps running and keeps
           trying. It writes the time and the reason, never the token, in
           <code>/var/lib/caesar/lowered/caesar-addon-NAME/telegram.not-listening</code>,
@@ -3656,16 +3687,16 @@ sudo caesar-kernel pool restore local</code></pre>
         <li>In <b>Your own account</b>, enter the ID of your account on that service. Use the ID
           the service gives the account, which on most services is a number. Do not use the
           name shown beside your messages, because another person can choose the same
-          name.</li>
+          name. From update 0.10.17 you can leave this empty for the Telegram
+          and Discord programs that come with Caesar AOS: your account is taken from the
+          command.</li>
         <li>Select <b>Add</b> and enter your password. The window says that direct messages from
           that account will work this computer.</li>
         <li>The next window shows a setup key. In your authenticator app, choose to enter a
           setup key, type the key, and choose time-based. Then enter the 6-digit code the app
           shows. The key is shown only this once.</li>
-        <li>The last window asks for a PIN of 6 to 64 letters, digits or signs, with no spaces.
-          It cannot be your password.</li>
       </ol>
-      <p>The key and the PIN are kept in Secrets. Removing the add-on removes both.</p>
+      <p>The key is kept in Secrets. Removing the add-on removes it.</p>
       <p>To use it:</p>
       <ul class="plain">
         <li><b>Open a session.</b> In your direct message with the bot, send the 6-digit code
@@ -3677,16 +3708,15 @@ sudo caesar-kernel pool restore local</code></pre>
           came.</li>
         <li><b>Approve a request for your password.</b> When the AI assistant needs your
           password, the request is shown on this computer's screen and also sent to you in the
-          direct message. Send your PIN to approve it, or <code>no</code> to refuse. An approval
-          lasts until the AI assistant has been idle for 15 minutes. Only Caesar AOS reads your
-          next message after such a request. It is not typed to the AI assistant, not kept in a
-          conversation and not written to the log. Delete the message in the chat service
-          afterwards.</li>
-        <li><b>Wrong PINs and codes.</b> After five wrong PINs, no PIN is taken until you send a
-          code from your authenticator app. After five wrong codes, no code is taken for 15
-          minutes. Each code works once.</li>
-        <li><b>Change your PIN.</b> Send <code>/pin</code>, then a code from your authenticator
-          app, then the new PIN.</li>
+          direct message. To approve it, reply with how long your approval lasts:
+          <code>15 minutes</code>, <code>3 hours</code> or <code>until restart</code>. These are
+          the same choices the password window offers, and the time is counted from the AI
+          assistant's last action. <code>yes</code> approves it for 15 minutes. Reply
+          <code>no</code> to refuse. While such a request waits, only Caesar AOS reads what you
+          write there: it is not typed to the AI assistant. From update 0.10.17 no PIN is used,
+          and a PIN set in an earlier version is no longer asked for.</li>
+        <li><b>Wrong codes.</b> After five wrong codes, no code is taken for 15 minutes. Each
+          code works once.</li>
         <li><b>Close the session.</b> Send <code>/close</code>. A code opens it again. While it
           is closed, your messages are answered as chat, like anyone's.</li>
       </ul>
@@ -3697,9 +3727,9 @@ sudo caesar-kernel pool restore local</code></pre>
           own two-step sign-in.</li>
         <li>Which account sent a message is what the add-on reports. Caesar AOS cannot check it.
           Use an add-on you trust.</li>
-        <li>Your PIN passes through the chat service, and stays in the conversation there until
-          you delete it. In an open session, the PIN approves what your password approves at the
-          screen.</li>
+        <li>In an open session, a reply from your account approves what your password approves
+          at the screen, for as long as the reply says. Close the session when you do not need
+          it.</li>
         <li>What you write in an open session is part of the AI app's conversation in the pool,
           and the log records each message typed and each approval, with the add-on's name.</li>
       </ul>
@@ -3760,6 +3790,9 @@ sudo caesar-kernel pool restore local</code></pre>
   {"name": "guard", "kind": "hook", "command": ["/opt/tidy/guard"], "hooks": ["before", "after"]},
   {"name": "howto", "kind": "skill", "file": "/opt/tidy/howto.md"}]}</code></pre>
       <pre><code>caesar-do caesar-kernel addons add &lt; tidy.json</code></pre>
+      <p>From update 0.10.17, while this command waits for the approval window, keys typed in the
+      terminal are not shown and are discarded, and the terminal says so. This protects a password
+      that is typed before the window appears. Enter your password in the window.</p>
       <h3>Managing them</h3>
       <p>The Add-ons page lists each one with what it is, what it may connect to, its tools, and
       who added it. <b>Switch off</b> stops offering it without removing it; <b>Remove</b>
@@ -4208,7 +4241,9 @@ setsid nohup env CAESAR_LFS=/mnt/lfs \
           go through the permission service and are named in the record (2.5): Claude Code's and
           Antigravity's, Grok Build's from update 0.8.33 (tested outside the pool only), and from
           update 0.9.20 Codex's, OpenCode's and Feng TUI's. Feng TUI's sub-agents run one after
-          another, never several at once. Grok Build cannot be given the AI assistant's memory cues
+          another, never several at once. From update 0.10.17
+          the AI assistant can assign one of them a different model from the same provider, for
+          example a smaller model for a simple task. Grok Build cannot be given the AI assistant's memory cues
           with a message: they are held and passed on with its next action. The differences are
           being measured and fixed one AI app at a time.</li>
         <li><b>Lunduke Terminal can show no text with its glowing effects</b> on some NVIDIA
