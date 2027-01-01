@@ -203,8 +203,9 @@ import CaesarFilm from '../../components/CaesarFilm.astro';
 	<p class="caesar-kicker">REPORT A BUG</p>
 	<h2 class="caesar-heading">Something went wrong? Tell us.</h2>
 	<p class="caesar-lede">
-		We look at reports only from computers that are fully up to date. Please install the current update first
-		(Software, Caesar Update, Check for updates), then report what still happens.
+		Please install the current update before you report (Software, Caesar Update, Check for updates),
+		because updating sometimes fixes the issue. We look at every report, and we ask the sender of a
+		report from an older version to update.
 	</p>
 	<form class="caesar-bugform" method="post" action="/caesar/report-bug.php" enctype="multipart/form-data">
 		<input type="hidden" name="kind" value="bug" />
