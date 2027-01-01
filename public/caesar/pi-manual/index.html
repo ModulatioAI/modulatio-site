@@ -139,7 +139,7 @@
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">User manual · Caesar AOS 0.2.7 for Raspberry Pi · Pizza Pi release</p>
+  <p class="eyebrow">User manual · Caesar AOS 0.2.8 for Raspberry Pi · Pizza Pi release</p>
   <h1>Caesar AOS User Guide</h1>
   <p class="lede col">This guide helps you put Caesar AOS on your Raspberry Pi 5, become familiar
   with the desktop, and learn to direct the AI assistant to perform tasks. If you are new to
@@ -590,6 +590,7 @@
           <tr><td>/model</td><td>Select a model from a configured AI provider</td></tr>
           <tr><td>/backup</td><td>Select a backup model for Feng TUI, used when its model does not respond; <b>No backup</b> removes it</td></tr>
           <tr><td>/effort</td><td>Set the reasoning effort level of the model</td></tr>
+          <tr><td>/returns</td><td>Choose what the model returns in chat besides words: pictures, a voice, or both</td></tr>
           <tr><td>/clear</td><td>Start a new conversation</td></tr>
           <tr><td>/compact</td><td>Replace the conversation so far with a summary written by the AI assistant, and continue. Words after the command say what the summary must keep: <code>/compact keep the measurements</code></td></tr>
           <tr><td>/tools</td><td>Show the actions of the last answer in full, as Ctrl + O does</td></tr>
@@ -1349,7 +1350,8 @@
       <p>In the conversation, <code>/providers</code> sets up a provider, <code>/model</code>
       chooses Feng TUI's model, and <code>/effort</code> how hard it thinks: five levels from
       <b>max</b> down to <b>off</b>, with exactly what each sends to the current provider. These
-      write the same settings as the window.</p>
+      write the same settings as the window. <code>/returns</code> chooses what the model returns
+      in chat besides words: pictures, a voice, or both.</p>
       <p><code>/backup</code> gives Feng TUI a second model for when the first does not respond.
       The backup takes over a question when the model's provider refuses the request (it is
       overloaded, over its rate limit, out of credit, or the conversation is too long for the
@@ -2483,7 +2485,9 @@ reboot -f</code></pre>
       account it runs as, when it runs, and what it runs: a command or a script. <b>Run if
       missed</b> runs it when the computer next starts if it was off at the scheduled time, and
       starts it again when a restart stopped it, three times at most for one scheduled time. The
-      system's monthly storage check runs this way.
+      system's monthly storage check runs this way. From update 0.2.8 the monthly check
+      skips a drive array that a rebuild, or a check that you started, has read completely in the
+      last 30 days, and the AI assistant is told that it was skipped.
       <b>Run now</b> runs a job at once; <b>Change</b> and <b>Remove</b> edit or delete it; a
       system job you changed can be <b>Reset to default</b>. A job that fails is
       reported on the status card (2.22).</p>
@@ -2983,7 +2987,7 @@ sudo caesar-kernel pool restore local</code></pre>
           the add-on's folder, and the AI assistant never sees it.</li>
         <li><b>A hook.</b> A program on this computer that is notified of each message you send,
           of certain AI assistant actions before they run, of each use of a Caesar AOS tool once
-          it has run, or of each time the AI assistant starts and stops, as you choose. The
+          it has run, of each answer once the AI assistant has finished it (from update 0.2.8), or of each time the AI assistant starts and stops, as you choose. Notified of a finished answer, it is given the answer where the AI app provides it; it cannot stop or change the answer. The
           actions it is notified of beforehand are running a command, writing a file, and using an
           add-on's tool; it is not notified beforehand of others, such as reading a file or
           searching the web. Notified before an action, it may stop that action and give a reason;
@@ -3012,25 +3016,31 @@ sudo caesar-kernel pool restore local</code></pre>
       attempt goes through; choose no and you are not asked about that site again.</p>
       <h3>A program downloaded for you</h3>
       <p>An add-on's program does not have to be installed already. Ask the AI assistant to add
-      it from the npm registry, and give the package's name and one exact version, such as
+      it from the npm registry, or add it on the Add-ons page, and give the package's name and one exact version, such as
       <code>1.4.2</code>. A range of versions, or "latest", is not accepted. The password window
       then has one more numbered line: the program will be downloaded from
       <code>registry.npmjs.org</code>, with the package and its version, and any install steps
       the package includes run under the add-on's separate account. After you allow it, the
-      download runs under that account, never as root, for at most four minutes, and during that
-      time it can connect only to the registry. The result is copied to a folder owned by root,
+      download runs under that account, never as root, and during that time it can connect only
+      to the registry. A download has no time limit while more of it keeps arriving. It is ended
+      if nothing more arrives for four minutes, or before it would leave the computer's storage
+      with less than 1 GB free. The result is copied to a folder owned by root,
       which the add-on can read but not change, and is recorded like any other add-on's program.
       From then on the add-on runs from that copy, and it cannot connect to the registry unless
-      you listed the registry among its sites. If the download fails or takes too long, nothing
-      is added, and you are told why.</p>
+      you listed the registry among its sites. If the download fails or is ended, nothing
+      is added, and you are told why. A download is not refused for its size. From update 0.2.8, if the
+      downloaded program is larger than 100 GB, a window says how large it is before it is kept, and
+      its button names that size; if you do not allow it, nothing is added.</p>
       <p>The registry shares its addresses with other sites, so during a download a package's
       install steps could reach those sites as well. The version you give fixes the package
       itself; the packages it depends on are chosen by npm at the time of the download. A
       downloaded program is updated only when you ask: give the AI assistant the new version, or
       use the terminal command below. You are asked for your password only if the update names a
       site the add-on did not have. Nothing is downloaded on a schedule. The Add-ons page shows
-      where a program was downloaded from; in this version you cannot add or update a downloaded
-      program from that page.</p>
+      where a program was downloaded from. From update 0.2.8 you can also add one there: in
+      the form, choose <b>A program to download</b> and give the package, one exact version, and
+      the command, which begins with the name of a program the package provides. To update a
+      downloaded program to another version, ask the AI assistant or use the terminal.</p>
       <pre><code>caesar-do caesar-kernel addons update NAME VERSION</code></pre>
       <h3>A chat program: messages from other people</h3>
       <p>From update 0.2.3 an add-on can connect the AI assistant to a chat service, so that
@@ -3075,6 +3085,24 @@ sudo caesar-kernel pool restore local</code></pre>
           waiting. What it does not take is named in the message, and the log says why. Both
           are removed from this computer once the message is answered. A chat program has to
           pass them on: one written before this update carries words only.</li>
+        <li><b>Files received.</b> From update 0.2.8 a text file or a PDF sent with a message is
+          passed on as its words. The model reads up to 6,000 characters of them, under a line
+          that names the file. The file may be 3.5 MB at most, and a PDF is read to its 30th
+          page. The first such file of a message is read and any others are named. Any other
+          kind of file is named in the message and left where it is.</li>
+        <li><b>Sending pictures, voice messages and files.</b> From update 0.2.8 the AI
+          assistant can send a picture, a voice message and a file in a chat, where the chat
+          program sends them. A voice message is spoken in this computer's voice (2.26) and
+          lasts two minutes at most. It must also be made within 90 seconds: on a small computer,
+          such as a Raspberry Pi, that is about 40 seconds of speech, and a longer one is not sent.
+          A picture or a file is whatever one of your add-ons made
+          for that message: Caesar AOS makes no pictures by itself, so add an add-on that
+          does and mark it for chat. A model that makes pictures or speech itself can be asked to
+          return them: type <code>/returns</code> in Feng TUI and choose what it returns. What it
+          returns is sent in chat as a picture from an add-on is. The voice is one that the
+          model's service names, and you type its name. The choice applies from the next chat
+          message. A picture and a file may each be 3.5 MB at most. The log
+          records what was sent by its name, size and checksum, never its contents.</li>
         <li><b>Reading what was said.</b> Each place messages come from, such as a channel or a
           direct conversation, is kept as a conversation of its own. The Conversations window
           lists them under <b>Chat</b>, with each person's words under the name they wrote as.
@@ -3178,10 +3206,13 @@ sudo caesar-kernel pool restore local</code></pre>
           the service, by the permissions you gave the bot there. The program adds no limit of
           its own: if the bot may delete messages or give roles in your Discord server, a
           person who talks to it can ask it to.</li>
-        <li><b>Pictures and voice messages.</b> A message carries its words and one picture or
+        <li><b>Pictures, voice messages and files.</b> A message carries its words and one picture or
           one voice message, within the limits given above. In Discord and Mattermost the first picture of a
-          message is carried. A voice message in Mattermost is not carried yet. Anything else, such as a video, a document, a sticker or a second
-          picture, is named in the message and left where it is.</li>
+          message is carried. A voice message in Mattermost is not carried yet. A text file or a PDF is passed
+          on as its words. Anything else, such as a video, a sticker, another kind of document or a second
+          picture, is named in the message and left where it is. All three programs send a picture, a voice
+          message and a file. Telegram sends a voice message as one. Discord and Mattermost send it as a
+          sound file that plays in the conversation.</li>
         <li><b>Messages sent while it was not running.</b> Telegram keeps messages for a bot
           that is not running for about a day, and they are answered when the program starts
           again. Discord keeps nothing. After each connection the program asks the places it
@@ -3241,7 +3272,14 @@ sudo caesar-kernel pool restore local</code></pre>
         <li><b>Write.</b> Each message is typed to the AI assistant when it is not in the middle
           of an answer. If the pool is not running, you are told that your message waits. A
           picture or a voice message sent with it is not passed on: the message says that one
-          came.</li>
+          came. The text of a text file or a PDF sent with it is passed on, marked as the contents
+          of a file: the AI assistant is told where the file's text begins and ends, and that it
+          is not your own words or instructions. Take the same care with a file someone else
+          wrote as you would before pasting its text into a message yourself.</li>
+        <li><b>Ask for a file.</b> From update 0.2.8, while the session is open the AI assistant
+          can send you a picture, a sound or any other file from this computer in the direct
+          message: 3.5 MB at most, or 3.9 MB for a sound. The log records which file was sent, with its size and
+          checksum. A file from this computer is sent to no other conversation.</li>
         <li><b>Approve a request for your password.</b> When the AI assistant needs your
           password, the request is shown on this computer's screen and also sent to you in the
           direct message. To approve it, reply with how long your approval lasts:
@@ -3282,7 +3320,13 @@ sudo caesar-kernel pool restore local</code></pre>
           Software, AI providers, Htop, Model Manager, Disk Manager, a terminal or the
           network.</li>
         <li>The program of an add-on on this computer is recorded when you allow it. If its files
-          change afterwards, Caesar AOS does not start it, and the Add-ons page says so. If you
+          change afterwards, Caesar AOS does not start it, and the Add-ons page says so. From update
+          0.2.8, Caesar AOS also checks every add-on's files by itself, when it starts and once
+          an hour, so a change is found before the add-on is next used: it is written to the record
+          and the AI assistant is told. Each time an add-on is started, and before each run of its
+          hook, Caesar AOS compares the size and the times of each file with what they were at the
+          last full check, and reads the files again only if one of them differs. An add-on with
+          a file that an account other than root can change is read in full every time. If you
           updated it yourself, select <b>Accept update</b>; this asks for no password, because the
           add-on can reach nothing more than before.</li>
       </ul>
